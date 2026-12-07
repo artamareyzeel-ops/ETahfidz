@@ -918,11 +918,20 @@
       "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
     ];
 
+    const EMOJI = {
+      lotus: String.fromCodePoint(0x1FAB7),       // 🪷
+      teacher: String.fromCodePoint(0x1F468, 0x1F3FB, 0x200D, 0x1F4BC), // 👨🏻‍💼
+      setor: String.fromCodePoint(0x2705),       // ✅
+      vermeyen: String.fromCodePoint(0x274C),    // ❌
+      izin: String.fromCodePoint(0x1F4CC),        // 📌
+      hasta: String.fromCodePoint(0x1F912)        // 🤒
+    };
+
     const STATUS_OPTIONS = [
-      { key: "Setor", label: "✅ Setor", icon: "✅", cls: "active-setor" },
-      { key: "Tidak Setor", label: "❌ Vermeyen", icon: "❌", cls: "active-vermeyen" },
-      { key: "Izin", label: "📌 İzinli", icon: "📌", cls: "active-izin" },
-      { key: "Sakit", label: "🤒 Hasta", icon: "🤒", cls: "active-hasta" }
+      { key: "Setor", label: `${EMOJI.setor} Setor`, icon: EMOJI.setor, cls: "active-setor" },
+      { key: "Tidak Setor", label: `${EMOJI.vermeyen} Vermeyen`, icon: EMOJI.vermeyen, cls: "active-vermeyen" },
+      { key: "Izin", label: `${EMOJI.izin} İzinli`, icon: EMOJI.izin, cls: "active-izin" },
+      { key: "Sakit", label: `${EMOJI.hasta} Hasta`, icon: EMOJI.hasta, cls: "active-hasta" }
     ];
 
     let currentPin = "";
@@ -1152,8 +1161,8 @@
     function buildWhatsAppMessage() {
       const trDate = formatTurkishDate(currentDate);
       const lines = [
-        `🪷${trDate}🪷`,
-        `👨🏻‍💼: ${teacherName}`,
+        `${EMOJI.lotus}${trDate}${EMOJI.lotus}`,
+        `${EMOJI.teacher}: ${teacherName}`,
         `ders veren :`
       ];
 
@@ -1166,6 +1175,17 @@
       return lines.join("\n");
     }
 
+    waBtn.addEventListener("click", async () => {
+      const msg = buildWhatsAppMessage();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(msg);
+        }
+      } catch (_) {}
+      showToast("📲 WhatsApp açılıyor...");
+      const encoded = encodeURIComponent(msg);
+      window.open(`https://api.whatsapp.com/send?text=${encoded}`, "_blank");
+    });
     function updateWhatsAppPreview() {
       waPreviewEl.textContent = buildWhatsAppMessage();
     }
