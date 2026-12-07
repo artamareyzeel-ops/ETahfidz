@@ -1439,9 +1439,15 @@
       }
     });
 
-    waBtn.addEventListener("click", () => {
-      showToast("📲 WhatsApp açılıyor...");
+    waBtn.addEventListener("click", async () => {
       const msg = buildWhatsAppMessage();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(msg);
+        }
+      } catch (_) {}
+      showToast("📲 WhatsApp açılıyor...");
+      const encoded = encodeURIComponent(msg);
       window.open(`https://api.whatsapp.com/send?text=${encoded}`, "_blank");
     });
 
