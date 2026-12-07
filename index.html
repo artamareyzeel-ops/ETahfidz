@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ETahfidz/SMART/HAFİZLİK</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success-bg: #dcfce7;
+      --success-tx: #166534;
+      --danger-bg: #fee2e2;
+      --danger-tx: #991b1b;
+      --warn-bg: #fef3c7;
+      --warn-tx: #92400e;
+      --info-bg: #e0f2fe;
+      --info-tx: #075985;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* PIN Modal */
+    .pin-screen {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pin-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      text-align: center;
+    }
+
+    .pin-card h1 {
+      font-size: 1.2rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .pin-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .pin-input {
+      width: 100%;
+      text-align: center;
+      font-size: 1.5rem;
+      letter-spacing: 10px;
+      padding: 12px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .pin-input:focus { border-color: var(--primary); }
+
+    /* Main App */
+    .hidden { display: none !important; }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(15, 118, 110, 0.2);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .tr-date-badge {
+      margin-top: 8px;
+      font-size: 0.95rem;
+      background: rgba(255, 255, 255, 0.16);
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .controls-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .date-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    input[type="date"] {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #f8fafc;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .student-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .student-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .student-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .student-name {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .status-group {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .st-btn {
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .st-btn.active-setor {
+      background: var(--success-bg);
+      color: var(--success-tx);
+      border-color: #86efac;
+    }
+
+    .st-btn.active-vermeyen {
+      background: var(--danger-bg);
+      color: var(--danger-tx);
+      border-color: #fca5a5;
+    }
+
+    .st-btn.active-izin {
+      background: var(--warn-bg);
+      color: var(--warn-tx);
+      border-color: #fcd34d;
+    }
+
+    .st-btn.active-hasta {
+      background: var(--info-bg);
+      color: var(--info-tx);
+      border-color: #7dd3fc;
+    }
+
+    .action-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-wa:hover { background: var(--wa-dark); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.45);
+      color: #fff;
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    /* Summary Table */
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th {
+      background: #f8fafc;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .num { text-align: center; font-weight: 700; }
+
+    /* WA Preview Box */
+    .wa-preview-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 24px;
+    }
+
+    .wa-preview-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    pre.wa-text {
+      background: #f0fdf4;
+      border: 1px dashed #86efac;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #0f172a;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      z-index: 999;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .error-msg {
+      color: var(--danger-tx);
+      font-size: 0.85rem;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 520px) {
+      .action-bar { grid-template-columns: 1fr; }
+      .status-group { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PIN LOGIN SCREEN -->
+  <div id="pinScreen" class="pin-screen">
+    <div class="pin-card">
+      <h1>ETahfidz/SMART/HAFİZLİK</h1>
+      <p>Devam etmek için PIN kodunu girin</p>
+      <input type="password" id="pinInput" class="pin-input" maxlength="8" inputmode="numeric" placeholder="••••••" />
+      <button id="pinSubmitBtn" class="btn btn-primary" style="width:100%;">Giriş Yap</button>
+      <div id="pinError" class="error-msg hidden"></div>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION -->
+  <div id="appScreen" class="container hidden">
+    <div class="header">
+      <div class="header-top">
+        <div class="brand-title">ETahfidz/SMART/HAFİZLİK</div>
+        <button id="logoutBtn" class="btn-outline">Çıkış</button>
+      </div>
+      <div id="turkishDateDisplay" class="tr-date-badge">🪷 ... 🪷</div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="date-box">
+        <label for="datePicker">Tarih:</label>
+        <input type="date" id="datePicker" />
+      </div>
+      <button id="todayBtn" class="st-btn" style="padding:7px 12px;">Bugün</button>
+    </div>
+
+    <div class="tabs">
+      <button id="tabDailyBtn" class="tab-btn active">Günlük Kayıt</button>
+      <button id="tabSummaryBtn" class="tab-btn">Genel Toplam</button>
+    </div>
+
+    <!-- DAILY TAB -->
+    <div id="dailyView">
+      <div id="studentList" class="student-list"></div>
+
+      <div class="action-bar">
+        <button id="saveBtn" class="btn btn-primary">💾 Kaydet</button>
+        <button id="waBtn" class="btn btn-wa">📲 WhatsApp'a Gönder</button>
+      </div>
+
+      <div class="wa-preview-card">
+        <div class="wa-preview-title">WhatsApp Mesaj Önizlemesi</div>
+        <pre id="waPreview" class="wa-text"></pre>
+      </div>
+    </div>
+
+    <!-- SUMMARY TAB -->
+    <div id="summaryView" class="hidden">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Öğrenci Adı</th>
+              <th class="num">Setor ✅</th>
+              <th class="num">Vermeyen ❌</th>
+              <th class="num">İzinli 📌</th>
+              <th class="num">Hasta 🤒</th>
+              <th class="num">Toplam</th>
+            </tr>
+          </thead>
+          <tbody id="summaryBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    // GANTI URL DI BAWAH INI DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA
+    const SCRIPT_URL = "BURAYA_GOOGLE_APPS_SCRIPT_WEB_APP_URL_YAZIN";
+
+    const DAYS_TR = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
+    const MONTHS_TR = [
+      "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+      "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
+    ];
+
+    const STATUS_OPTIONS = [
+      { key: "Setor", label: "✅ Setor", icon: "✅", cls: "active-setor" },
+      { key: "Tidak Setor", label: "❌ Vermeyen", icon: "❌", cls: "active-vermeyen" },
+      { key: "Izin", label: "📌 İzinli", icon: "📌", cls: "active-izin" },
+      { key: "Sakit", label: "🤒 Hasta", icon: "🤒", cls: "active-hasta" }
+    ];
+
+    let currentPin = "";
+    let currentDate = getTodayISO();
+    let teacherName = "Agus arya";
+    let students = [];
+    let dailyStatus = {}; // { [studentId]: "Setor" | "Tidak Setor" | "Izin" | "Sakit" }
+    let summaryData = [];
+
+    const pinScreen = document.getElementById("pinScreen");
+    const appScreen = document.getElementById("appScreen");
+    const pinInput = document.getElementById("pinInput");
+    const pinSubmitBtn = document.getElementById("pinSubmitBtn");
+    const pinError = document.getElementById("pinError");
+    const datePicker = document.getElementById("datePicker");
+    const todayBtn = document.getElementById("todayBtn");
+    const turkishDateDisplay = document.getElementById("turkishDateDisplay");
+    const studentListEl = document.getElementById("studentList");
+    const saveBtn = document.getElementById("saveBtn");
+    const waBtn = document.getElementById("waBtn");
+    const waPreviewEl = document.getElementById("waPreview");
+    const summaryBodyEl = document.getElementById("summaryBody");
+    const tabDailyBtn = document.getElementById("tabDailyBtn");
+    const tabSummaryBtn = document.getElementById("tabSummaryBtn");
+    const dailyView = document.getElementById("dailyView");
+    const summaryView = document.getElementById("summaryView");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatTurkishDate(isoStr) {
+      const parts = isoStr.split("-").map(Number);
+      const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+      const dayName = DAYS_TR[dt.getDay()];
+      const dayNum = dt.getDate();
+      const monthName = MONTHS_TR[dt.getMonth()];
+      const yearNum = dt.getFullYear();
+      return `${dayName} ${dayNum} ${monthName} ${yearNum}`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.add("hidden"), 2500);
+    }
+
+    async function loadData(dateStr) {
+      currentDate = dateStr;
+      datePicker.value = currentDate;
+      turkishDateDisplay.textContent = `🪷${formatTurkishDate(currentDate)}🪷`;
+
+      const url = `${SCRIPT_URL}?action=getInitialData&pin=${encodeURIComponent(currentPin)}&date=${encodeURIComponent(currentDate)}`;
+      const res = await fetch(url);
+      const data = await res.json();
+
+      if (!data.ok) {
+        throw new Error(data.error || "Veri alınamadı.");
+      }
+
+      teacherName = data.teacherName || "Agus arya";
+      students = data.students || [];
+      dailyStatus = data.dailyStatus || {};
+      summaryData = data.summary || [];
+
+      renderStudents();
+      renderSummary();
+      updateWhatsAppPreview();
+    }
+
+    function renderStudents() {
+      studentListEl.innerHTML = "";
+      if (students.length === 0) {
+        studentListEl.innerHTML = `<div class="student-card">Öğrenci listesi boş (Data_Santri).</div>`;
+        return;
+      }
+
+      students.forEach((st) => {
+        const card = document.createElement("div");
+        card.className = "student-card";
+
+        const top = document.createElement("div");
+        top.className = "student-top";
+        top.innerHTML = `<span class="student-name">${st.name}</span>`;
+
+        const group = document.createElement("div");
+        group.className = "status-group";
+
+        const selected = dailyStatus[st.id] || "";
+
+        STATUS_OPTIONS.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "st-btn" + (selected === opt.key ? ` ${opt.cls}` : "");
+          btn.textContent = opt.label;
+          btn.addEventListener("click", () => {
+            dailyStatus[st.id] = opt.key;
+            renderStudents();
+            updateWhatsAppPreview();
+          });
+          group.appendChild(btn);
+        });
+
+        card.appendChild(top);
+        card.appendChild(group);
+        studentListEl.appendChild(card);
+      });
+    }
+
+    function buildWhatsAppMessage() {
+      const trDate = formatTurkishDate(currentDate);
+      const lines = [
+        `🪷${trDate}🪷`,
+        `👨🏻‍💼: ${teacherName}`,
+        `ders veren :`
+      ];
+
+      students.forEach((st, idx) => {
+        const statusKey = dailyStatus[st.id] || "Setor";
+        const found = STATUS_OPTIONS.find((o) => o.key === statusKey) || STATUS_OPTIONS[0];
+        lines.push(`${idx + 1}. ${st.name}${found.icon}`);
+      });
+
+      return lines.join("\n");
+    }
+
+    function updateWhatsAppPreview() {
+      waPreviewEl.textContent = buildWhatsAppMessage();
+    }
+
+    function renderSummary() {
+      summaryBodyEl.innerHTML = "";
+      if (!summaryData || summaryData.length === 0) {
+        summaryBodyEl.innerHTML = `<tr><td colspan="6" style="text-align:center;">Henüz kayıt yok.</td></tr>`;
+        return;
+      }
+
+      summaryData.forEach((row) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${row.name}</strong></td>
+          <td class="num">${row.setor}</td>
+          <td class="num">${row.vermeyen}</td>
+          <td class="num">${row.izin}</td>
+          <td class="num">${row.hasta}</td>
+          <td class="num">${row.total}</td>
+        `;
+        summaryBodyEl.appendChild(tr);
+      });
+    }
+
+    pinSubmitBtn.addEventListener("click", async () => {
+      const entered = pinInput.value.trim();
+      pinError.classList.add("hidden");
+      if (!entered) {
+        pinError.textContent = "Lütfen PIN girin.";
+        pinError.classList.remove("hidden");
+        return;
+      }
+
+      pinSubmitBtn.disabled = true;
+      pinSubmitBtn.textContent = "Kontrol ediliyor...";
+      try {
+        currentPin = entered;
+        await loadData(getTodayISO());
+        sessionStorage.setItem("etahfidz_pin", currentPin);
+        pinScreen.classList.add("hidden");
+        appScreen.classList.remove("hidden");
+      } catch (err) {
+        pinError.textContent = err.message || "Hatalı PIN kodu!";
+        pinError.classList.remove("hidden");
+      } finally {
+        pinSubmitBtn.disabled = false;
+        pinSubmitBtn.textContent = "Giriş Yap";
+      }
+    });
+
+    pinInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") pinSubmitBtn.click();
+    });
+
+    datePicker.addEventListener("change", async () => {
+      if (!datePicker.value) return;
+      try {
+        showToast("Yükleniyor...");
+        await loadData(datePicker.value);
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    todayBtn.addEventListener("click", async () => {
+      try {
+        showToast("Bugüne dönülüyor...");
+        await loadData(getTodayISO());
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    saveBtn.addEventListener("click", async () => {
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Kaydediliyor...";
+      try {
+        const records = students.map((st) => ({
+          id: st.id,
+          name: st.name,
+          status: dailyStatus[st.id] || "Setor"
+        }));
+
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "saveAttendance",
+            pin: currentPin,
+            date: currentDate,
+            records: records
+          })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Kaydedilemedi.");
+
+        if (data.summary) {
+          summaryData = data.summary;
+          renderSummary();
+        }
+        updateWhatsAppPreview();
+        showToast("Kaydedildi ✅");
+      } catch (err) {
+        showToast("Hata: " + err.message);
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "💾 Kaydet";
+      }
+    });
+
+    waBtn.addEventListener("click", () => {
+      const msg = buildWhatsAppMessage();
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, "_blank");
+    });
+
+    tabDailyBtn.addEventListener("click", () => {
+      tabDailyBtn.classList.add("active");
+      tabSummaryBtn.classList.remove("active");
+      dailyView.classList.remove("hidden");
+      summaryView.classList.add("hidden");
+    });
+
+    tabSummaryBtn.addEventListener("click", () => {
+      tabSummaryBtn.classList.add("active");
+      tabDailyBtn.classList.remove("active");
+      summaryView.classList.remove("hidden");
+      dailyView.classList.add("hidden");
+      renderSummary();
+    });
+
+    logoutBtn.addEventListener("click", () => {
+      currentPin = "";
+      sessionStorage.removeItem("etahfidz_pin");
+      pinInput.value = "";
+      appScreen.classList.add("hidden");
+      pinScreen.classList.remove("hidden");
+    });
+
+    // Otomatik giriş eğer oturum açıksa
+    window.addEventListener("DOMContentLoaded", async () => {
+      const savedPin = sessionStorage.getItem("etahfidz_pin");
+      if (savedPin && SCRIPT_URL && !SCRIPT_URL.startsWith("BURAYA_")) {
+        currentPin = savedPin;
+        try {
+          await loadData(getTodayISO());
+          pinScreen.classList.add("hidden");
+          appScreen.classList.remove("hidden");
+        } catch (_) {
+          sessionStorage.removeItem("etahfidz_pin");
+        }
+      }
+    });
+  </script>
+</body>
+</html>
