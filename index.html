@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ETahfidz/SMART/HAFİZLİK</title>
+  <title>ETahfidz</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -918,6 +918,14 @@
       "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
     ];
 
+    const EMOJI = {
+      lotus: String.fromCodePoint(0x1FAB7),       // 🪷
+      teacher: String.fromCodePoint(0x1F468, 0x1F3FB, 0x200D, 0x1F4BC), // 👨🏻‍💼
+      setor: String.fromCodePoint(0x2705),       // ✅
+      vermeyen: String.fromCodePoint(0x274C),    // ❌
+      izin: String.fromCodePoint(0x1F4CC),        // 📌
+      hasta: String.fromCodePoint(0x1F912)        // 🤒
+    };
 
     const STATUS_OPTIONS = [
       { key: "Setor", label: `${EMOJI.setor} Setor`, icon: EMOJI.setor, cls: "active-setor" },
