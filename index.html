@@ -51,7 +51,7 @@
     }
 
     .container {
-      max-width: 880px;
+      max-width: 860px;
       margin: 0 auto;
     }
 
@@ -83,9 +83,9 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    @keyframes viewEnter {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes drawerOpen {
+      from { opacity: 0; transform: translateY(12px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     @keyframes popSelect {
@@ -116,8 +116,21 @@
       to { opacity: 1; transform: translate(-50%, 0) scale(1); }
     }
 
+    @keyframes thankBow {
+      0% { transform: scale(0.75) translateY(16px); opacity: 0; }
+      45% { transform: scale(1.05) translateY(-4px); opacity: 1; }
+      70% { transform: rotate(-3deg) scale(1); }
+      85% { transform: rotate(3deg) scale(1); }
+      100% { transform: rotate(0deg) scale(1); opacity: 1; }
+    }
+
+    @keyframes handsRaise {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-6px) scale(1.07); }
+    }
+
     .anim-enter { animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .anim-view { animation: viewEnter 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-drawer { animation: drawerOpen 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .anim-shake { animation: shakeError 0.38s ease; }
 
     .spinner {
@@ -128,6 +141,61 @@
       border-radius: 50%;
       display: inline-block;
       animation: spinLoader 0.7s linear infinite;
+    }
+
+    /* ================= ALLAH RAZI OLSUN ANIMATION OVERLAY ================= */
+    .blessing-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 53, 45, 0.62);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1200;
+    }
+
+    .blessing-card {
+      background: linear-gradient(155deg, #fffdf9 0%, var(--gold-soft) 100%);
+      border: 2.5px solid var(--gold);
+      border-radius: 140px 140px 28px 28px;
+      padding: 38px 28px 30px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35), inset 0 0 0 5px rgba(198, 151, 63, 0.22);
+      animation: thankBow 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .blessing-figure {
+      font-size: 3.4rem;
+      line-height: 1.1;
+      display: inline-block;
+      animation: handsRaise 1.4s ease-in-out infinite;
+      margin-bottom: 8px;
+    }
+
+    .blessing-flowers {
+      font-size: 1.25rem;
+      letter-spacing: 6px;
+      margin-bottom: 6px;
+      animation: floatGentle 2.4s ease-in-out infinite;
+    }
+
+    .blessing-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--emerald-deep);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .blessing-sub {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
     }
 
     /* ================= PIN SCREEN ================= */
@@ -196,7 +264,7 @@
       color: #fff;
       border: 1.5px solid var(--gold);
       border-radius: 22px;
-      padding: 20px 22px 0;
+      padding: 18px 22px 0;
       margin-bottom: 14px;
       box-shadow: 0 14px 30px rgba(6, 53, 45, 0.22);
       position: relative;
@@ -256,10 +324,10 @@
 
     .brand-sub {
       font-family: var(--font-display);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 600;
       color: var(--gold-light);
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     .header-meta-row {
@@ -268,14 +336,14 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 10px;
       position: relative;
       z-index: 2;
     }
 
     .tr-date-badge {
       font-family: var(--font-display);
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       background: rgba(6, 53, 45, 0.58);
       border: 1px solid rgba(231, 207, 155, 0.5);
       color: #fff9eb;
@@ -297,43 +365,134 @@
 
     .istanbul-skyline {
       width: 100%;
-      height: 46px;
-      margin-top: 8px;
+      height: 40px;
+      margin-top: 6px;
       display: block;
       opacity: 0.3;
     }
 
-    /* ================= ANA SAYFA (4 GROUPS + 2 CORE MODES) ================= */
-    .hub-card {
+    /* ================= CLEAN CREATIVE ANA SAYFA (MENU LAUNCHERS) ================= */
+    .main-menu-shell {
+      background: var(--card);
+      border: 1.5px solid var(--gold-light);
+      border-radius: 22px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 22px rgba(6, 53, 45, 0.06);
+    }
+
+    .main-menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .main-menu-title {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--emerald-deep);
+    }
+
+    .main-menu-hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .menu-launcher-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .menu-pill-btn {
+      position: relative;
+      border-radius: 16px;
+      padding: 14px 12px;
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(155deg, #fffdf9, var(--gold-soft));
+      color: var(--emerald-deep);
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .menu-pill-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(6, 53, 45, 0.12);
+    }
+
+    .menu-pill-btn.is-open {
+      background: linear-gradient(145deg, var(--emerald-deep), var(--emerald));
+      color: #fffdf7;
+      box-shadow: 0 10px 24px rgba(6, 53, 45, 0.24);
+    }
+
+    .menu-pill-icon {
+      font-size: 1.45rem;
+      display: inline-block;
+      animation: floatGentle 3.5s ease-in-out infinite;
+    }
+
+    .menu-pill-label {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .menu-pill-sub {
+      font-size: 0.72rem;
+      opacity: 0.82;
+      font-weight: 600;
+    }
+
+    /* ================= EXPANDABLE PANELS ================= */
+    .panel-box {
       background: var(--card);
       border: 1.5px solid var(--gold-light);
       border-radius: 20px;
       padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 22px rgba(6, 53, 45, 0.06);
+      margin-bottom: 18px;
+      box-shadow: 0 10px 24px rgba(6, 53, 45, 0.06);
     }
 
-    .hub-title {
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .panel-head-title {
       font-family: var(--font-display);
       font-size: 1.28rem;
       font-weight: 700;
       color: var(--emerald-deep);
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
     }
 
-    .hub-title-hint {
-      font-family: var(--font-body);
+    .close-panel-btn {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      color: var(--emerald-deep);
+      border-radius: 10px;
+      padding: 5px 11px;
       font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    /* 4 Creative Ottoman Group Cards */
     .groups-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -342,28 +501,25 @@
     }
 
     .group-tile {
-      position: relative;
       border-radius: 16px;
       padding: 13px 14px;
       border: 1.5px solid var(--border);
       background: linear-gradient(150deg, #fffdf9, #faf5ea);
       cursor: pointer;
       text-align: left;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
-      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .group-tile:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       border-color: var(--gold);
-      box-shadow: 0 8px 20px rgba(6, 53, 45, 0.1);
     }
 
     .group-tile.selected-group {
       background: linear-gradient(145deg, var(--emerald-deep), var(--emerald));
       border-color: var(--gold);
       color: #fffdf7;
-      box-shadow: 0 10px 24px rgba(6, 53, 45, 0.22);
+      box-shadow: 0 8px 20px rgba(6, 53, 45, 0.2);
     }
 
     .group-tile-top {
@@ -373,11 +529,7 @@
       margin-bottom: 4px;
     }
 
-    .group-flower {
-      font-size: 1.45rem;
-      display: inline-block;
-      animation: floatGentle 3.6s ease-in-out infinite;
-    }
+    .group-flower { font-size: 1.4rem; }
 
     .group-badge-pill {
       font-size: 0.72rem;
@@ -397,106 +549,34 @@
 
     .group-tile-name {
       font-family: var(--font-display);
-      font-size: 1.24rem;
+      font-size: 1.22rem;
       font-weight: 700;
-      line-height: 1.15;
     }
 
     .group-tile-leader {
       font-size: 0.78rem;
-      opacity: 0.85;
+      opacity: 0.88;
       margin-top: 2px;
       font-weight: 600;
     }
 
-    .hub-buttons {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .hub-btn {
-      border-radius: 16px;
-      padding: 15px 16px;
-      text-align: left;
-      cursor: pointer;
-      border: 1.5px solid var(--gold);
-      background: linear-gradient(145deg, #fffdf9, var(--gold-soft));
-      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .hub-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(6, 53, 45, 0.1);
-    }
-
-    .hub-btn.active-hub {
-      background: linear-gradient(145deg, var(--emerald), var(--emerald-deep));
-      color: #fffdf7;
-    }
-
-    .hub-btn-name {
-      font-family: var(--font-display);
-      font-size: 1.24rem;
-      font-weight: 700;
-    }
-
-    .hub-btn-desc {
-      font-size: 0.78rem;
-      opacity: 0.85;
-      line-height: 1.35;
-    }
-
-    .active-group-banner {
+    .add-group-bar {
       background: var(--gold-soft);
-      border: 1px solid var(--gold);
+      border: 1px dashed var(--gold);
       border-radius: 14px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 90px auto;
       gap: 8px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--emerald-deep);
+      align-items: end;
     }
 
-    .sub-nav {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .sub-tab {
-      flex: 1;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .sub-tab.active {
-      background: var(--emerald);
-      color: #fffdf7;
-      border-color: var(--gold);
-    }
-
-    /* ================= DAILY OVERVIEW ================= */
+    /* ================= DAILY OVERVIEW & CONTROLS ================= */
     .home-panel {
-      background: var(--card);
+      background: #faf6ee;
       border: 1px solid var(--gold-light);
-      border-radius: 18px;
-      padding: 15px 16px;
+      border-radius: 16px;
+      padding: 14px;
       margin-bottom: 14px;
     }
 
@@ -506,12 +586,12 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
     .home-heading {
       font-family: var(--font-display);
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       font-weight: 700;
       color: var(--emerald-deep);
     }
@@ -520,7 +600,7 @@
       font-size: 0.8rem;
       font-weight: 700;
       color: var(--emerald);
-      background: var(--gold-soft);
+      background: var(--card);
       border: 1px solid var(--gold-light);
       padding: 3px 10px;
       border-radius: 999px;
@@ -528,11 +608,11 @@
 
     .progress-track {
       width: 100%;
-      height: 9px;
-      background: #efe7d6;
+      height: 8px;
+      background: #e9e0cd;
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     .progress-fill {
@@ -549,8 +629,8 @@
     }
 
     .stat-box {
-      border-radius: 13px;
-      padding: 10px 8px;
+      border-radius: 12px;
+      padding: 9px 6px;
       text-align: center;
       border: 1px solid transparent;
     }
@@ -560,16 +640,15 @@
     .stat-box.s-izin { background: var(--warn-bg); color: var(--warn-tx); border-color: #fcd34d; }
     .stat-box.s-hasta { background: var(--info-bg); color: var(--info-tx); border-color: #7dd3fc; }
 
-    .stat-num { font-size: 1.18rem; font-weight: 800; }
+    .stat-num { font-size: 1.14rem; font-weight: 800; }
     .stat-num.bump { animation: popSelect 0.3s ease; }
-    .stat-label { font-size: 0.74rem; font-weight: 700; margin-top: 2px; }
+    .stat-label { font-size: 0.72rem; font-weight: 700; margin-top: 2px; }
 
-    /* ================= CONTROLS & STUDENT CARDS ================= */
     .controls-bar {
-      background: var(--card);
+      background: #faf6ee;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 16px;
+      border-radius: 14px;
+      padding: 11px 14px;
       margin-bottom: 14px;
       display: flex;
       flex-wrap: wrap;
@@ -593,7 +672,7 @@
       padding: 7px 10px;
       font-size: 0.88rem;
       color: var(--text);
-      background: var(--gold-soft);
+      background: var(--card);
       font-weight: 600;
       outline: none;
     }
@@ -602,25 +681,25 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .student-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-left: 4px solid var(--gold);
-      border-radius: 16px;
-      padding: 13px 15px;
+      border-radius: 15px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
-      animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: fadeSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .student-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(6, 53, 45, 0.07);
+      box-shadow: 0 7px 18px rgba(6, 53, 45, 0.06);
     }
 
     .student-top {
@@ -634,7 +713,7 @@
     .student-name {
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: 1.24rem;
+      font-size: 1.22rem;
       color: var(--emerald-deep);
       display: flex;
       align-items: center;
@@ -658,7 +737,7 @@
 
     .juz-tur-pill {
       font-family: var(--font-body);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       background: var(--gold-soft);
       border: 1px solid var(--gold-light);
@@ -692,10 +771,9 @@
     .st-btn.active-izin { background: var(--warn-bg); color: var(--warn-tx); border-color: #fbbf24; }
     .st-btn.active-hasta { background: var(--info-bg); color: var(--info-tx); border-color: #38bdf8; }
 
-    /* Öğrenci Verileri Form Grid */
     .student-data-inputs {
       display: grid;
-      grid-template-columns: 1fr 130px 90px 90px;
+      grid-template-columns: 1fr 140px 85px 85px;
       gap: 8px;
       align-items: center;
     }
@@ -715,25 +793,24 @@
       margin-bottom: 3px;
     }
 
-    /* ================= BUTTONS & PREVIEW ================= */
     .action-bar {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .btn {
       border: none;
       border-radius: 14px;
-      padding: 13px 14px;
+      padding: 13px 16px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 8px;
       transition: transform 0.14s ease, opacity 0.15s ease;
     }
 
@@ -766,11 +843,10 @@
     }
 
     .wa-preview-card {
-      background: var(--card);
+      background: #faf6ee;
       border: 1px solid var(--gold-light);
-      border-radius: 16px;
-      padding: 15px;
-      margin-bottom: 24px;
+      border-radius: 15px;
+      padding: 14px;
     }
 
     .wa-preview-title {
@@ -782,7 +858,7 @@
     }
 
     pre.wa-text {
-      background: var(--gold-soft);
+      background: var(--card);
       border: 1px dashed var(--gold);
       border-radius: 12px;
       padding: 12px;
@@ -792,11 +868,10 @@
       word-break: break-word;
     }
 
-    /* ================= SUMMARY TABLE ================= */
     .table-wrap {
       background: var(--card);
       border: 1px solid var(--gold-light);
-      border-radius: 16px;
+      border-radius: 15px;
       overflow-x: auto;
     }
 
@@ -833,8 +908,9 @@
       font-weight: 600;
     }
 
-    @media (max-width: 640px) {
-      .groups-grid, .hub-buttons, .leader-grid { grid-template-columns: 1fr; }
+    @media (max-width: 680px) {
+      .menu-launcher-grid { grid-template-columns: 1fr; }
+      .groups-grid, .leader-grid, .add-group-bar { grid-template-columns: 1fr; }
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .action-bar { grid-template-columns: 1fr; }
       .status-group { grid-template-columns: repeat(2, 1fr); }
@@ -845,6 +921,16 @@
   </style>
 </head>
 <body>
+
+  <!-- ALLAH RAZI OLSUN CELEBRATION OVERLAY -->
+  <div id="blessingOverlay" class="blessing-overlay hidden" aria-hidden="true">
+    <div class="blessing-card">
+      <div class="blessing-flowers">🪷 🌹 🌷 🌺</div>
+      <div class="blessing-figure">🤲🏻</div>
+      <div class="blessing-title">Allah razı olsun</div>
+      <div class="blessing-sub">Kayıt başarıyla tamamlandı</div>
+    </div>
+  </div>
 
   <!-- PIN LOGIN SCREEN -->
   <div id="pinScreen" class="pin-screen">
@@ -867,10 +953,10 @@
           <div class="brand-lantern">🏮</div>
           <div>
             <div class="brand-title">ETahfidz / SMART / HAFİZLİK</div>
-            <div class="brand-sub">4 Grup • Osmanlı Cüz & Tur Hafızlık Sistemi</div>
+            <div class="brand-sub">Hafızlık, Cüz & Tur Takip Sistemi</div>
           </div>
         </div>
-        <button id="logoutBtn" class="btn-outline">Çıkış</button>
+        <button id="logoutBtn" class="btn-outline" type="button">Çıkış</button>
       </div>
 
       <div class="header-meta-row">
@@ -883,89 +969,95 @@
       </svg>
     </div>
 
-    <!-- ANA SAYFA (4 CREATIVE GROUP CARDS + 2 CORE BUTTONS) -->
-    <section class="hub-card" aria-label="Ana Sayfa ve 4 Grup">
-      <div class="hub-title">
-        <span>🕌 Ana Sayfa • 4 Grup</span>
-        <span class="hub-title-hint">Grup seçin, WA mesajı seçili gruba özel hazırlanır</span>
+    <!-- CLEAN CREATIVE ANA SAYFA (ONLY MENU LAUNCHERS) -->
+    <section class="main-menu-shell" aria-label="Ana Sayfa Menüleri">
+      <div class="main-menu-header">
+        <span class="main-menu-title">🕌 Ana Sayfa</span>
+        <span id="activeGroupPill" class="home-rate">🪷 Grup 1 • Agus arya</span>
       </div>
 
-      <div id="groupsGrid" class="groups-grid"></div>
-
-      <div class="hub-buttons">
-        <button id="hubDailyBtn" class="hub-btn active-hub" type="button">
-          <span class="hub-btn-name">📖 Günlük Ders Verme</span>
-          <span class="hub-btn-desc">Seçili grubun günlük setoranı ve grup WA mesajı</span>
+      <div class="menu-launcher-grid">
+        <button id="menuDailyBtn" class="menu-pill-btn is-open" type="button">
+          <span class="menu-pill-icon">📖</span>
+          <span class="menu-pill-label">Günlük Ders Verme</span>
+          <span class="menu-pill-sub">Aç / Kapat</span>
         </button>
-        <button id="hubStudentsBtn" class="hub-btn" type="button">
-          <span class="hub-btn-name">👥 Öğrenci Verileri</span>
-          <span class="hub-btn-desc">4 grubun pengurus, Cüz ve Tur bilgilerini düzenle</span>
+
+        <button id="menuStudentsBtn" class="menu-pill-btn" type="button">
+          <span class="menu-pill-icon">👥</span>
+          <span class="menu-pill-label">Öğrenci Verileri</span>
+          <span class="menu-pill-sub">Aç / Kapat</span>
+        </button>
+
+        <button id="menuGroupsBtn" class="menu-pill-btn" type="button">
+          <span class="menu-pill-icon">💐</span>
+          <span class="menu-pill-label">Gruplar</span>
+          <span class="menu-pill-sub">Aç / Kapat</span>
         </button>
       </div>
     </section>
 
-    <!-- ACTIVE GROUP INDICATOR -->
-    <div id="activeGroupBanner" class="active-group-banner"></div>
-
-    <!-- SECTION 1: GÜNLÜK DERS VERME -->
-    <div id="sectionDaily" class="anim-view">
-      <div class="home-panel">
-        <div class="home-top">
-          <div id="dailySummaryHeading" class="home-heading">📊 Grup Ders Özeti</div>
-          <div id="homeRateBadge" class="home-rate">Setor Oranı: 0%</div>
-        </div>
-        <div class="progress-track">
-          <div id="homeProgressFill" class="progress-fill"></div>
-        </div>
-        <div class="stats-grid">
-          <div class="stat-box s-setor">
-            <div id="cntSetor" class="stat-num">0</div>
-            <div class="stat-label">Setor ✅</div>
-          </div>
-          <div class="stat-box s-vermeyen">
-            <div id="cntVermeyen" class="stat-num">0</div>
-            <div class="stat-label">Vermeyen ❌</div>
-          </div>
-          <div class="stat-box s-izin">
-            <div id="cntIzin" class="stat-num">0</div>
-            <div class="stat-label">İzinli 📌</div>
-          </div>
-          <div class="stat-box s-hasta">
-            <div id="cntHasta" class="stat-num">0</div>
-            <div class="stat-label">Hasta 🤒</div>
-          </div>
+    <!-- PANEL 1: GÜNLÜK DERS VERME -->
+    <div id="panelDaily" class="panel-box anim-drawer">
+      <div class="panel-head">
+        <span id="panelDailyTitle" class="panel-head-title">📖 Günlük Ders Verme</span>
+        <div style="display:flex; gap:6px;">
+          <button id="toggleSummaryBtn" class="close-panel-btn" type="button">📊 Genel Toplam</button>
+          <button id="closeDailyBtn" class="close-panel-btn" type="button">✕</button>
         </div>
       </div>
 
-      <div class="controls-bar">
-        <div class="date-box">
-          <label for="datePicker">📅 Tarih:</label>
-          <input type="date" id="datePicker" />
+      <div id="dailySubInput">
+        <div class="home-panel">
+          <div class="home-top">
+            <div id="dailySummaryHeading" class="home-heading">📊 Grup Özeti</div>
+            <div id="homeRateBadge" class="home-rate">Setor Oranı: 0%</div>
+          </div>
+          <div class="progress-track">
+            <div id="homeProgressFill" class="progress-fill"></div>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-box s-setor">
+              <div id="cntSetor" class="stat-num">0</div>
+              <div class="stat-label">Setor ✅</div>
+            </div>
+            <div class="stat-box s-vermeyen">
+              <div id="cntVermeyen" class="stat-num">0</div>
+              <div class="stat-label">Vermeyen ❌</div>
+            </div>
+            <div class="stat-box s-izin">
+              <div id="cntIzin" class="stat-num">0</div>
+              <div class="stat-label">İzinli 📌</div>
+            </div>
+            <div class="stat-box s-hasta">
+              <div id="cntHasta" class="stat-num">0</div>
+              <div class="stat-label">Hasta 🤒</div>
+            </div>
+          </div>
         </div>
-        <button id="todayBtn" class="st-btn" type="button" style="padding:7px 14px; background:var(--gold-soft); border-color:var(--gold);">Bugün</button>
-      </div>
 
-      <div class="sub-nav">
-        <button id="subDailyInputBtn" class="sub-tab active" type="button">✍️ Günlük Giriş</button>
-        <button id="subSummaryBtn" class="sub-tab" type="button">📈 Genel Toplam</button>
-      </div>
+        <div class="controls-bar">
+          <div class="date-box">
+            <label for="datePicker">📅 Tarih:</label>
+            <input type="date" id="datePicker" />
+          </div>
+          <button id="todayBtn" class="st-btn" type="button" style="padding:7px 14px; background:var(--gold-soft); border-color:var(--gold);">Bugün</button>
+        </div>
 
-      <div id="dailyInputTab">
         <div id="studentList" class="student-list"></div>
 
         <div class="action-bar">
           <button id="saveBtn" class="btn btn-primary" type="button">💾 Kaydet</button>
-          <button id="copyBtn" class="btn btn-primary" type="button">📋 Kopyala</button>
-          <button id="waBtn" class="btn btn-wa" type="button">📲 Grup WA Gönder</button>
+          <button id="waBtn" class="btn btn-wa" type="button">📲 WhatsApp'a Gönder</button>
         </div>
 
         <div class="wa-preview-card">
-          <div id="waPreviewTitle" class="wa-preview-title">📜 Grup WhatsApp Mesaj Önizlemesi</div>
+          <div id="waPreviewTitle" class="wa-preview-title">📜 WhatsApp Mesaj Önizlemesi</div>
           <pre id="waPreview" class="wa-text"></pre>
         </div>
       </div>
 
-      <div id="dailySummaryTab" class="hidden anim-view">
+      <div id="dailySubSummary" class="hidden anim-drawer">
         <div class="table-wrap">
           <table>
             <thead>
@@ -985,25 +1077,64 @@
       </div>
     </div>
 
-    <!-- SECTION 2: ÖĞRENCİ VERİLERİ (4 GRUP PENGURUS, CÜZ & TUR) -->
-    <div id="sectionStudents" class="hidden anim-view">
-      <div class="hub-card" style="margin-bottom:14px;">
-        <div class="hub-title">
-          <span>👨🏻‍💼 4 Grup Pengurus (Sorumlu)</span>
-          <span class="hub-title-hint">Her grup için pengurus adını belirleyin</span>
+    <!-- PANEL 2: ÖĞRENCİ VERİLERİ -->
+    <div id="panelStudents" class="panel-box hidden anim-drawer">
+      <div class="panel-head">
+        <span class="panel-head-title">👥 Öğrenci Verileri (Grup, Hoca, Cüz & Tur)</span>
+        <div style="display:flex; gap:6px;">
+          <button id="addStudentRowBtn" class="close-panel-btn" type="button">+ Öğrenci Ekle</button>
+          <button id="closeStudentsBtn" class="close-panel-btn" type="button">✕</button>
         </div>
-        <div id="leadersGrid" class="leader-grid"></div>
       </div>
 
-      <div class="controls-bar">
-        <div class="date-box">🕌 Öğrenci Listesi (Grup, Cüz & Tur)</div>
-        <button id="addStudentRowBtn" class="st-btn" type="button" style="padding:7px 14px; background:var(--gold-soft); border-color:var(--gold);">+ Öğrenci Ekle</button>
+      <div class="hub-title" style="margin-bottom:8px;">
+        <span>👨🏻‍💼 Grup Hocaları</span>
       </div>
+      <div id="leadersGrid" class="leader-grid"></div>
 
       <div id="studentDataList" class="student-list"></div>
 
-      <div class="action-bar" style="grid-template-columns: 1fr;">
-        <button id="saveStudentsBtn" class="btn btn-primary" type="button">💾 Grup, Pengurus, Cüz & Tur Kaydet</button>
+      <div class="action-bar" style="grid-template-columns: 1fr; margin-bottom:0;">
+        <button id="saveStudentsBtn" class="btn btn-primary" type="button">💾 Kaydet</button>
+      </div>
+    </div>
+
+    <!-- PANEL 3: GRUPLAR (SEÇ & GRUP EKLE) -->
+    <div id="panelGroups" class="panel-box hidden anim-drawer">
+      <div class="panel-head">
+        <span class="panel-head-title">💐 Gruplar & Grup Ekleme</span>
+        <button id="closeGroupsBtn" class="close-panel-btn" type="button">✕</button>
+      </div>
+
+      <div id="groupsGrid" class="groups-grid"></div>
+
+      <div class="add-group-bar">
+        <div>
+          <span class="field-lbl">Yeni Grup Adı</span>
+          <input type="text" id="newGroupTitleInput" style="width:100%;" placeholder="Örn: Grup 5" />
+        </div>
+        <div>
+          <span class="field-lbl">Hoca Adı</span>
+          <input type="text" id="newGroupLeaderInput" style="width:100%;" placeholder="Hoca adı" />
+        </div>
+        <div>
+          <span class="field-lbl">Çiçek</span>
+          <select id="newGroupFlowerSelect" style="width:100%;">
+            <option value="🌸">🌸</option>
+            <option value="🌼">🌼</option>
+            <option value="🌻">🌻</option>
+            <option value="💐">💐</option>
+            <option value="🪷">🪷</option>
+            <option value="🌹">🌹</option>
+            <option value="🌷">🌷</option>
+            <option value="🌺">🌺</option>
+          </select>
+        </div>
+        <button id="addGroupBtn" class="btn btn-primary" type="button" style="padding:9px 14px;">+ Grup Ekle</button>
+      </div>
+
+      <div class="action-bar" style="grid-template-columns: 1fr; margin-top:12px; margin-bottom:0;">
+        <button id="saveGroupsBtn" class="btn btn-primary" type="button">💾 Grupları Kaydet</button>
       </div>
     </div>
   </div>
@@ -1020,19 +1151,23 @@
       vermeyen: String.fromCodePoint(0x274C),    // ❌
       izin: String.fromCodePoint(0x1F4CC),        // 📌
       hasta: String.fromCodePoint(0x1F912),       // 🤒
-      flowers: {
-        "Grup 1": String.fromCodePoint(0x1FAB7), // 🪷
-        "Grup 2": String.fromCodePoint(0x1F339), // 🌹
-        "Grup 3": String.fromCodePoint(0x1F337), // 🌷
-        "Grup 4": String.fromCodePoint(0x1F33A)  // 🌺
-      }
+      autoFlowers: [
+        String.fromCodePoint(0x1FAB7), // 🪷
+        String.fromCodePoint(0x1F339), // 🌹
+        String.fromCodePoint(0x1F337), // 🌷
+        String.fromCodePoint(0x1F33A), // 🌺
+        String.fromCodePoint(0x1F338), // 🌸
+        String.fromCodePoint(0x1F33C), // 🌼
+        String.fromCodePoint(0x1F33B), // 🌻
+        String.fromCodePoint(0x1F490)  // 💐
+      ]
     };
 
     const DEFAULT_GROUPS = [
-      { id: "Grup 1", title: "Grup 1", leader: "Agus arya" },
-      { id: "Grup 2", title: "Grup 2", leader: "Pengurus 2" },
-      { id: "Grup 3", title: "Grup 3", leader: "Pengurus 3" },
-      { id: "Grup 4", title: "Grup 4", leader: "Pengurus 4" }
+      { id: "Grup 1", title: "Grup 1", leader: "Agus arya", flower: EMOJI.autoFlowers[0] },
+      { id: "Grup 2", title: "Grup 2", leader: "Hoca 2", flower: EMOJI.autoFlowers[1] },
+      { id: "Grup 3", title: "Grup 3", leader: "Hoca 3", flower: EMOJI.autoFlowers[2] },
+      { id: "Grup 4", title: "Grup 4", leader: "Hoca 4", flower: EMOJI.autoFlowers[3] }
     ];
 
     const DAYS_TR = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
@@ -1055,7 +1190,9 @@
     let students = [];
     let dailyEntries = {};
     let summaryData = [];
+    let showSummaryInsideDaily = false;
 
+    const blessingOverlay = document.getElementById("blessingOverlay");
     const pinScreen = document.getElementById("pinScreen");
     const pinCard = document.getElementById("pinCard");
     const appScreen = document.getElementById("appScreen");
@@ -1063,20 +1200,32 @@
     const pinSubmitBtn = document.getElementById("pinSubmitBtn");
     const pinError = document.getElementById("pinError");
 
-    const groupsGridEl = document.getElementById("groupsGrid");
-    const activeGroupBannerEl = document.getElementById("activeGroupBanner");
+    const activeGroupPillEl = document.getElementById("activeGroupPill");
+    const menuDailyBtn = document.getElementById("menuDailyBtn");
+    const menuStudentsBtn = document.getElementById("menuStudentsBtn");
+    const menuGroupsBtn = document.getElementById("menuGroupsBtn");
+
+    const panelDaily = document.getElementById("panelDaily");
+    const panelStudents = document.getElementById("panelStudents");
+    const panelGroups = document.getElementById("panelGroups");
+
+    const closeDailyBtn = document.getElementById("closeDailyBtn");
+    const closeStudentsBtn = document.getElementById("closeStudentsBtn");
+    const closeGroupsBtn = document.getElementById("closeGroupsBtn");
+    const toggleSummaryBtn = document.getElementById("toggleSummaryBtn");
+    const dailySubInput = document.getElementById("dailySubInput");
+    const dailySubSummary = document.getElementById("dailySubSummary");
+
+    const panelDailyTitleEl = document.getElementById("panelDailyTitle");
     const dailySummaryHeadingEl = document.getElementById("dailySummaryHeading");
     const waPreviewTitleEl = document.getElementById("waPreviewTitle");
 
-    const hubDailyBtn = document.getElementById("hubDailyBtn");
-    const hubStudentsBtn = document.getElementById("hubStudentsBtn");
-    const sectionDaily = document.getElementById("sectionDaily");
-    const sectionStudents = document.getElementById("sectionStudents");
-
-    const subDailyInputBtn = document.getElementById("subDailyInputBtn");
-    const subSummaryBtn = document.getElementById("subSummaryBtn");
-    const dailyInputTab = document.getElementById("dailyInputTab");
-    const dailySummaryTab = document.getElementById("dailySummaryTab");
+    const groupsGridEl = document.getElementById("groupsGrid");
+    const newGroupTitleInput = document.getElementById("newGroupTitleInput");
+    const newGroupLeaderInput = document.getElementById("newGroupLeaderInput");
+    const newGroupFlowerSelect = document.getElementById("newGroupFlowerSelect");
+    const addGroupBtn = document.getElementById("addGroupBtn");
+    const saveGroupsBtn = document.getElementById("saveGroupsBtn");
 
     const datePicker = document.getElementById("datePicker");
     const todayBtn = document.getElementById("todayBtn");
@@ -1087,7 +1236,6 @@
     const addStudentRowBtn = document.getElementById("addStudentRowBtn");
     const saveStudentsBtn = document.getElementById("saveStudentsBtn");
     const saveBtn = document.getElementById("saveBtn");
-    const copyBtn = document.getElementById("copyBtn");
     const waBtn = document.getElementById("waBtn");
     const waPreviewEl = document.getElementById("waPreview");
     const summaryBodyEl = document.getElementById("summaryBody");
@@ -1114,12 +1262,51 @@
       return `${DAYS_TR[dt.getDay()]} ${dt.getDate()} ${MONTHS_TR[dt.getMonth()]} ${dt.getFullYear()}`;
     }
 
+    function playAllahRaziOlsun() {
+      blessingOverlay.classList.remove("hidden");
+      const card = blessingOverlay.querySelector(".blessing-card");
+      card.style.animation = "none";
+      void card.offsetWidth;
+      card.style.animation = "thankBow 0.55s cubic-bezier(0.22, 1, 0.36, 1) both";
+
+      clearTimeout(playAllahRaziOlsun._timer);
+      playAllahRaziOlsun._timer = setTimeout(() => {
+        blessingOverlay.classList.add("hidden");
+      }, 2100);
+    }
+
+    function syncGroupsWithStudents() {
+      if (!Array.isArray(groups) || groups.length === 0) {
+        groups = JSON.parse(JSON.stringify(DEFAULT_GROUPS));
+      }
+      const existingIds = new Set(groups.map((g) => g.id));
+      students.forEach((st, idx) => {
+        const gid = String(st.group || "Grup 1").trim();
+        st.group = gid;
+        if (!existingIds.has(gid)) {
+          existingIds.add(gid);
+          groups.push({
+            id: gid,
+            title: gid,
+            leader: `Hoca ${groups.length + 1}`,
+            flower: EMOJI.autoFlowers[(groups.length + idx) % EMOJI.autoFlowers.length]
+          });
+        }
+      });
+      if (!groups.some((g) => g.id === activeGroupId)) {
+        activeGroupId = groups[0].id;
+      }
+    }
+
     function getGroupObj(groupId) {
-      return groups.find((g) => g.id === groupId) || DEFAULT_GROUPS[0];
+      return groups.find((g) => g.id === groupId) || groups[0] || DEFAULT_GROUPS[0];
     }
 
     function getGroupFlower(groupId) {
-      return EMOJI.flowers[groupId] || EMOJI.flowers["Grup 1"];
+      const grp = getGroupObj(groupId);
+      if (grp && grp.flower) return grp.flower;
+      const idx = Math.max(0, groups.findIndex((g) => g.id === groupId));
+      return EMOJI.autoFlowers[idx % EMOJI.autoFlowers.length];
     }
 
     function getStudentsByGroup(groupId) {
@@ -1148,7 +1335,7 @@
       t.textContent = msg;
       t.classList.remove("hidden");
       clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => t.classList.add("hidden"), 2600);
+      showToast._timer = setTimeout(() => t.classList.add("hidden"), 2500);
     }
 
     async function parseSafeJson(response) {
@@ -1157,9 +1344,9 @@
         return JSON.parse(rawText);
       } catch (e) {
         if (rawText.includes("accounts.google.com") || rawText.includes("ServiceLogin")) {
-          throw new Error("Apps Script erişim izni 'Anyone' (Herkes) olarak ayarlanmamış.");
+          throw new Error("Apps Script erişim izni 'Herkes' (Anyone) olarak ayarlanmamış.");
         }
-        throw new Error("Sunucudan geçersiz yanıt (HTML) döndü. SCRIPT_URL (/exec) bağlantısını kontrol edin.");
+        throw new Error("Geçersiz sunucu yanıtı. SCRIPT_URL (/exec) bağlantısını kontrol edin.");
       }
     }
 
@@ -1207,12 +1394,20 @@
       }
 
       if (Array.isArray(data.groups) && data.groups.length > 0) {
-        groups = data.groups;
+        groups = data.groups.map((g, idx) => ({
+          id: String(g.id || `Grup ${idx + 1}`).trim(),
+          title: String(g.title || g.id || `Grup ${idx + 1}`).trim(),
+          leader: String(g.leader || `Hoca ${idx + 1}`).trim(),
+          flower: String(g.flower || EMOJI.autoFlowers[idx % EMOJI.autoFlowers.length]).trim()
+        }));
       }
+
       students = (data.students || []).map((st) => ({
         ...st,
-        group: st.group || "Grup 1"
+        group: String(st.group || (groups[0] && groups[0].id) || "Grup 1").trim()
       }));
+
+      syncGroupsWithStudents();
       dailyEntries = data.dailyStatus || {};
       summaryData = data.summary || [];
 
@@ -1221,15 +1416,17 @@
     }
 
     function refreshAllUI() {
+      syncGroupsWithStudents();
       const grp = getGroupObj(activeGroupId);
       const flower = getGroupFlower(activeGroupId);
 
       turkishDateDisplay.textContent = `${flower}${formatTurkishDate(currentDate)}${flower}`;
-      dailySummaryHeadingEl.textContent = `📊 ${flower} ${grp.title} Ders Özeti`;
+      activeGroupPillEl.textContent = `${flower} ${grp.title} • ${grp.leader || "Hoca"}`;
+      panelDailyTitleEl.textContent = `📖 Günlük Ders Verme (${flower} ${grp.title})`;
+      dailySummaryHeadingEl.textContent = `📊 ${flower} ${grp.title} Özeti`;
       waPreviewTitleEl.textContent = `📜 ${flower} ${grp.title} WhatsApp Mesaj Önizlemesi`;
 
       renderGroupsGrid();
-      renderActiveGroupBanner();
       renderStudents();
       renderLeadersEditor();
       renderStudentDataEditor();
@@ -1255,7 +1452,7 @@
             <span class="group-badge-pill">${grpStudents.length} Öğrenci • ${setorCount} ✅</span>
           </div>
           <div class="group-tile-name">${grp.title}</div>
-          <div class="group-tile-leader">${EMOJI.teacher} ${grp.leader || "-"}</div>
+          <div class="group-tile-leader">${EMOJI.teacher} Hoca: ${grp.leader || "-"}</div>
         `;
         btn.addEventListener("click", () => {
           activeGroupId = grp.id;
@@ -1264,15 +1461,6 @@
         });
         groupsGridEl.appendChild(btn);
       });
-    }
-
-    function renderActiveGroupBanner() {
-      const grp = getGroupObj(activeGroupId);
-      const flower = getGroupFlower(activeGroupId);
-      activeGroupBannerEl.innerHTML = `
-        <span>${flower} Aktif Grup: <strong>${grp.title}</strong></span>
-        <span>${EMOJI.teacher} Pengurus: <strong>${grp.leader || "-"}</strong></span>
-      `;
     }
 
     function updateHomeOverview() {
@@ -1303,12 +1491,12 @@
       studentListEl.innerHTML = "";
 
       if (grpStudents.length === 0) {
-        studentListEl.innerHTML = `<div class="student-card">${grp.title} için henüz öğrenci yok. 'Öğrenci Verileri' bölümünden öğrenci ekleyin.</div>`;
+        studentListEl.innerHTML = `<div class="student-card">${grp.title} için henüz öğrenci yok. 'Öğrenci Verileri' menüsünden öğrenci ekleyin.</div>`;
         return;
       }
 
       grpStudents.forEach((st, idx) => {
-        const entry = dailyEntries[st.id] || { status: "Setor", juz: st.juz || 1, tur: st.tur || 1 };
+        const entry = dailyEntries[st.id] || { status: "Setor" };
         const selected = entry.status;
 
         const card = document.createElement("div");
@@ -1353,7 +1541,6 @@
       });
     }
 
-    // Pesan WhatsApp dihitung khusus per grup aktif dengan bunga khas grup tersebut
     function buildWhatsAppMessage() {
       const grp = getGroupObj(activeGroupId);
       const flower = getGroupFlower(activeGroupId);
@@ -1362,7 +1549,7 @@
 
       const lines = [
         `${flower}${trDate}${flower}`,
-        `${EMOJI.teacher}: ${grp.leader || "Agus arya"}`,
+        `${EMOJI.teacher}: ${grp.leader || "Hoca"}`,
         `ders veren :`
       ];
 
@@ -1387,13 +1574,13 @@
         box.className = "student-card";
         box.style.gap = "4px";
         box.innerHTML = `
-          <span class="field-lbl">${flower} ${grp.title} Pengurus</span>
-          <input type="text" class="leader-input" value="${grp.leader || ""}" placeholder="Pengurus adı" />
+          <span class="field-lbl">${flower} ${grp.title} • Hoca</span>
+          <input type="text" class="leader-input" value="${grp.leader || ""}" placeholder="Hoca adı" />
         `;
         const inp = box.querySelector(".leader-input");
         inp.addEventListener("input", () => {
           groups[idx].leader = inp.value;
-          renderActiveGroupBanner();
+          activeGroupPillEl.textContent = `${getGroupFlower(activeGroupId)} ${getGroupObj(activeGroupId).title} • ${getGroupObj(activeGroupId).leader || "Hoca"}`;
           renderGroupsGrid();
           updateWhatsAppPreview();
         });
@@ -1420,7 +1607,7 @@
             <div>
               <span class="field-lbl">Grup</span>
               <select class="edit-group" style="width:100%;">
-                ${groups.map((g) => `<option value="${g.id}" ${(st.group || "Grup 1") === g.id ? "selected" : ""}>${getGroupFlower(g.id)} ${g.title}</option>`).join("")}
+                ${groups.map((g) => `<option value="${g.id}" ${(st.group || groups[0].id) === g.id ? "selected" : ""}>${getGroupFlower(g.id)} ${g.title}</option>`).join("")}
               </select>
             </div>
             <div>
@@ -1487,53 +1674,151 @@
       });
     }
 
-    function revealAppScreen() {
-      pinScreen.classList.add("hidden");
-      appScreen.classList.remove("hidden");
-      appScreen.classList.remove("anim-enter");
-      void appScreen.offsetWidth;
-      appScreen.classList.add("anim-enter");
+    /* ================= MENU LAUNCHER TOGGLE ================= */
+    function toggleMenuPanel(target) {
+      const map = {
+        daily: { btn: menuDailyBtn, panel: panelDaily },
+        students: { btn: menuStudentsBtn, panel: panelStudents },
+        groups: { btn: menuGroupsBtn, panel: panelGroups }
+      };
+
+      Object.entries(map).forEach(([key, obj]) => {
+        if (key === target) {
+          const willOpen = obj.panel.classList.contains("hidden");
+          if (willOpen) {
+            obj.panel.classList.remove("hidden");
+            obj.panel.classList.remove("anim-drawer");
+            void obj.panel.offsetWidth;
+            obj.panel.classList.add("anim-drawer");
+            obj.btn.classList.add("is-open");
+          } else {
+            obj.panel.classList.add("hidden");
+            obj.btn.classList.remove("is-open");
+          }
+        } else {
+          obj.panel.classList.add("hidden");
+          obj.btn.classList.remove("is-open");
+        }
+      });
+
+      refreshAllUI();
     }
 
-    function switchHub(mode) {
-      if (mode === "daily") {
-        hubDailyBtn.classList.add("active-hub");
-        hubStudentsBtn.classList.remove("active-hub");
-        sectionStudents.classList.add("hidden");
-        sectionDaily.classList.remove("hidden");
-        sectionDaily.classList.remove("anim-view");
-        void sectionDaily.offsetWidth;
-        sectionDaily.classList.add("anim-view");
-        refreshAllUI();
-      } else {
-        hubStudentsBtn.classList.add("active-hub");
-        hubDailyBtn.classList.remove("active-hub");
-        sectionDaily.classList.add("hidden");
-        sectionStudents.classList.remove("hidden");
-        sectionStudents.classList.remove("anim-view");
-        void sectionStudents.offsetWidth;
-        sectionStudents.classList.add("anim-view");
-        renderLeadersEditor();
-        renderStudentDataEditor();
-      }
-    }
+    menuDailyBtn.addEventListener("click", () => toggleMenuPanel("daily"));
+    menuStudentsBtn.addEventListener("click", () => toggleMenuPanel("students"));
+    menuGroupsBtn.addEventListener("click", () => toggleMenuPanel("groups"));
 
-    hubDailyBtn.addEventListener("click", () => switchHub("daily"));
-    hubStudentsBtn.addEventListener("click", () => switchHub("students"));
-
-    subDailyInputBtn.addEventListener("click", () => {
-      subDailyInputBtn.classList.add("active");
-      subSummaryBtn.classList.remove("active");
-      dailySummaryTab.classList.add("hidden");
-      dailyInputTab.classList.remove("hidden");
+    closeDailyBtn.addEventListener("click", () => {
+      panelDaily.classList.add("hidden");
+      menuDailyBtn.classList.remove("is-open");
     });
 
-    subSummaryBtn.addEventListener("click", () => {
-      subSummaryBtn.classList.add("active");
-      subDailyInputBtn.classList.remove("active");
-      dailyInputTab.classList.add("hidden");
-      dailySummaryTab.classList.remove("hidden");
-      renderSummary();
+    closeStudentsBtn.addEventListener("click", () => {
+      panelStudents.classList.add("hidden");
+      menuStudentsBtn.classList.remove("is-open");
+    });
+
+    closeGroupsBtn.addEventListener("click", () => {
+      panelGroups.classList.add("hidden");
+      menuGroupsBtn.classList.remove("is-open");
+    });
+
+    toggleSummaryBtn.addEventListener("click", () => {
+      showSummaryInsideDaily = !showSummaryInsideDaily;
+      if (showSummaryInsideDaily) {
+        dailySubInput.classList.add("hidden");
+        dailySubSummary.classList.remove("hidden");
+        toggleSummaryBtn.textContent = "✍️ Günlük Giriş";
+        renderSummary();
+      } else {
+        dailySubSummary.classList.add("hidden");
+        dailySubInput.classList.remove("hidden");
+        toggleSummaryBtn.textContent = "📊 Genel Toplam";
+      }
+    });
+
+    /* ================= ADD & SAVE GROUPS ================= */
+    addGroupBtn.addEventListener("click", () => {
+      const nextNum = groups.length + 1;
+      const rawTitle = newGroupTitleInput.value.trim() || `Grup ${nextNum}`;
+      const rawLeader = newGroupLeaderInput.value.trim() || `Hoca ${nextNum}`;
+      const pickedFlower = newGroupFlowerSelect.value || EMOJI.autoFlowers[groups.length % EMOJI.autoFlowers.length];
+
+      const newId = rawTitle;
+      if (groups.some((g) => g.id === newId)) {
+        showToast("Bu grup zaten mevcut!");
+        return;
+      }
+
+      groups.push({
+        id: newId,
+        title: rawTitle,
+        leader: rawLeader,
+        flower: pickedFlower
+      });
+
+      activeGroupId = newId;
+      newGroupTitleInput.value = "";
+      newGroupLeaderInput.value = "";
+      refreshAllUI();
+      showToast(`${pickedFlower} ${rawTitle} eklendi. Kaydetmeyi unutmayın!`);
+    });
+
+    async function persistGroupsAndStudents(showBlessing) {
+      const cleanGroups = groups.map((g, i) => ({
+        id: String(g.id || `Grup ${i + 1}`).trim(),
+        title: String(g.title || g.id || `Grup ${i + 1}`).trim(),
+        leader: String(g.leader || `Hoca ${i + 1}`).trim(),
+        flower: String(g.flower || EMOJI.autoFlowers[i % EMOJI.autoFlowers.length]).trim()
+      }));
+
+      const cleanList = students
+        .filter((s) => String(s.name || "").trim() !== "")
+        .map((s, idx) => ({
+          id: String(s.id || (idx + 1)),
+          name: String(s.name).trim(),
+          group: String(s.group || (cleanGroups[0] && cleanGroups[0].id) || "Grup 1").trim(),
+          juz: Math.max(1, Number(s.juz) || 1),
+          tur: Math.max(1, Number(s.tur) || 1)
+        }));
+
+      const res = await fetch(SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify({
+          action: "saveStudents",
+          pin: currentPin,
+          groups: cleanGroups,
+          students: cleanList
+        })
+      });
+      const data = await parseSafeJson(res);
+      if (!data.ok) throw new Error(data.error || "Kaydedilemedi.");
+
+      if (Array.isArray(data.groups) && data.groups.length > 0) {
+        groups = data.groups;
+      } else {
+        groups = cleanGroups;
+      }
+      students = data.students || cleanList;
+      if (data.summary) summaryData = data.summary;
+      normalizeDailyEntries();
+      refreshAllUI();
+      if (showBlessing) playAllahRaziOlsun();
+    }
+
+    saveGroupsBtn.addEventListener("click", async () => {
+      saveGroupsBtn.disabled = true;
+      saveGroupsBtn.classList.add("saving");
+      saveGroupsBtn.innerHTML = `<span class="spinner"></span> Kaydediliyor...`;
+      try {
+        await persistGroupsAndStudents(true);
+      } catch (err) {
+        showToast("Hata: " + err.message);
+      } finally {
+        saveGroupsBtn.disabled = false;
+        saveGroupsBtn.classList.remove("saving");
+        saveGroupsBtn.innerHTML = `💾 Grupları Kaydet`;
+      }
     });
 
     addStudentRowBtn.addEventListener("click", () => {
@@ -1548,45 +1833,13 @@
       saveStudentsBtn.classList.add("saving");
       saveStudentsBtn.innerHTML = `<span class="spinner"></span> Kaydediliyor...`;
       try {
-        const cleanGroups = groups.map((g, i) => ({
-          id: g.id,
-          title: (g.title || DEFAULT_GROUPS[i].title).trim(),
-          leader: (g.leader || DEFAULT_GROUPS[i].leader).trim()
-        }));
-
-        const cleanList = students
-          .filter((s) => String(s.name || "").trim() !== "")
-          .map((s, idx) => ({
-            id: String(s.id || (idx + 1)),
-            name: String(s.name).trim(),
-            group: s.group || activeGroupId,
-            juz: Math.max(1, Number(s.juz) || 1),
-            tur: Math.max(1, Number(s.tur) || 1)
-          }));
-
-        const res = await fetch(SCRIPT_URL, {
-          method: "POST",
-          body: JSON.stringify({
-            action: "saveStudents",
-            pin: currentPin,
-            groups: cleanGroups,
-            students: cleanList
-          })
-        });
-        const data = await parseSafeJson(res);
-        if (!data.ok) throw new Error(data.error || "Kaydedilemedi.");
-
-        if (Array.isArray(data.groups)) groups = data.groups;
-        students = data.students || cleanList;
-        normalizeDailyEntries();
-        refreshAllUI();
-        showToast("4 Grup & Öğrenci verileri kaydedildi ✅");
+        await persistGroupsAndStudents(true);
       } catch (err) {
         showToast("Hata: " + err.message);
       } finally {
         saveStudentsBtn.disabled = false;
         saveStudentsBtn.classList.remove("saving");
-        saveStudentsBtn.innerHTML = `💾 Grup, Pengurus, Cüz & Tur Kaydet`;
+        saveStudentsBtn.innerHTML = `💾 Kaydet`;
       }
     });
 
@@ -1606,7 +1859,11 @@
         currentPin = entered;
         await loadData(getTodayISO());
         sessionStorage.setItem("etahfidz_pin", currentPin);
-        revealAppScreen();
+        pinScreen.classList.add("hidden");
+        appScreen.classList.remove("hidden");
+        appScreen.classList.remove("anim-enter");
+        void appScreen.offsetWidth;
+        appScreen.classList.add("anim-enter");
         showToast("Hoş geldiniz ✨");
       } catch (err) {
         pinError.textContent = err.message || "Hatalı PIN kodu!";
@@ -1671,15 +1928,15 @@
         const data = await parseSafeJson(res);
         if (!data.ok) throw new Error(data.error || "Kaydedilemedi.");
 
+        if (Array.isArray(data.groups) && data.groups.length > 0) groups = data.groups;
         if (data.students) {
           students = data.students;
           normalizeDailyEntries();
         }
-        if (data.summary) {
-          summaryData = data.summary;
-        }
+        if (data.summary) summaryData = data.summary;
+
         refreshAllUI();
-        showToast(`${getGroupObj(activeGroupId).title} kaydedildi ✅`);
+        playAllahRaziOlsun();
       } catch (err) {
         showToast("Hata: " + err.message);
       } finally {
@@ -1689,21 +1946,6 @@
       }
     });
 
-    copyBtn.addEventListener("click", async () => {
-      const msg = buildWhatsAppMessage();
-      try {
-        await navigator.clipboard.writeText(msg);
-      } catch (_) {
-        const ta = document.createElement("textarea");
-        ta.value = msg;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-      }
-      showToast(`${getGroupObj(activeGroupId).title} mesajı kopyalandı 📋`);
-    });
-
     waBtn.addEventListener("click", async () => {
       const msg = buildWhatsAppMessage();
       try {
@@ -1711,7 +1953,7 @@
           await navigator.clipboard.writeText(msg);
         }
       } catch (_) {}
-      showToast(`📲 ${getGroupObj(activeGroupId).title} WA açılıyor...`);
+      showToast(`📲 ${getGroupObj(activeGroupId).title} WhatsApp açılıyor...`);
       window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, "_blank");
     });
 
@@ -1733,7 +1975,8 @@
         currentPin = savedPin;
         try {
           await loadData(getTodayISO());
-          revealAppScreen();
+          pinScreen.classList.add("hidden");
+          appScreen.classList.remove("hidden");
         } catch (_) {
           sessionStorage.removeItem("etahfidz_pin");
         }
