@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ETahfidz Grub Agus He</title>
+  <title>ETahfidz/SMART/HAFİZLİK</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-cream: #f7f3eb;
@@ -30,13 +30,15 @@
       --info-tx: #0c4a6e;
       --wa: #15803d;
       --wa-dark: #166534;
+      --font-display: "Cormorant Garamond", Georgia, serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: var(--font-body);
     }
 
     body {
@@ -161,8 +163,9 @@
     }
 
     .pin-card h1 {
-      font-family: "Cinzel Decorative", serif;
-      font-size: 1.12rem;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
       color: var(--emerald-deep);
       margin-bottom: 6px;
     }
@@ -244,16 +247,21 @@
     }
 
     .brand-title {
-      font-family: "Cinzel Decorative", serif;
-      font-size: 1.08rem;
+      font-family: var(--font-display);
+      font-size: 1.42rem;
       font-weight: 700;
       color: #fffdf7;
+      line-height: 1.1;
+      letter-spacing: 0.3px;
     }
 
     .brand-sub {
-      font-size: 0.76rem;
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 600;
       color: var(--gold-light);
-      margin-top: 2px;
+      margin-top: 3px;
+      letter-spacing: 0.2px;
     }
 
     .header-meta-row {
@@ -268,16 +276,17 @@
     }
 
     .tr-date-badge {
-      font-size: 0.9rem;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
       background: rgba(6, 53, 45, 0.58);
       border: 1px solid rgba(231, 207, 155, 0.5);
       color: #fff9eb;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 14px;
+      padding: 5px 15px;
       border-radius: 999px;
-      font-weight: 600;
+      font-weight: 700;
       animation: floatGentle 4.2s ease-in-out infinite;
     }
 
@@ -307,7 +316,8 @@
     }
 
     .hub-title {
-      font-size: 0.95rem;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
       font-weight: 700;
       color: var(--emerald-deep);
       margin-bottom: 12px;
@@ -316,6 +326,13 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
+    }
+
+    .hub-title-hint {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
     }
 
     .hub-buttons {
@@ -355,8 +372,9 @@
     }
 
     .hub-btn-name {
-      font-size: 1rem;
-      font-weight: 800;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
       letter-spacing: 0.2px;
     }
 
@@ -410,7 +428,8 @@
     }
 
     .home-heading {
-      font-size: 0.9rem;
+      font-family: var(--font-display);
+      font-size: 1.18rem;
       font-weight: 700;
       color: var(--emerald-deep);
     }
@@ -531,15 +550,18 @@
     }
 
     .student-name {
+      font-family: var(--font-display);
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 1.24rem;
+      letter-spacing: 0.2px;
       color: var(--emerald-deep);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
     }
 
     .student-num {
+      font-family: var(--font-body);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -554,6 +576,7 @@
     }
 
     .juz-tur-pill {
+      font-family: var(--font-body);
       font-size: 0.78rem;
       font-weight: 700;
       background: var(--gold-soft);
@@ -587,36 +610,6 @@
     .st-btn.active-vermeyen { background: var(--danger-bg); color: var(--danger-tx); border-color: #f87171; }
     .st-btn.active-izin { background: var(--warn-bg); color: var(--warn-tx); border-color: #fbbf24; }
     .st-btn.active-hasta { background: var(--info-bg); color: var(--info-tx); border-color: #38bdf8; }
-
-    /* Bugünkü Cüz & Tur Box when Setor */
-    .setor-juz-box {
-      background: #f0fdf4;
-      border: 1px dashed #4ade80;
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.84rem;
-      color: var(--success-tx);
-      font-weight: 600;
-      animation: viewEnter 0.22s ease both;
-    }
-
-    .setor-juz-box label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .mini-num-input {
-      width: 68px;
-      text-align: center;
-      background: #fff !important;
-      border-color: #22c55e !important;
-      color: var(--success-tx) !important;
-    }
 
     /* Öğrenci Verileri Form Grid */
     .student-data-inputs {
@@ -693,7 +686,8 @@
     }
 
     .wa-preview-title {
-      font-size: 0.84rem;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
       font-weight: 700;
       color: var(--emerald-deep);
       margin-bottom: 8px;
@@ -805,13 +799,13 @@
     <section class="hub-card" aria-label="Ana Sayfa Menüsü">
       <div class="hub-title">
         <span>🕌 Ana Sayfa</span>
-        <span style="font-size:0.78rem; color:var(--muted);">Bir bölüm seçin</span>
+        <span class="hub-title-hint">Bir bölüm seçin</span>
       </div>
       <div class="hub-buttons">
         <button id="hubDailyBtn" class="hub-btn active-hub" type="button">
           <span class="hub-btn-icon">📖</span>
           <span class="hub-btn-name">Günlük Ders Verme</span>
-          <span class="hub-btn-desc">Günlük setoran, bugün hangi Cüz verildiği ve WhatsApp raporu</span>
+          <span class="hub-btn-desc">Günlük setoran, durum takibi ve WhatsApp raporu</span>
         </button>
         <button id="hubStudentsBtn" class="hub-btn" type="button">
           <span class="hub-btn-icon">👥</span>
@@ -934,8 +928,7 @@
     let currentPin = "";
     let currentDate = getTodayISO();
     let teacherName = "Agus arya";
-    let students = []; // [{ id, name, group, juz, tur }]
-    // dailyEntries[studentId] = { status: "Setor"|"Tidak Setor"|"Izin"|"Sakit", juz: number, tur: number }
+    let students = [];
     let dailyEntries = {};
     let summaryData = [];
 
@@ -1034,8 +1027,8 @@
         if (prev && typeof prev === "object") {
           next[st.id] = {
             status: prev.status || "Setor",
-            juz: prev.juz != null ? Number(prev.juz) : (Number(st.juz) || 1),
-            tur: prev.tur != null ? Number(prev.tur) : (Number(st.tur) || 1)
+            juz: Number(st.juz) || 1,
+            tur: Number(st.tur) || 1
           };
         } else if (typeof prev === "string" && prev) {
           next[st.id] = {
@@ -1114,7 +1107,6 @@
       students.forEach((st, idx) => {
         const entry = dailyEntries[st.id] || { status: "Setor", juz: st.juz || 1, tur: st.tur || 1 };
         const selected = entry.status;
-        const isSetor = selected === "Setor";
 
         const card = document.createElement("div");
         card.className = "student-card";
@@ -1153,39 +1145,6 @@
 
         card.appendChild(top);
         card.appendChild(group);
-
-        // Hanya jika "Setor", tampilkan input Bugünkü Cüz & Tur (jika tidak setor, tidak ada perubahan Cüz/Tur)
-        if (isSetor) {
-          const juzBox = document.createElement("div");
-          juzBox.className = "setor-juz-box";
-          juzBox.innerHTML = `
-            <span>✅ Bugünkü Ders:</span>
-            <label>
-              Cüz:
-              <input type="number" min="1" max="30" class="mini-num-input juz-today-input" value="${entry.juz || st.juz || 1}" />
-            </label>
-            <label>
-              Tur:
-              <input type="number" min="1" max="99" class="mini-num-input tur-today-input" value="${entry.tur || st.tur || 1}" />
-            </label>
-          `;
-
-          const juzInp = juzBox.querySelector(".juz-today-input");
-          const turInp = juzBox.querySelector(".tur-today-input");
-
-          juzInp.addEventListener("input", () => {
-            dailyEntries[st.id].juz = Math.max(1, Number(juzInp.value) || 1);
-            updateWhatsAppPreview();
-          });
-
-          turInp.addEventListener("input", () => {
-            dailyEntries[st.id].tur = Math.max(1, Number(turInp.value) || 1);
-            updateWhatsAppPreview();
-          });
-
-          card.appendChild(juzBox);
-        }
-
         studentListEl.appendChild(card);
       });
     }
@@ -1199,15 +1158,9 @@
       ];
 
       students.forEach((st, idx) => {
-        const entry = dailyEntries[st.id] || { status: "Setor", juz: st.juz || 1, tur: st.tur || 1 };
+        const entry = dailyEntries[st.id] || { status: "Setor" };
         const found = STATUS_OPTIONS.find((o) => o.key === entry.status) || STATUS_OPTIONS[0];
-        if (entry.status === "Setor") {
-          const activeJuz = entry.juz || st.juz || 1;
-          const activeTur = entry.tur || st.tur || 1;
-          lines.push(`${idx + 1}. ${st.name} (Cüz ${activeJuz} / Tur ${activeTur})${found.icon}`);
-        } else {
-          lines.push(`${idx + 1}. ${st.name}${found.icon}`);
-        }
+        lines.push(`${idx + 1}. ${st.name}${found.icon}`);
       });
 
       return lines.join("\n");
@@ -1442,13 +1395,13 @@
       saveBtn.innerHTML = `<span class="spinner"></span> Kaydediliyor...`;
       try {
         const records = students.map((st) => {
-          const entry = dailyEntries[st.id] || { status: "Setor", juz: st.juz || 1, tur: st.tur || 1 };
+          const entry = dailyEntries[st.id] || { status: "Setor" };
           return {
             id: st.id,
             name: st.name,
             status: entry.status,
-            juz: Math.max(1, Number(entry.juz) || Number(st.juz) || 1),
-            tur: Math.max(1, Number(entry.tur) || Number(st.tur) || 1)
+            juz: Math.max(1, Number(st.juz) || 1),
+            tur: Math.max(1, Number(st.tur) || 1)
           };
         });
 
