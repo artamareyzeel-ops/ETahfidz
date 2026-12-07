@@ -1442,7 +1442,7 @@
     waBtn.addEventListener("click", () => {
       showToast("📲 WhatsApp açılıyor...");
       const msg = buildWhatsAppMessage();
-      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+      window.open(`https://api.whatsapp.com/send?text=${encoded}`, "_blank");
     });
 
     logoutBtn.addEventListener("click", () => {
