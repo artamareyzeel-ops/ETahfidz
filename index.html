@@ -51,7 +51,7 @@
     }
 
     .container {
-      max-width: 840px;
+      max-width: 880px;
       margin: 0 auto;
     }
 
@@ -252,7 +252,6 @@
       font-weight: 700;
       color: #fffdf7;
       line-height: 1.1;
-      letter-spacing: 0.3px;
     }
 
     .brand-sub {
@@ -261,7 +260,6 @@
       font-weight: 600;
       color: var(--gold-light);
       margin-top: 3px;
-      letter-spacing: 0.2px;
     }
 
     .header-meta-row {
@@ -305,7 +303,7 @@
       opacity: 0.3;
     }
 
-    /* ================= ANA SAYFA (MAIN HUB) ================= */
+    /* ================= ANA SAYFA (4 GROUPS + 2 CORE MODES) ================= */
     .hub-card {
       background: var(--card);
       border: 1.5px solid var(--gold-light);
@@ -317,7 +315,7 @@
 
     .hub-title {
       font-family: var(--font-display);
-      font-size: 1.25rem;
+      font-size: 1.28rem;
       font-weight: 700;
       color: var(--emerald-deep);
       margin-bottom: 12px;
@@ -335,6 +333,82 @@
       color: var(--muted);
     }
 
+    /* 4 Creative Ottoman Group Cards */
+    .groups-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .group-tile {
+      position: relative;
+      border-radius: 16px;
+      padding: 13px 14px;
+      border: 1.5px solid var(--border);
+      background: linear-gradient(150deg, #fffdf9, #faf5ea);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+      overflow: hidden;
+    }
+
+    .group-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      box-shadow: 0 8px 20px rgba(6, 53, 45, 0.1);
+    }
+
+    .group-tile.selected-group {
+      background: linear-gradient(145deg, var(--emerald-deep), var(--emerald));
+      border-color: var(--gold);
+      color: #fffdf7;
+      box-shadow: 0 10px 24px rgba(6, 53, 45, 0.22);
+    }
+
+    .group-tile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .group-flower {
+      font-size: 1.45rem;
+      display: inline-block;
+      animation: floatGentle 3.6s ease-in-out infinite;
+    }
+
+    .group-badge-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--emerald-deep);
+      border: 1px solid var(--gold-light);
+    }
+
+    .group-tile.selected-group .group-badge-pill {
+      background: rgba(231, 207, 155, 0.22);
+      color: var(--gold-light);
+      border-color: rgba(231, 207, 155, 0.5);
+    }
+
+    .group-tile-name {
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .group-tile-leader {
+      font-size: 0.78rem;
+      opacity: 0.85;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
     .hub-buttons {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -343,7 +417,7 @@
 
     .hub-btn {
       border-radius: 16px;
-      padding: 16px;
+      padding: 15px 16px;
       text-align: left;
       cursor: pointer;
       border: 1.5px solid var(--gold);
@@ -351,37 +425,45 @@
       transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
     .hub-btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 22px rgba(6, 53, 45, 0.12);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(6, 53, 45, 0.1);
     }
 
     .hub-btn.active-hub {
-      background: linear-gradient(145deg, var(--emerald-deep), var(--emerald));
+      background: linear-gradient(145deg, var(--emerald), var(--emerald-deep));
       color: #fffdf7;
-      box-shadow: 0 10px 24px rgba(6, 53, 45, 0.22);
-    }
-
-    .hub-btn-icon {
-      font-size: 1.45rem;
-      display: inline-block;
-      animation: floatGentle 3.8s ease-in-out infinite;
     }
 
     .hub-btn-name {
       font-family: var(--font-display);
-      font-size: 1.25rem;
+      font-size: 1.24rem;
       font-weight: 700;
-      letter-spacing: 0.2px;
     }
 
     .hub-btn-desc {
       font-size: 0.78rem;
       opacity: 0.85;
       line-height: 1.35;
+    }
+
+    .active-group-banner {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--emerald-deep);
     }
 
     .sub-nav {
@@ -505,7 +587,7 @@
       font-weight: 700;
     }
 
-    input[type="date"], input[type="number"], input[type="text"] {
+    input[type="date"], input[type="number"], input[type="text"], select {
       border: 1px solid var(--gold);
       border-radius: 10px;
       padding: 7px 10px;
@@ -553,7 +635,6 @@
       font-family: var(--font-display);
       font-weight: 700;
       font-size: 1.24rem;
-      letter-spacing: 0.2px;
       color: var(--emerald-deep);
       display: flex;
       align-items: center;
@@ -614,9 +695,16 @@
     /* Öğrenci Verileri Form Grid */
     .student-data-inputs {
       display: grid;
-      grid-template-columns: 1fr 110px 110px;
+      grid-template-columns: 1fr 130px 90px 90px;
       gap: 8px;
       align-items: center;
+    }
+
+    .leader-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .field-lbl {
@@ -630,7 +718,7 @@
     /* ================= BUTTONS & PREVIEW ================= */
     .action-bar {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       margin-bottom: 18px;
     }
@@ -638,14 +726,14 @@
     .btn {
       border: none;
       border-radius: 14px;
-      padding: 13px 16px;
+      padding: 13px 14px;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       transition: transform 0.14s ease, opacity 0.15s ease;
     }
 
@@ -745,8 +833,8 @@
       font-weight: 600;
     }
 
-    @media (max-width: 600px) {
-      .hub-buttons { grid-template-columns: 1fr; }
+    @media (max-width: 640px) {
+      .groups-grid, .hub-buttons, .leader-grid { grid-template-columns: 1fr; }
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .action-bar { grid-template-columns: 1fr; }
       .status-group { grid-template-columns: repeat(2, 1fr); }
@@ -779,7 +867,7 @@
           <div class="brand-lantern">🏮</div>
           <div>
             <div class="brand-title">ETahfidz / SMART / HAFİZLİK</div>
-            <div class="brand-sub">Osmanlı Cüz & Tur Hafızlık Sistemi</div>
+            <div class="brand-sub">4 Grup • Osmanlı Cüz & Tur Hafızlık Sistemi</div>
           </div>
         </div>
         <button id="logoutBtn" class="btn-outline">Çıkış</button>
@@ -795,31 +883,35 @@
       </svg>
     </div>
 
-    <!-- ANA SAYFA (MAIN HUB WITH 2 CORE BUTTONS) -->
-    <section class="hub-card" aria-label="Ana Sayfa Menüsü">
+    <!-- ANA SAYFA (4 CREATIVE GROUP CARDS + 2 CORE BUTTONS) -->
+    <section class="hub-card" aria-label="Ana Sayfa ve 4 Grup">
       <div class="hub-title">
-        <span>🕌 Ana Sayfa</span>
-        <span class="hub-title-hint">Bir bölüm seçin</span>
+        <span>🕌 Ana Sayfa • 4 Grup</span>
+        <span class="hub-title-hint">Grup seçin, WA mesajı seçili gruba özel hazırlanır</span>
       </div>
+
+      <div id="groupsGrid" class="groups-grid"></div>
+
       <div class="hub-buttons">
         <button id="hubDailyBtn" class="hub-btn active-hub" type="button">
-          <span class="hub-btn-icon">📖</span>
-          <span class="hub-btn-name">Günlük Ders Verme</span>
-          <span class="hub-btn-desc">Günlük setoran, durum takibi ve WhatsApp raporu</span>
+          <span class="hub-btn-name">📖 Günlük Ders Verme</span>
+          <span class="hub-btn-desc">Seçili grubun günlük setoranı ve grup WA mesajı</span>
         </button>
         <button id="hubStudentsBtn" class="hub-btn" type="button">
-          <span class="hub-btn-icon">👥</span>
-          <span class="hub-btn-name">Öğrenci Verileri</span>
-          <span class="hub-btn-desc">Öğrencilerin Cüz ve Tur (putaran) bilgilerini düzenle</span>
+          <span class="hub-btn-name">👥 Öğrenci Verileri</span>
+          <span class="hub-btn-desc">4 grubun pengurus, Cüz ve Tur bilgilerini düzenle</span>
         </button>
       </div>
     </section>
+
+    <!-- ACTIVE GROUP INDICATOR -->
+    <div id="activeGroupBanner" class="active-group-banner"></div>
 
     <!-- SECTION 1: GÜNLÜK DERS VERME -->
     <div id="sectionDaily" class="anim-view">
       <div class="home-panel">
         <div class="home-top">
-          <div class="home-heading">📊 Günlük Ders Özeti</div>
+          <div id="dailySummaryHeading" class="home-heading">📊 Grup Ders Özeti</div>
           <div id="homeRateBadge" class="home-rate">Setor Oranı: 0%</div>
         </div>
         <div class="progress-track">
@@ -850,7 +942,7 @@
           <label for="datePicker">📅 Tarih:</label>
           <input type="date" id="datePicker" />
         </div>
-        <button id="todayBtn" class="st-btn" style="padding:7px 14px; background:var(--gold-soft); border-color:var(--gold);">Bugün</button>
+        <button id="todayBtn" class="st-btn" type="button" style="padding:7px 14px; background:var(--gold-soft); border-color:var(--gold);">Bugün</button>
       </div>
 
       <div class="sub-nav">
@@ -863,11 +955,12 @@
 
         <div class="action-bar">
           <button id="saveBtn" class="btn btn-primary" type="button">💾 Kaydet</button>
-          <button id="waBtn" class="btn btn-wa" type="button">📲 WhatsApp'a Gönder</button>
+          <button id="copyBtn" class="btn btn-primary" type="button">📋 Kopyala</button>
+          <button id="waBtn" class="btn btn-wa" type="button">📲 Grup WA Gönder</button>
         </div>
 
         <div class="wa-preview-card">
-          <div class="wa-preview-title">📜 WhatsApp Mesaj Önizlemesi</div>
+          <div id="waPreviewTitle" class="wa-preview-title">📜 Grup WhatsApp Mesaj Önizlemesi</div>
           <pre id="waPreview" class="wa-text"></pre>
         </div>
       </div>
@@ -878,6 +971,7 @@
             <thead>
               <tr>
                 <th>Öğrenci Adı</th>
+                <th>Grup</th>
                 <th class="num">Cüz / Tur</th>
                 <th class="num">Setor ✅</th>
                 <th class="num">Vermeyen ❌</th>
@@ -891,17 +985,25 @@
       </div>
     </div>
 
-    <!-- SECTION 2: ÖĞRENCİ VERİLERİ (CÜZ & TUR) -->
+    <!-- SECTION 2: ÖĞRENCİ VERİLERİ (4 GRUP PENGURUS, CÜZ & TUR) -->
     <div id="sectionStudents" class="hidden anim-view">
+      <div class="hub-card" style="margin-bottom:14px;">
+        <div class="hub-title">
+          <span>👨🏻‍💼 4 Grup Pengurus (Sorumlu)</span>
+          <span class="hub-title-hint">Her grup için pengurus adını belirleyin</span>
+        </div>
+        <div id="leadersGrid" class="leader-grid"></div>
+      </div>
+
       <div class="controls-bar">
-        <div class="date-box">🕌 Öğrenci Cüz & Tur Yönetimi</div>
+        <div class="date-box">🕌 Öğrenci Listesi (Grup, Cüz & Tur)</div>
         <button id="addStudentRowBtn" class="st-btn" type="button" style="padding:7px 14px; background:var(--gold-soft); border-color:var(--gold);">+ Öğrenci Ekle</button>
       </div>
 
       <div id="studentDataList" class="student-list"></div>
 
       <div class="action-bar" style="grid-template-columns: 1fr;">
-        <button id="saveStudentsBtn" class="btn btn-primary" type="button">💾 Öğrenci Cüz & Tur Bilgilerini Kaydet</button>
+        <button id="saveStudentsBtn" class="btn btn-primary" type="button">💾 Grup, Pengurus, Cüz & Tur Kaydet</button>
       </div>
     </div>
   </div>
@@ -912,6 +1014,27 @@
     // GANTI URL DI BAWAH INI DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA (BERAKHIRAN /exec)
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxuDVKRLWDI82ciCjISZgGMYLUUljMk27t5wNIp0k_cPsZE4cd4dopNv5k7z6o-lsg/exec";
 
+    const EMOJI = {
+      teacher: String.fromCodePoint(0x1F468, 0x1F3FB, 0x200D, 0x1F4BC), // 👨🏻‍💼
+      setor: String.fromCodePoint(0x2705),       // ✅
+      vermeyen: String.fromCodePoint(0x274C),    // ❌
+      izin: String.fromCodePoint(0x1F4CC),        // 📌
+      hasta: String.fromCodePoint(0x1F912),       // 🤒
+      flowers: {
+        "Grup 1": String.fromCodePoint(0x1FAB7), // 🪷
+        "Grup 2": String.fromCodePoint(0x1F339), // 🌹
+        "Grup 3": String.fromCodePoint(0x1F337), // 🌷
+        "Grup 4": String.fromCodePoint(0x1F33A)  // 🌺
+      }
+    };
+
+    const DEFAULT_GROUPS = [
+      { id: "Grup 1", title: "Grup 1", leader: "Agus arya" },
+      { id: "Grup 2", title: "Grup 2", leader: "Pengurus 2" },
+      { id: "Grup 3", title: "Grup 3", leader: "Pengurus 3" },
+      { id: "Grup 4", title: "Grup 4", leader: "Pengurus 4" }
+    ];
+
     const DAYS_TR = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
     const MONTHS_TR = [
       "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
@@ -919,15 +1042,16 @@
     ];
 
     const STATUS_OPTIONS = [
-      { key: "Setor", label: "✅ Setor", icon: "✅", cls: "active-setor" },
-      { key: "Tidak Setor", label: "❌ Vermeyen", icon: "❌", cls: "active-vermeyen" },
-      { key: "Izin", label: "📌 İzinli", icon: "📌", cls: "active-izin" },
-      { key: "Sakit", label: "🤒 Hasta", icon: "🤒", cls: "active-hasta" }
+      { key: "Setor", label: `${EMOJI.setor} Setor`, icon: EMOJI.setor, cls: "active-setor" },
+      { key: "Tidak Setor", label: `${EMOJI.vermeyen} Vermeyen`, icon: EMOJI.vermeyen, cls: "active-vermeyen" },
+      { key: "Izin", label: `${EMOJI.izin} İzinli`, icon: EMOJI.izin, cls: "active-izin" },
+      { key: "Sakit", label: `${EMOJI.hasta} Hasta`, icon: EMOJI.hasta, cls: "active-hasta" }
     ];
 
     let currentPin = "";
     let currentDate = getTodayISO();
-    let teacherName = "Agus arya";
+    let activeGroupId = "Grup 1";
+    let groups = JSON.parse(JSON.stringify(DEFAULT_GROUPS));
     let students = [];
     let dailyEntries = {};
     let summaryData = [];
@@ -938,6 +1062,11 @@
     const pinInput = document.getElementById("pinInput");
     const pinSubmitBtn = document.getElementById("pinSubmitBtn");
     const pinError = document.getElementById("pinError");
+
+    const groupsGridEl = document.getElementById("groupsGrid");
+    const activeGroupBannerEl = document.getElementById("activeGroupBanner");
+    const dailySummaryHeadingEl = document.getElementById("dailySummaryHeading");
+    const waPreviewTitleEl = document.getElementById("waPreviewTitle");
 
     const hubDailyBtn = document.getElementById("hubDailyBtn");
     const hubStudentsBtn = document.getElementById("hubStudentsBtn");
@@ -953,10 +1082,12 @@
     const todayBtn = document.getElementById("todayBtn");
     const turkishDateDisplay = document.getElementById("turkishDateDisplay");
     const studentListEl = document.getElementById("studentList");
+    const leadersGridEl = document.getElementById("leadersGrid");
     const studentDataListEl = document.getElementById("studentDataList");
     const addStudentRowBtn = document.getElementById("addStudentRowBtn");
     const saveStudentsBtn = document.getElementById("saveStudentsBtn");
     const saveBtn = document.getElementById("saveBtn");
+    const copyBtn = document.getElementById("copyBtn");
     const waBtn = document.getElementById("waBtn");
     const waPreviewEl = document.getElementById("waPreview");
     const summaryBodyEl = document.getElementById("summaryBody");
@@ -981,6 +1112,18 @@
       const parts = isoStr.split("-").map(Number);
       const dt = new Date(parts[0], parts[1] - 1, parts[2]);
       return `${DAYS_TR[dt.getDay()]} ${dt.getDate()} ${MONTHS_TR[dt.getMonth()]} ${dt.getFullYear()}`;
+    }
+
+    function getGroupObj(groupId) {
+      return groups.find((g) => g.id === groupId) || DEFAULT_GROUPS[0];
+    }
+
+    function getGroupFlower(groupId) {
+      return EMOJI.flowers[groupId] || EMOJI.flowers["Grup 1"];
+    }
+
+    function getStudentsByGroup(groupId) {
+      return students.filter((st) => (st.group || "Grup 1") === groupId);
     }
 
     function triggerShake(el) {
@@ -1054,7 +1197,6 @@
 
       currentDate = dateStr;
       datePicker.value = currentDate;
-      turkishDateDisplay.textContent = `🪷${formatTurkishDate(currentDate)}🪷`;
 
       const url = `${SCRIPT_URL}?action=getInitialData&pin=${encodeURIComponent(currentPin)}&date=${encodeURIComponent(currentDate)}`;
       const res = await fetch(url);
@@ -1064,22 +1206,80 @@
         throw new Error(data.error || "Veri alınamadı.");
       }
 
-      teacherName = data.teacherName || "Agus arya";
-      students = data.students || [];
+      if (Array.isArray(data.groups) && data.groups.length > 0) {
+        groups = data.groups;
+      }
+      students = (data.students || []).map((st) => ({
+        ...st,
+        group: st.group || "Grup 1"
+      }));
       dailyEntries = data.dailyStatus || {};
       summaryData = data.summary || [];
 
       normalizeDailyEntries();
+      refreshAllUI();
+    }
+
+    function refreshAllUI() {
+      const grp = getGroupObj(activeGroupId);
+      const flower = getGroupFlower(activeGroupId);
+
+      turkishDateDisplay.textContent = `${flower}${formatTurkishDate(currentDate)}${flower}`;
+      dailySummaryHeadingEl.textContent = `📊 ${flower} ${grp.title} Ders Özeti`;
+      waPreviewTitleEl.textContent = `📜 ${flower} ${grp.title} WhatsApp Mesaj Önizlemesi`;
+
+      renderGroupsGrid();
+      renderActiveGroupBanner();
       renderStudents();
+      renderLeadersEditor();
       renderStudentDataEditor();
       renderSummary();
       updateHomeOverview();
       updateWhatsAppPreview();
     }
 
+    function renderGroupsGrid() {
+      groupsGridEl.innerHTML = "";
+      groups.forEach((grp) => {
+        const flower = getGroupFlower(grp.id);
+        const grpStudents = getStudentsByGroup(grp.id);
+        const setorCount = grpStudents.filter((s) => ((dailyEntries[s.id] && dailyEntries[s.id].status) || "Setor") === "Setor").length;
+        const isSelected = grp.id === activeGroupId;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "group-tile" + (isSelected ? " selected-group" : "");
+        btn.innerHTML = `
+          <div class="group-tile-top">
+            <span class="group-flower">${flower}</span>
+            <span class="group-badge-pill">${grpStudents.length} Öğrenci • ${setorCount} ✅</span>
+          </div>
+          <div class="group-tile-name">${grp.title}</div>
+          <div class="group-tile-leader">${EMOJI.teacher} ${grp.leader || "-"}</div>
+        `;
+        btn.addEventListener("click", () => {
+          activeGroupId = grp.id;
+          refreshAllUI();
+          showToast(`${flower} ${grp.title} seçildi`);
+        });
+        groupsGridEl.appendChild(btn);
+      });
+    }
+
+    function renderActiveGroupBanner() {
+      const grp = getGroupObj(activeGroupId);
+      const flower = getGroupFlower(activeGroupId);
+      activeGroupBannerEl.innerHTML = `
+        <span>${flower} Aktif Grup: <strong>${grp.title}</strong></span>
+        <span>${EMOJI.teacher} Pengurus: <strong>${grp.leader || "-"}</strong></span>
+      `;
+    }
+
     function updateHomeOverview() {
+      const grpStudents = getStudentsByGroup(activeGroupId);
       let cSetor = 0, cVermeyen = 0, cIzin = 0, cHasta = 0;
-      students.forEach((st) => {
+
+      grpStudents.forEach((st) => {
         const stKey = (dailyEntries[st.id] && dailyEntries[st.id].status) || "Setor";
         if (stKey === "Setor") cSetor++;
         else if (stKey === "Tidak Setor") cVermeyen++;
@@ -1092,19 +1292,22 @@
       bumpStat(cntIzinEl, cIzin);
       bumpStat(cntHastaEl, cHasta);
 
-      const pct = students.length ? Math.round((cSetor / students.length) * 100) : 0;
-      homeRateBadgeEl.textContent = `Setor Oranı: ${pct}% (${cSetor}/${students.length})`;
+      const pct = grpStudents.length ? Math.round((cSetor / grpStudents.length) * 100) : 0;
+      homeRateBadgeEl.textContent = `Setor Oranı: ${pct}% (${cSetor}/${grpStudents.length})`;
       homeProgressFillEl.style.width = `${pct}%`;
     }
 
     function renderStudents() {
+      const grpStudents = getStudentsByGroup(activeGroupId);
+      const grp = getGroupObj(activeGroupId);
       studentListEl.innerHTML = "";
-      if (students.length === 0) {
-        studentListEl.innerHTML = `<div class="student-card">Öğrenci listesi boş. 'Öğrenci Verileri' bölümünden ekleyin.</div>`;
+
+      if (grpStudents.length === 0) {
+        studentListEl.innerHTML = `<div class="student-card">${grp.title} için henüz öğrenci yok. 'Öğrenci Verileri' bölümünden öğrenci ekleyin.</div>`;
         return;
       }
 
-      students.forEach((st, idx) => {
+      grpStudents.forEach((st, idx) => {
         const entry = dailyEntries[st.id] || { status: "Setor", juz: st.juz || 1, tur: st.tur || 1 };
         const selected = entry.status;
 
@@ -1133,6 +1336,7 @@
           btn.addEventListener("click", () => {
             dailyEntries[st.id].status = opt.key;
             renderStudents();
+            renderGroupsGrid();
             updateHomeOverview();
             updateWhatsAppPreview();
 
@@ -1149,15 +1353,20 @@
       });
     }
 
+    // Pesan WhatsApp dihitung khusus per grup aktif dengan bunga khas grup tersebut
     function buildWhatsAppMessage() {
+      const grp = getGroupObj(activeGroupId);
+      const flower = getGroupFlower(activeGroupId);
+      const grpStudents = getStudentsByGroup(activeGroupId);
       const trDate = formatTurkishDate(currentDate);
+
       const lines = [
-        `🪷${trDate}🪷`,
-        `👨🏻‍💼: ${teacherName}`,
+        `${flower}${trDate}${flower}`,
+        `${EMOJI.teacher}: ${grp.leader || "Agus arya"}`,
         `ders veren :`
       ];
 
-      students.forEach((st, idx) => {
+      grpStudents.forEach((st, idx) => {
         const entry = dailyEntries[st.id] || { status: "Setor" };
         const found = STATUS_OPTIONS.find((o) => o.key === entry.status) || STATUS_OPTIONS[0];
         lines.push(`${idx + 1}. ${st.name}${found.icon}`);
@@ -1168,6 +1377,28 @@
 
     function updateWhatsAppPreview() {
       waPreviewEl.textContent = buildWhatsAppMessage();
+    }
+
+    function renderLeadersEditor() {
+      leadersGridEl.innerHTML = "";
+      groups.forEach((grp, idx) => {
+        const flower = getGroupFlower(grp.id);
+        const box = document.createElement("div");
+        box.className = "student-card";
+        box.style.gap = "4px";
+        box.innerHTML = `
+          <span class="field-lbl">${flower} ${grp.title} Pengurus</span>
+          <input type="text" class="leader-input" value="${grp.leader || ""}" placeholder="Pengurus adı" />
+        `;
+        const inp = box.querySelector(".leader-input");
+        inp.addEventListener("input", () => {
+          groups[idx].leader = inp.value;
+          renderActiveGroupBanner();
+          renderGroupsGrid();
+          updateWhatsAppPreview();
+        });
+        leadersGridEl.appendChild(box);
+      });
     }
 
     function renderStudentDataEditor() {
@@ -1187,22 +1418,33 @@
               <input type="text" class="edit-name" style="width:100%;" value="${st.name}" placeholder="Ad Soyad" />
             </div>
             <div>
+              <span class="field-lbl">Grup</span>
+              <select class="edit-group" style="width:100%;">
+                ${groups.map((g) => `<option value="${g.id}" ${(st.group || "Grup 1") === g.id ? "selected" : ""}>${getGroupFlower(g.id)} ${g.title}</option>`).join("")}
+              </select>
+            </div>
+            <div>
               <span class="field-lbl">Cüz (1-30)</span>
               <input type="number" min="1" max="30" class="edit-juz" style="width:100%;" value="${st.juz || 1}" />
             </div>
             <div>
-              <span class="field-lbl">Tur (Putaran)</span>
+              <span class="field-lbl">Tur</span>
               <input type="number" min="1" max="99" class="edit-tur" style="width:100%;" value="${st.tur || 1}" />
             </div>
           </div>
         `;
 
         const nameInp = card.querySelector(".edit-name");
+        const grpSel = card.querySelector(".edit-group");
         const juzInp = card.querySelector(".edit-juz");
         const turInp = card.querySelector(".edit-tur");
 
         nameInp.addEventListener("input", () => {
           students[idx].name = nameInp.value;
+        });
+        grpSel.addEventListener("change", () => {
+          students[idx].group = grpSel.value;
+          refreshAllUI();
         });
         juzInp.addEventListener("input", () => {
           const val = Math.max(1, Number(juzInp.value) || 1);
@@ -1221,15 +1463,20 @@
 
     function renderSummary() {
       summaryBodyEl.innerHTML = "";
-      if (!summaryData || summaryData.length === 0) {
-        summaryBodyEl.innerHTML = `<tr><td colspan="6" style="text-align:center;">Henüz kayıt yok.</td></tr>`;
+      const filtered = summaryData.filter((r) => (r.group || "Grup 1") === activeGroupId);
+      const listToShow = filtered.length > 0 ? filtered : summaryData;
+
+      if (!listToShow || listToShow.length === 0) {
+        summaryBodyEl.innerHTML = `<tr><td colspan="7" style="text-align:center;">Henüz kayıt yok.</td></tr>`;
         return;
       }
 
-      summaryData.forEach((row) => {
+      listToShow.forEach((row) => {
+        const gId = row.group || "Grup 1";
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td><strong>${row.name}</strong></td>
+          <td>${getGroupFlower(gId)} ${gId}</td>
           <td class="num">Cüz ${row.juz || 1} • Tur ${row.tur || 1}</td>
           <td class="num">${row.setor}</td>
           <td class="num">${row.vermeyen}</td>
@@ -1257,8 +1504,7 @@
         sectionDaily.classList.remove("anim-view");
         void sectionDaily.offsetWidth;
         sectionDaily.classList.add("anim-view");
-        renderStudents();
-        updateWhatsAppPreview();
+        refreshAllUI();
       } else {
         hubStudentsBtn.classList.add("active-hub");
         hubDailyBtn.classList.remove("active-hub");
@@ -1267,6 +1513,7 @@
         sectionStudents.classList.remove("anim-view");
         void sectionStudents.offsetWidth;
         sectionStudents.classList.add("anim-view");
+        renderLeadersEditor();
         renderStudentDataEditor();
       }
     }
@@ -1291,7 +1538,7 @@
 
     addStudentRowBtn.addEventListener("click", () => {
       const newId = String(Date.now());
-      students.push({ id: newId, name: "", group: "", juz: 1, tur: 1 });
+      students.push({ id: newId, name: "", group: activeGroupId, juz: 1, tur: 1 });
       dailyEntries[newId] = { status: "Setor", juz: 1, tur: 1 };
       renderStudentDataEditor();
     });
@@ -1301,12 +1548,18 @@
       saveStudentsBtn.classList.add("saving");
       saveStudentsBtn.innerHTML = `<span class="spinner"></span> Kaydediliyor...`;
       try {
+        const cleanGroups = groups.map((g, i) => ({
+          id: g.id,
+          title: (g.title || DEFAULT_GROUPS[i].title).trim(),
+          leader: (g.leader || DEFAULT_GROUPS[i].leader).trim()
+        }));
+
         const cleanList = students
           .filter((s) => String(s.name || "").trim() !== "")
           .map((s, idx) => ({
             id: String(s.id || (idx + 1)),
             name: String(s.name).trim(),
-            group: String(s.group || ""),
+            group: s.group || activeGroupId,
             juz: Math.max(1, Number(s.juz) || 1),
             tur: Math.max(1, Number(s.tur) || 1)
           }));
@@ -1316,25 +1569,24 @@
           body: JSON.stringify({
             action: "saveStudents",
             pin: currentPin,
+            groups: cleanGroups,
             students: cleanList
           })
         });
         const data = await parseSafeJson(res);
         if (!data.ok) throw new Error(data.error || "Kaydedilemedi.");
 
+        if (Array.isArray(data.groups)) groups = data.groups;
         students = data.students || cleanList;
         normalizeDailyEntries();
-        renderStudentDataEditor();
-        renderStudents();
-        updateHomeOverview();
-        updateWhatsAppPreview();
-        showToast("Öğrenci Cüz & Tur kaydedildi ✅");
+        refreshAllUI();
+        showToast("4 Grup & Öğrenci verileri kaydedildi ✅");
       } catch (err) {
         showToast("Hata: " + err.message);
       } finally {
         saveStudentsBtn.disabled = false;
         saveStudentsBtn.classList.remove("saving");
-        saveStudentsBtn.innerHTML = `💾 Öğrenci Cüz & Tur Bilgilerini Kaydet`;
+        saveStudentsBtn.innerHTML = `💾 Grup, Pengurus, Cüz & Tur Kaydet`;
       }
     });
 
@@ -1394,7 +1646,8 @@
       saveBtn.classList.add("saving");
       saveBtn.innerHTML = `<span class="spinner"></span> Kaydediliyor...`;
       try {
-        const records = students.map((st) => {
+        const grpStudents = getStudentsByGroup(activeGroupId);
+        const records = grpStudents.map((st) => {
           const entry = dailyEntries[st.id] || { status: "Setor" };
           return {
             id: st.id,
@@ -1411,6 +1664,7 @@
             action: "saveAttendance",
             pin: currentPin,
             date: currentDate,
+            groupId: activeGroupId,
             records: records
           })
         });
@@ -1420,16 +1674,12 @@
         if (data.students) {
           students = data.students;
           normalizeDailyEntries();
-          renderStudents();
-          renderStudentDataEditor();
         }
         if (data.summary) {
           summaryData = data.summary;
-          renderSummary();
         }
-        updateHomeOverview();
-        updateWhatsAppPreview();
-        showToast("Kaydedildi ✅");
+        refreshAllUI();
+        showToast(`${getGroupObj(activeGroupId).title} kaydedildi ✅`);
       } catch (err) {
         showToast("Hata: " + err.message);
       } finally {
@@ -1439,6 +1689,21 @@
       }
     });
 
+    copyBtn.addEventListener("click", async () => {
+      const msg = buildWhatsAppMessage();
+      try {
+        await navigator.clipboard.writeText(msg);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = msg;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      showToast(`${getGroupObj(activeGroupId).title} mesajı kopyalandı 📋`);
+    });
+
     waBtn.addEventListener("click", async () => {
       const msg = buildWhatsAppMessage();
       try {
@@ -1446,9 +1711,8 @@
           await navigator.clipboard.writeText(msg);
         }
       } catch (_) {}
-      showToast("📲 WhatsApp açılıyor...");
-      const encoded = encodeURIComponent(msg);
-      window.open(`https://api.whatsapp.com/send?text=${encoded}`, "_blank");
+      showToast(`📲 ${getGroupObj(activeGroupId).title} WA açılıyor...`);
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, "_blank");
     });
 
     logoutBtn.addEventListener("click", () => {
