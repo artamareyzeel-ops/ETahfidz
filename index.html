@@ -1038,7 +1038,7 @@
     let sinavNotes = {};
     let selectedGunlukGroupId = "";
     let selectedTalebeGroupId = "";
-    let selectedRaporMonth = "2026-11";
+    let selectedRaporMonth = getTodayISO().slice(0, 7);
     let selectedRaporGroupId = "";
     let selectedRaporStudentId = "";
     let yoneticiUnlocked = false;
@@ -1088,7 +1088,7 @@
     const holidayGroupSelect = document.getElementById("holidayGroupSelect");
 
     raporMonthInput.value = selectedRaporMonth;
-    dashMonthInput.value = "2026-11";
+    dashMonthInput.value = getTodayISO().slice(0, 7);
     namazDateInput.value = getTodayISO();
 
     function getTodayISO() {
@@ -1106,14 +1106,135 @@
       return `${DAYS_TR[dt.getDay()]} ${dt.getDate()} ${MONTHS_TR[dt.getMonth()]} ${dt.getFullYear()}`;
     }
 
-    function formatBengaliMonthYear(ym) {
-      const [y, m] = ym.split("-").map(Number);
-      return `${MONTHS_BN[(m || 1) - 1]}${y}`;
-    }
-
     function toBengaliDigits(num) {
       const map = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
       return String(num).replace(/\d/g, (d) => map[Number(d)]);
+    }
+
+    function formatBengaliMonthYear(ym) {
+      const [y, m] = ym.split("-").map(Number);
+      return `${MONTHS_BN[(m || 1) - 1]} ${toBengaliDigits(y || new Date().getFullYear())}`;
+    }
+
+    // === KAMUS NAMA UMUM (Bengali/Muslim/Turki) ===
+    const BENGALI_NAME_DICT = {
+      // Nabi & sahabat
+      'muhammad': 'মুহাম্মদ', 'mohammad': 'মোহাম্মদ', 'mohammed': 'মোহাম্মদ',
+      'muhammod': 'মুহাম্মদ', 'mohammod': 'মোহাম্মদ',
+      'ahmad': 'আহমদ', 'ahmed': 'আহমেদ',
+      'abdullah': 'আব্দুল্লাহ', 'abdul': 'আব্দুল', 'abdur': 'আব্দুর', 'abdus': 'আব্দুস',
+      'rahman': 'রহমান', 'rahim': 'রহিম', 'karim': 'করিম', 'kareem': 'করিম',
+      'rahima': 'রহিমা', 'karima': 'করিমা',
+      'fatima': 'ফাতিমা', 'fatema': 'ফাতেমা', 'fatma': 'ফাতমা',
+      'ayesha': 'আয়েশা', 'aisha': 'আয়েশা', 'aysha': 'আয়েশা',
+      'khadija': 'খাদিজা', 'khadijah': 'খাদিজা',
+      'hasan': 'হাসান', 'hassan': 'হাসান',
+      'hossain': 'হোসেন', 'hussain': 'হুসাইন', 'husain': 'হুসাইন', 'hosen': 'হোসেন',
+      'ali': 'আলী', 'omar': 'ওমর', 'umar': 'ওমর',
+      'usman': 'উসমান', 'othman': 'ওসমান', 'osman': 'ওসমান',
+      'ibrahim': 'ইব্রাহিম', 'ismail': 'ইসমাইল',
+      'yusuf': 'ইউসুফ', 'musa': 'মুসা', 'isa': 'ঈসা', 'essa': 'ঈসা',
+      'sulaiman': 'সুলাইমান', 'suleiman': 'সুলাইমান', 'solaiman': 'সোলাইমান',
+      'dawud': 'দাউদ', 'daud': 'দাউদ',
+      'zakaria': 'জাকারিয়া', 'zakariya': 'জাকারিয়া', 'yahya': 'ইয়াহিয়া',
+      'amin': 'আমিন', 'ameen': 'আমিন', 'aminul': 'আমিনুল',
+      'islam': 'ইসলাম', 'islamul': 'ইসলামুল',
+      'haque': 'হক', 'haq': 'হক', 'huq': 'হক',
+      'khan': 'খান', 'khatun': 'খাতুন', 'begum': 'বেগম',
+      'siddique': 'সিদ্দিক', 'siddiq': 'সিদ্দিক', 'siddiqui': 'সিদ্দিকী',
+      'akhtar': 'আখতার', 'akter': 'আক্তার', 'jahan': 'জাহান',
+      'nur': 'নূর', 'noor': 'নূর', 'nurul': 'নুরুল',
+      'hafiz': 'হাফিজ', 'hafez': 'হাফেজ',
+      // Turki
+      'ahmet': 'আহমেত', 'mehmet': 'মেহমেত', 'mustafa': 'মুস্তফা',
+      'ayse': 'আয়শে', 'emine': 'এমিনে', 'huseyin': 'হুসেইন',
+      'hussein': 'হুসেইন'
+    };
+
+    // === KONVERTER LATIN → BENGALI (algorithmic fallback) ===
+    function transliterateLatinToBengali(input) {
+      if (!input || typeof input !== "string") return "";
+
+      // Kalau sudah ada aksara Bengali → biarkan apa adanya
+      if (/[\u0980-\u09FF]/.test(input)) return input;
+
+      const digitMap = { '0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯' };
+
+      const C = {
+        'kh':'খ','gh':'ঘ','chh':'ছ','ch':'চ','jh':'ঝ',
+        'th':'থ','dh':'ধ','ph':'ফ','bh':'ভ',
+        'sh':'শ','ss':'ষ','ng':'ঙ','ny':'ঞ',
+        'k':'ক','g':'গ','j':'জ','z':'জ',
+        't':'ত','d':'দ','n':'ন',
+        'p':'প','f':'ফ','b':'ব','v':'ভ','m':'ম',
+        'y':'য','r':'র','l':'ল','s':'স','h':'হ',
+        'q':'ক','x':'ক্স','w':'ও'
+      };
+      const VI = {
+        'aa':'আ','a':'আ','ee':'ঈ','ii':'ঈ','i':'ই',
+        'oo':'ঊ','uu':'ঊ','u':'উ','ai':'ঐ','e':'এ',
+        'au':'ঔ','ou':'ঔ','o':'ও'
+      };
+      const VK = {
+        'aa':'া','a':'','ee':'ী','ii':'ী','i':'ি',
+        'oo':'ূ','uu':'ূ','u':'ু','ai':'ৈ','e':'ে',
+        'au':'ৌ','ou':'ৌ','o':'ো'
+      };
+
+      function translitWord(w) {
+        const lower = w.toLowerCase();
+        if (BENGALI_NAME_DICT[lower]) return BENGALI_NAME_DICT[lower];
+
+        let out = "";
+        let i = 0;
+        while (i < lower.length) {
+          let matched = false;
+
+          // Coba konsonan (panjang 3 → 1)
+          for (let len = 3; len >= 1; len--) {
+            const s = lower.substr(i, len);
+            if (C[s]) {
+              out += C[s];
+              i += len;
+              matched = true;
+
+              // Vokal sesudahnya → kar
+              for (let vlen = 2; vlen >= 1; vlen--) {
+                const vs = lower.substr(i, vlen);
+                if (VK[vs] !== undefined) {
+                  out += VK[vs];
+                  i += vlen;
+                  break;
+                }
+              }
+              break;
+            }
+          }
+
+          // Vokal independen
+          if (!matched) {
+            for (let vlen = 2; vlen >= 1; vlen--) {
+              const vs = lower.substr(i, vlen);
+              if (VI[vs]) {
+                out += VI[vs];
+                i += vlen;
+                matched = true;
+                break;
+              }
+            }
+          }
+
+          // Fallback
+          if (!matched) { out += w[i]; i++; }
+        }
+        return out;
+      }
+
+      return input.split(/(\s+)/).map(part => {
+        if (/^\s+$/.test(part)) return part;
+        if (/[a-zA-Z]/.test(part)) return translitWord(part);
+        return part.replace(/[0-9]/g, d => digitMap[d]);
+      }).join("");
     }
 
     function normName(s) {
@@ -1136,7 +1257,7 @@
       t.textContent = msg;
       t.classList.remove("hidden");
       clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => t.classList.add("hidden"), 2000);
+      showToast._timer = setTimeout(() => t.classList.add("hidden"), 2500);
     }
 
     function playAllahRaziOlsun() {
@@ -1180,7 +1301,9 @@
       document.body.setAttribute("data-corner", cfg.corner);
       if (cfg.anim === "kapali") document.body.classList.add("no-anim");
       else document.body.classList.remove("no-anim");
-      localStorage.setItem(STORAGE_KEYS.design, JSON.stringify(cfg));
+      try {
+        localStorage.setItem(STORAGE_KEYS.design, JSON.stringify(cfg));
+      } catch (_) {}
     }
 
     ["setThemeSelect", "setCornerSelect", "setAnimSelect"].forEach((id) => {
@@ -1193,6 +1316,26 @@
         showToast("Ayarlar kaydedildi");
       });
     });
+
+    // === FETCH DENGAN TIMEOUT + CEK STATUS HTTP ===
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { ...options, signal: controller.signal });
+        if (!res.ok) {
+          throw new Error(`Sunucu hatası (HTTP ${res.status}). Lütfen tekrar deneyin.`);
+        }
+        return res;
+      } catch (err) {
+        if (err.name === "AbortError") {
+          throw new Error("Sunucu yanıt vermedi (zaman aşımı). İnternet bağlantınızı kontrol edin.");
+        }
+        throw err;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
 
     async function parseSafeJson(response) {
       const rawText = await response.text();
@@ -1337,7 +1480,7 @@
       }
 
       const url = `${cleanUrl}?action=getInitialData&pin=${encodeURIComponent(currentPin)}&date=${encodeURIComponent(currentDate)}`;
-      const res = await fetch(url);
+      const res = await fetchWithTimeout(url);
       const data = await parseSafeJson(res);
       if (!data.ok) throw new Error(data.error || "Hatalı PIN kodu!");
 
@@ -1452,8 +1595,12 @@
           btn.className = "missing-date-btn";
           btn.textContent = `📅 ${formatTurkishDate(mISO)} Doldur`;
           btn.addEventListener("click", async () => {
-            await loadData(mISO, false);
-            renderGunlukDetailPage();
+            try {
+              await loadData(mISO, false);
+              renderGunlukDetailPage();
+            } catch (err) {
+              showToast(err.message);
+            }
           });
           wrap.appendChild(btn);
         });
@@ -1645,6 +1792,11 @@
       const grp = getGroupObj(student.group);
       const stats = computeMonthlyStatsForStudent(student, ym);
       const monthBn = formatBengaliMonthYear(ym);
+
+      // Transliterasi nama santri ke Bengali
+      const studentNameBn = transliterateLatinToBengali(student.name || "");
+
+      // Nama hoca TETAP Latin (sesuai permintaan)
       const hocaName = grp && grp.leader ? grp.leader : "Hoca";
 
       return [
@@ -1652,14 +1804,14 @@
         `*হিফজ বিভাগ*`,
         `মাসিক পড়া মূল্যায়ন প্রতিবেদন ${monthBn}`,
         ``,
-        `শিক্ষার্থীর নাম: *${student.name}*`,
+        `শিক্ষার্থীর নাম: *${studentNameBn}*`,
         ``,
         `*মোট কার্যদিবস: ${toBengaliDigits(stats.totalWorkDays)} দিন*`,
         `*নিয়মিত পড়া দিয়েছে: ${toBengaliDigits(stats.verdi)} দিন*`,
         `*পড়া দিতে পারেনি: ${toBengaliDigits(stats.vermedi)} দিন*`,
-        `* বিশেষ কারণে ক্লাসে অনুপস্থিত: ${toBengaliDigits(stats.hususi)} দিন*`,
+        `*বিশেষ কারণে ক্লাসে অনুপস্থিত: ${toBengaliDigits(stats.hususi)} দিন*`,
         ``,
-        `বিশেষ অনুরোধ:পড়াশোনায় মনোযোগ ও নিয়মিত পড়ার অভ্যাস ফেরাতে বেশি বেশি আল্লাহর সাহায্য চাওয়া , ব্যক্তিগত আমল  বৃদ্ধি, প্রতিদিনের পড়া প্রতিদিন শেষ না করে ঘুমাতে না যাওয়া ।অভিভাবক তদারকি ও সহযোগিতা প্রয়োজন।`,
+        `বিশেষ অনুরোধ: পড়াশোনায় মনোযোগ ও নিয়মিত পড়ার অভ্যাস ফেরাতে বেশি বেশি আল্লাহর সাহায্য চাওয়া, ব্যক্তিগত আমল বৃদ্ধি, প্রতিদিনের পড়া প্রতিদিন শেষ না করে ঘুমাতে না যাওয়া। অভিভাবক তদারকি ও সহযোগিতা প্রয়োজন।`,
         ``,
         `ধন্যবাদ,`,
         `_${hocaName}_`
@@ -1737,7 +1889,7 @@
     }
 
     function renderDashboardPage() {
-      const ym = dashMonthInput.value || "2026-11";
+      const ym = dashMonthInput.value || getTodayISO().slice(0, 7);
       const filterG = dashGroupFilter.value || "ALL";
       const targetGroups = filterG === "ALL" ? groups : groups.filter((g) => g.id === filterG);
 
@@ -1917,7 +2069,9 @@
       if (!selectedGunlukGroupId) return;
       const key = `${selectedGunlukGroupId}__${currentDate}`;
       sinavNotes[key] = document.getElementById("sinavNoteInput").value.trim();
-      localStorage.setItem(STORAGE_KEYS.sinavNotes, JSON.stringify(sinavNotes));
+      try {
+        localStorage.setItem(STORAGE_KEYS.sinavNotes, JSON.stringify(sinavNotes));
+      } catch (_) {}
       showToast("Sınav notu kaydedildi");
     });
 
@@ -1954,7 +2108,7 @@
     document.getElementById("backFromSettingsBtn").addEventListener("click", () => navigateTo(pageHome));
 
     raporMonthInput.addEventListener("change", () => {
-      selectedRaporMonth = raporMonthInput.value || "2026-11";
+      selectedRaporMonth = raporMonthInput.value || getTodayISO().slice(0, 7);
       if (selectedRaporGroupId && !pageRaporStudents.classList.contains("hidden")) {
         renderRaporStudentsPage();
       }
@@ -1969,9 +2123,14 @@
     dashGroupFilter.addEventListener("change", renderDashboardPage);
     namazDateInput.addEventListener("change", renderNamazPage);
 
+    // === SAVE NAMAZ dengan error handling ===
     document.getElementById("saveNamazBtn").addEventListener("click", () => {
-      localStorage.setItem(STORAGE_KEYS.namaz, JSON.stringify(namazEntries));
-      playAllahRaziOlsun();
+      try {
+        localStorage.setItem(STORAGE_KEYS.namaz, JSON.stringify(namazEntries));
+        playAllahRaziOlsun();
+      } catch (err) {
+        showToast("Hata: Namaz kaydı yapılamadı. " + (err.message || "Depolama dolu olabilir."));
+      }
     });
 
     document.getElementById("waBengaliBtn").addEventListener("click", () => {
@@ -2062,7 +2221,7 @@
           tur: Math.max(1, Number(s.tur) || 1)
         }));
 
-      const res = await fetch((SCRIPT_URL || "").trim(), {
+      const res = await fetchWithTimeout((SCRIPT_URL || "").trim(), {
         method: "POST",
         body: JSON.stringify({
           action: "saveStudents",
@@ -2083,7 +2242,9 @@
       btn.disabled = true;
       try {
         const soz = mutiaraEditInput.value.trim() || "Kur'an kalbin nurudur; her gün bir yaprak bile olsa onunla diril.";
-        localStorage.setItem(STORAGE_KEYS.mutiara, soz);
+        try {
+          localStorage.setItem(STORAGE_KEYS.mutiara, soz);
+        } catch (_) {}
         mutiaraDisplay.textContent = `"${soz}"`;
         await saveAllConfigAndStudents();
         playAllahRaziOlsun();
@@ -2145,7 +2306,7 @@
           };
         });
 
-        const res = await fetch((SCRIPT_URL || "").trim(), {
+        const res = await fetchWithTimeout((SCRIPT_URL || "").trim(), {
           method: "POST",
           body: JSON.stringify({
             action: "saveAttendance",
@@ -2191,7 +2352,9 @@
         currentPin = entered;
         hasFetchedInitialData = false;
         await loadData(getTodayISO(), true);
-        sessionStorage.setItem("farukiye_pin", currentPin);
+        try {
+          sessionStorage.setItem("farukiye_pin", currentPin);
+        } catch (_) {}
         pinScreen.classList.add("hidden");
         appScreen.classList.remove("hidden");
         navigateTo(pageHome);
@@ -2215,7 +2378,7 @@
       currentPin = "";
       yoneticiUnlocked = false;
       hasFetchedInitialData = false;
-      sessionStorage.removeItem("farukiye_pin");
+      try { sessionStorage.removeItem("farukiye_pin"); } catch (_) {}
       pinInput.value = "";
       appScreen.classList.add("hidden");
       pinScreen.classList.remove("hidden");
@@ -2223,7 +2386,8 @@
 
     window.addEventListener("DOMContentLoaded", async () => {
       loadMutiaraAndDesign();
-      const savedPin = sessionStorage.getItem("farukiye_pin");
+      let savedPin = null;
+      try { savedPin = sessionStorage.getItem("farukiye_pin"); } catch (_) {}
       const cleanUrl = (SCRIPT_URL || "").trim();
       if (savedPin && cleanUrl && !cleanUrl.startsWith("BURAYA_")) {
         currentPin = savedPin;
@@ -2234,7 +2398,7 @@
           appScreen.classList.remove("hidden");
           navigateTo(pageHome);
         } catch (_) {
-          sessionStorage.removeItem("farukiye_pin");
+          try { sessionStorage.removeItem("farukiye_pin"); } catch (_e) {}
         }
       }
     });
