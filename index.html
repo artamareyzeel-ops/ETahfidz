@@ -969,25 +969,29 @@
       </div>
     </section>
 
-    <!-- PAGE DAIMI - HADIS YOKLAMA (SEPARATE HADIS_SCRIPT_URL) -->
+    <!-- PAGE DAIMI - HADIS YOKLAMA (EMBEDDED HADIS_SCRIPT_URL) -->
     <section id="pageHadis" class="subpage-shell hidden">
       <div class="subpage-head">
-        <span class="subpage-title">📜 Daimi • Hadis Ezber Yoklama</span>
-        <button id="backFromHadisBtn" class="back-btn" type="button">← Ana Sayfa</button>
-      </div>
-
-      <div class="controls-bar">
-        <div class="date-box">
-          <label for="hadisDateInput">📅 Tarih:</label>
-          <input type="date" id="hadisDateInput" />
+        <span class="subpage-title">📜 Daimi • Haftalık Hadis Ezber Takibi</span>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button id="reloadHadisFrameBtn" class="back-btn" type="button">🔄 Yenile</button>
+          <a id="openHadisTabLink" href="#" target="_blank" rel="noopener noreferrer" class="back-btn" style="text-decoration:none; display:inline-flex; align-items:center;">↗ Yeni Sekme</a>
+          <button id="backFromHadisBtn" class="back-btn" type="button">← Ana Sayfa</button>
         </div>
-        <span class="juz-tur-pill">Harici Hadis Script</span>
       </div>
 
-      <div id="hadisStudentList" class="student-list"></div>
+      <div id="hadisUrlWarning" class="missing-banner hidden">
+        ⚠️ <strong>HADIS_SCRIPT_URL</strong> belum diisi. Silakan masukkan URL Web App absensi hadis Anda pada variabel <code>HADIS_SCRIPT_URL</code> di dalam kode.
+      </div>
 
-      <div class="action-bar" style="grid-template-columns:1fr; margin-bottom:0;">
-        <button id="saveHadisBtn" class="btn btn-primary" type="button">💾 Hadis Yoklamasını Kaydet</button>
+      <div style="border:1.5px solid var(--gold); border-radius:16px; overflow:hidden; background:#fff; box-shadow:0 8px 20px rgba(6,53,45,0.08);">
+        <iframe
+          id="hadisIframe"
+          title="Haftalık Hadis Ezber Takibi"
+          src="about:blank"
+          style="width:100%; height:760px; border:0; display:block;"
+          loading="lazy"
+        ></iframe>
       </div>
     </section>
 
@@ -1872,10 +1876,33 @@
     }
 
     function renderHadisPage() {
-      const hDate = hadisDateInput.value || getTodayISO();
-      if (!hadisEntries[hDate]) hadisEntries[hDate] = {};
-      const box = document.getElementById("hadisStudentList");
-      box.innerHTML = "";
+      const iframe = document.getElementById("hadisIframe");
+      const warn = document.getElementById("hadisUrlWarning");
+      const tabLink = document.getElementById("openHadisTabLink");
+
+      const validUrl = HADIS_SCRIPT_URL && !HADIS_SCRIPT_URL.startsWith("BURAYA_");
+      if (!validUrl) {
+        warn.classList.remove("hidden");
+        tabLink.href = "#";
+        iframe.src = "about:blank";
+        return;
+      }
+
+      warn.classList.add("hidden");
+      tabLink.href = HADIS_SCRIPT_URL;
+      if (iframe.getAttribute("src") !== HADIS_SCRIPT_URL) {
+        iframe.src = HADIS_SCRIPT_URL;
+      }
+    }
+
+    document.getElementById("reloadHadisFrameBtn").addEventListener("click", () => {
+      const iframe = document.getElementById("hadisIframe");
+      if (HADIS_SCRIPT_URL && !HADIS_SCRIPT_URL.startsWith("BURAYA_")) {
+        iframe.src = "about:blank";
+        setTimeout(() => { iframe.src = HADIS_SCRIPT_URL; }, 60);
+        showToast("Hadis sayfası yenileniyor...");
+      }
+    });
 
       if (!students.length) {
         box.innerHTML = `<div class="student-card">Talebe listesi boş.</div>`;
