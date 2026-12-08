@@ -9,18 +9,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-cream: #f6f1e7;
-      --card: #fffdf9;
-      --emerald: #0c5246;
-      --emerald-deep: #06352d;
-      --emerald-light: #167565;
-      --gold: #c6973f;
+      /* Palet Warna Utsmani */
+      --bg-cream: #f4ecd8; /* Warna kertas kuno */
+      --card: #fdfbf7;
+      --emerald: #0a4a3f; /* Hijau Zamrud Utsmani */
+      --emerald-deep: #042b24;
+      --emerald-light: #146c5c;
+      --gold: #c69c3f; /* Emas Tua */
       --gold-light: #e8d2a2;
-      --gold-soft: #fbf5e7;
+      --gold-soft: #f9f2e2;
       --text: #1c2421;
-      --muted: #626d68;
-      --border: #e3d7c1;
-      --radius-card: 18px;
+      --muted: #6b7065;
+      --border: #decba4;
+      --radius-card: 12px;
       --success-bg: #dcfce7;
       --success-tx: #14532d;
       --danger-bg: #fee2e2;
@@ -36,36 +37,38 @@
       --font-bn: "Hind Siliguri", sans-serif;
     }
 
+    /* Tema Gelap Turki */
     body[data-theme="gece"] {
-      --bg-cream: #0c1816;
-      --card: #132320;
-      --emerald: #137363;
-      --emerald-deep: #082923;
+      --bg-cream: #0a1210;
+      --card: #111d1a;
+      --emerald: #147060;
+      --emerald-deep: #06231f;
       --emerald-light: #1b8c79;
       --gold: #d6a74b;
       --gold-light: #ebd4a0;
-      --gold-soft: #1b302c;
+      --gold-soft: #162a26;
       --text: #f4f0e7;
       --muted: #a3b3ae;
-      --border: #26403b;
+      --border: #263d37;
     }
 
+    /* Tema Gül (Rose) */
     body[data-theme="gul"] {
-      --bg-cream: #fbf3f4;
+      --bg-cream: #fbf0f2;
       --card: #fffcfd;
-      --emerald: #6f1d36;
-      --emerald-deep: #460e20;
-      --emerald-light: #8f2a49;
+      --emerald: #5e1327;
+      --emerald-deep: #360612;
+      --emerald-light: #802a42;
       --gold: #c98b4c;
       --gold-light: #edd1b2;
-      --gold-soft: #fdf3f4;
+      --gold-soft: #fceef1;
       --text: #26161c;
       --muted: #785d66;
-      --border: #ecd5dc;
+      --border: #e8c5ce;
     }
 
-    body[data-corner="yumusak"] { --radius-card: 26px; }
-    body[data-corner="keskin"] { --radius-card: 10px; }
+    body[data-corner="yumusak"] { --radius-card: 22px; }
+    body[data-corner="keskin"] { --radius-card: 4px; } /* Kotak khas Turki */
 
     * {
       box-sizing: border-box;
@@ -74,50 +77,49 @@
       font-family: var(--font-body);
     }
 
+    /* BACKGROUND ORNAMEN ISLAMI */
     body {
       background-color: var(--bg-cream);
-      background-image:
-        radial-gradient(circle at 12% 8%, rgba(198, 151, 63, 0.14), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(12, 82, 70, 0.09), transparent 40%),
-        url("data:image/svg+xml,%3Csvg width='68' height='68' viewBox='0 0 68 68' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c6973f' stroke-opacity='0.13' stroke-width='1'%3E%3Cpolygon points='34,4 42,26 64,34 42,42 34,64 26,42 4,34 26,26'/%3E%3Ccircle cx='34' cy='34' r='11'/%3E%3C/g%3E%3C/svg%3E");
+      background-image: 
+        /* Ornamen geometris bintang 8 (Khas Utsmani) */
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c69c3f' stroke-opacity='0.12' stroke-width='1.5'%3E%3Cpath d='M30 0l30 30-30 30L0 30z'/%3E%3Cpath d='M30 8l22 22-22 22-22-22z'/%3E%3Ccircle cx='30' cy='30' r='8'/%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(circle at 50% 0%, rgba(198, 156, 63, 0.1), transparent 70%),
+        radial-gradient(circle at 100% 100%, rgba(10, 74, 63, 0.08), transparent 60%);
       color: var(--text);
       min-height: 100vh;
       padding: 12px;
       overflow-x: hidden;
+      background-attachment: fixed;
     }
 
     .container { max-width: 840px; margin: 0 auto; }
     .hidden { display: none !important; }
 
+    /* ANIMASI */
     @keyframes pageEnter {
-      0% { opacity: 0; transform: translateY(10px) scale(0.99); }
+      0% { opacity: 0; transform: translateY(12px) scale(0.98); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-3px); }
     }
-
     @keyframes sheenSweep {
       0% { transform: translateX(-140%) skewX(-20deg); }
       65%, 100% { transform: translateX(260%) skewX(-20deg); }
     }
-
     @keyframes prayBounce {
       0%, 100% { transform: translateY(0) scale(1); }
       50% { transform: translateY(-6px) scale(1.07); }
     }
-
     @keyframes shakeError {
       0%, 100% { transform: translateX(0); }
       25% { transform: translateX(-6px); }
       75% { transform: translateX(6px); }
     }
-
     @keyframes spinLoader { to { transform: rotate(360deg); } }
 
-    .page-transition { animation: pageEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .page-transition { animation: pageEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .anim-float { display: inline-block; animation: floatSlow 3.4s ease-in-out infinite; }
     .anim-shake { animation: shakeError 0.32s ease; }
 
@@ -127,8 +129,7 @@
     }
 
     .spinner {
-      width: 16px;
-      height: 16px;
+      width: 16px; height: 16px;
       border: 2.5px solid rgba(255, 253, 247, 0.35);
       border-top-color: #fffdf7;
       border-radius: 50%;
@@ -136,566 +137,349 @@
       animation: spinLoader 0.7s linear infinite;
     }
 
+    /* OVERLAY DOA */
     .blessing-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(6, 53, 45, 0.66);
-      backdrop-filter: blur(3px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 1200;
+      position: fixed; inset: 0;
+      background: rgba(4, 43, 36, 0.75);
+      backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 18px; z-index: 1200;
     }
 
     .blessing-card {
-      background: linear-gradient(155deg, var(--card), var(--gold-soft));
-      border: 2.5px solid var(--gold);
+      background: var(--card);
+      border: 2px solid var(--gold);
       border-radius: var(--radius-card);
-      padding: 28px 22px;
-      max-width: 330px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.32);
+      padding: 32px 24px;
+      max-width: 340px; width: 100%; text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), inset 0 0 0 2px var(--gold-soft);
+      position: relative;
       animation: pageEnter 0.24s ease both;
     }
+    .blessing-card::before, .blessing-card::after {
+      content: "۞"; position: absolute; color: var(--gold); font-size: 1.5rem; opacity: 0.5;
+    }
+    .blessing-card::before { top: 10px; left: 14px; }
+    .blessing-card::after { bottom: 10px; right: 14px; }
 
-    .blessing-person { font-size: 3rem; line-height: 1.15; display: inline-block; animation: prayBounce 1.1s ease-in-out infinite; margin-bottom: 6px; }
-    .blessing-flowers { font-size: 1.1rem; letter-spacing: 4px; margin-bottom: 6px; }
-    .blessing-title { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; color: var(--emerald-deep); line-height: 1.15; }
-    .blessing-sub { font-size: 0.84rem; color: var(--muted); font-weight: 600; margin-top: 4px; }
+    .blessing-person { font-size: 3.5rem; display: inline-block; animation: prayBounce 1.1s ease-in-out infinite; margin-bottom: 8px; }
+    .blessing-flowers { font-size: 1.2rem; letter-spacing: 5px; margin-bottom: 8px; }
+    .blessing-title { font-family: var(--font-display); font-size: 2.1rem; font-weight: 700; color: var(--emerald-deep); line-height: 1.1; }
+    .blessing-sub { font-size: 0.85rem; color: var(--muted); font-weight: 600; margin-top: 6px; }
 
+    /* LAYAR PIN */
     .pin-screen { min-height: 88vh; display: flex; align-items: center; justify-content: center; padding: 12px; }
-
     .pin-card {
       background: var(--card);
       border: 2px solid var(--gold);
-      border-radius: calc(var(--radius-card) + 16px) calc(var(--radius-card) + 16px) var(--radius-card) var(--radius-card);
-      padding: 32px 22px 26px;
-      width: 100%;
-      max-width: 380px;
-      text-align: center;
-      box-shadow: 0 18px 36px rgba(6, 53, 45, 0.14), inset 0 0 0 4px var(--gold-soft);
+      border-radius: var(--radius-card);
+      padding: 36px 26px 30px;
+      width: 100%; max-width: 390px; text-align: center;
+      box-shadow: 0 18px 40px rgba(4, 43, 36, 0.2), inset 0 0 0 4px var(--gold-soft);
+      position: relative;
       animation: pageEnter 0.3s ease both;
     }
+    .pin-card::before {
+      content: "☪";
+      position: absolute;
+      top: -16px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--card);
+      color: var(--gold);
+      font-size: 1.5rem;
+      padding: 0 10px;
+      border-radius: 50%;
+    }
 
-    .pin-card h1 { font-family: var(--font-display); font-size: 1.65rem; font-weight: 700; color: var(--emerald-deep); margin-bottom: 6px; }
-    .pin-card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 16px; }
+    .pin-card h1 { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; color: var(--emerald-deep); margin-bottom: 6px; }
+    .pin-card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 18px; }
 
     .pin-input {
-      width: 100%;
-      text-align: center;
-      font-size: 1.4rem;
-      letter-spacing: 10px;
-      padding: 11px;
-      border: 1.5px solid var(--gold);
-      background: var(--gold-soft);
-      color: var(--emerald-deep);
-      border-radius: 12px;
-      margin-bottom: 14px;
-      outline: none;
+      width: 100%; text-align: center; font-size: 1.5rem; letter-spacing: 12px;
+      padding: 12px; border: 1.5px solid var(--gold);
+      background: var(--gold-soft); color: var(--emerald-deep);
+      border-radius: 8px; margin-bottom: 16px; outline: none;
+      font-family: monospace;
     }
 
+    /* HEADER BANNER ISTANBUL */
     .istanbul-banner {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(130deg, var(--emerald-deep) 0%, var(--emerald) 55%, var(--emerald-light) 100%);
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, var(--emerald-deep) 0%, var(--emerald) 60%, var(--emerald-light) 100%);
       color: #fffdf7;
       border: 2px solid var(--gold);
-      border-radius: var(--radius-card);
-      padding: 18px 18px 54px;
-      margin-bottom: 10px;
-      box-shadow: 0 10px 24px rgba(6, 53, 45, 0.2);
+      border-radius: var(--radius-card) var(--radius-card) 0 0;
+      padding: 22px 20px 60px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 28px rgba(4, 43, 36, 0.25);
     }
-
+    
     .istanbul-banner::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 45%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(232, 210, 162, 0.16), transparent);
+      content: ""; position: absolute; top: 0; left: 0;
+      width: 45%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(232, 210, 162, 0.2), transparent);
       animation: sheenSweep 6s ease-in-out infinite;
       pointer-events: none;
     }
 
-    .banner-top-row {
-      position: relative;
-      z-index: 3;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .banner-top-row { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
 
     .banner-kicker {
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.9px;
-      text-transform: uppercase;
-      color: var(--gold-light);
-      margin-bottom: 2px;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 1.2px;
+      text-transform: uppercase; color: var(--gold-light); margin-bottom: 4px;
     }
 
     .brand-title {
-      font-family: var(--font-display);
-      font-size: 1.72rem;
-      font-weight: 700;
-      line-height: 1.08;
+      font-family: var(--font-display); font-size: 1.85rem; font-weight: 700; line-height: 1.05;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
     }
 
-    .brand-date {
-      font-size: 0.8rem;
-      color: var(--gold-light);
-      font-weight: 600;
-      margin-top: 4px;
-    }
+    .brand-date { font-size: 0.82rem; color: var(--gold-light); font-weight: 600; margin-top: 6px; }
 
-    .top-actions { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+    .top-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 
     .mini-btn {
-      background: rgba(255, 253, 247, 0.15);
-      border: 1px solid rgba(232, 210, 162, 0.75);
-      color: #fffdf7;
-      border-radius: 10px;
-      padding: 5px 9px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
+      background: rgba(255, 253, 247, 0.1);
+      border: 1px solid rgba(232, 210, 162, 0.6);
+      color: #fffdf7; border-radius: 6px;
+      padding: 6px 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+      transition: all 0.2s;
     }
-
-    .mini-btn:hover { background: rgba(255, 253, 247, 0.26); }
+    .mini-btn:hover { background: var(--gold); color: var(--emerald-deep); border-color: var(--gold); }
 
     .istanbul-silhouette {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -2px;
-      width: 100%;
-      height: 52px;
-      z-index: 1;
-      pointer-events: none;
-      opacity: 0.34;
+      position: absolute; left: 0; right: 0; bottom: -2px;
+      width: 100%; height: 60px; z-index: 1; pointer-events: none; opacity: 0.35;
+    }
+
+    /* KARTU-KARTU */
+    .mutiara-banner, .section-banner, .subpage-shell, .chart-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: 0 4px 14px rgba(4, 43, 36, 0.06);
+      position: relative;
     }
 
     .mutiara-banner {
-      background: linear-gradient(145deg, var(--card) 0%, var(--gold-soft) 100%);
-      border: 1.5px solid var(--gold);
       border-left: 5px solid var(--gold);
-      border-radius: var(--radius-card);
-      padding: 12px 15px;
-      margin-bottom: 12px;
-      box-shadow: 0 6px 16px rgba(6, 53, 45, 0.06);
+      padding: 14px 16px; margin-bottom: 14px;
     }
-
     .mutiara-label {
-      font-size: 0.69rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--emerald);
-      margin-bottom: 3px;
+      font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;
+      color: var(--gold); margin-bottom: 4px;
     }
-
     .mutiara-text {
-      font-family: var(--font-display);
-      font-size: 1.18rem;
-      font-weight: 700;
-      font-style: italic;
-      color: var(--emerald-deep);
-      line-height: 1.3;
+      font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; font-style: italic;
+      color: var(--emerald-deep); line-height: 1.3;
     }
 
-    .section-banner {
-      background: var(--card);
-      border: 1.5px solid var(--gold-light);
-      border-radius: var(--radius-card);
-      padding: 12px;
-      margin-bottom: 11px;
-      box-shadow: 0 6px 16px rgba(6, 53, 45, 0.06);
-    }
-
+    .section-banner { padding: 14px; margin-bottom: 12px; }
     .section-banner-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; padding-bottom: 10px; margin-bottom: 12px;
       border-bottom: 1px dashed var(--border);
     }
+    .section-banner-title { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--emerald-deep); display: flex; align-items: center; gap: 8px; }
+    .section-banner-tag { font-size: 0.68rem; font-weight: 800; padding: 3px 9px; border-radius: 4px; background: var(--gold-soft); border: 1px solid var(--gold-light); color: var(--emerald); }
 
-    .section-banner-title {
-      font-family: var(--font-display);
-      font-size: 1.32rem;
-      font-weight: 700;
-      color: var(--emerald-deep);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .two-menus { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 
-    .section-banner-tag {
-      font-size: 0.68rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--gold-soft);
-      border: 1px solid var(--gold-light);
-      color: var(--emerald);
-    }
-
-    .two-menus { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-
+    /* TOMBOL MENU */
     .main-menu-btn {
-      border: 1.3px solid var(--gold);
-      border-radius: calc(var(--radius-card) - 5px);
-      padding: 11px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 12px;
       background: linear-gradient(155deg, var(--card) 0%, var(--gold-soft) 100%);
       color: var(--emerald-deep);
       cursor: pointer;
       text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
       font-weight: 700;
-      box-shadow: 0 3px 10px rgba(6, 53, 45, 0.04);
-      transition: transform 0.14s ease, background 0.16s ease, color 0.16s ease;
+      box-shadow: 0 2px 8px rgba(4, 43, 36, 0.04);
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
     }
-
+    .main-menu-btn::after {
+      content: ""; position: absolute; bottom: 0; left: 0; width: 100%; height: 3px;
+      background: var(--gold); opacity: 0; transition: opacity 0.2s;
+    }
     .main-menu-btn:hover {
-      transform: translateY(-2px);
-      background: linear-gradient(145deg, var(--emerald-deep), var(--emerald));
+      transform: translateY(-3px);
+      background: var(--emerald);
       color: #fffdf7;
+      border-color: var(--emerald-deep);
+      box-shadow: 0 8px 20px rgba(4, 43, 36, 0.15);
     }
+    .main-menu-btn:hover::after { opacity: 1; }
 
-    .main-menu-icon { font-size: 1.25rem; line-height: 1.1; }
-    .main-menu-name { font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; line-height: 1.15; }
+    .main-menu-icon { font-size: 1.4rem; line-height: 1.1; }
+    .main-menu-name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; line-height: 1.15; }
 
-    .subpage-shell {
-      background: var(--card);
-      border: 1.5px solid var(--gold-light);
-      border-radius: var(--radius-card);
-      padding: 15px 14px;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 22px rgba(6, 53, 45, 0.07);
-    }
-
+    /* HALAMAN SUB (Shell) */
+    .subpage-shell { padding: 16px 14px; margin-bottom: 16px; }
     .subpage-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-      padding-bottom: 9px;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 14px; padding-bottom: 10px;
       border-bottom: 1px dashed var(--border);
     }
-
-    .subpage-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--emerald-deep); }
+    .subpage-title { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--emerald-deep); }
 
     .back-btn {
-      background: var(--gold-soft);
-      border: 1.2px solid var(--gold);
-      color: var(--emerald-deep);
-      border-radius: 10px;
-      padding: 6px 11px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      cursor: pointer;
+      background: var(--gold-soft); border: 1px solid var(--gold);
+      color: var(--emerald-deep); border-radius: 6px;
+      padding: 7px 12px; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+      transition: all 0.2s;
     }
-
     .back-btn:hover { background: var(--emerald); color: #fffdf7; }
 
-    .group-pick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-
+    /* KARTU PILIHAN GRUP */
+    .group-pick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
     .group-pick-btn {
-      border: 1.3px solid var(--border);
-      border-radius: calc(var(--radius-card) - 5px);
-      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
       background: linear-gradient(150deg, var(--card), var(--gold-soft));
       color: var(--emerald-deep);
       text-align: left;
       cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+      transition: all 0.2s ease;
     }
-
     .group-pick-btn:hover {
       transform: translateY(-2px);
       border-color: var(--gold);
       background: linear-gradient(145deg, var(--emerald-deep), var(--emerald));
       color: #fffdf7;
     }
+    .group-pick-top { display: flex; justify-content: space-between; align-items: center; font-size: 1.2rem; margin-bottom: 4px; }
+    .group-pick-count { font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 4px; background: var(--card); color: var(--emerald-deep); }
+    .group-pick-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; }
+    .group-pick-hoca { font-size: 0.78rem; opacity: 0.88; font-weight: 600; margin-top: 3px; }
 
-    .group-pick-top { display: flex; justify-content: space-between; align-items: center; font-size: 1.15rem; margin-bottom: 3px; }
-    .group-pick-count { font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--card); color: var(--emerald-deep); }
-    .group-pick-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; }
-    .group-pick-hoca { font-size: 0.75rem; opacity: 0.88; font-weight: 600; margin-top: 2px; }
-
-    .missing-banner {
-      background: var(--warn-bg);
-      color: var(--warn-tx);
-      border: 1.3px solid #f59e0b;
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
-    .missing-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
-
-    .missing-date-btn {
-      background: var(--card);
-      color: var(--warn-tx);
-      border: 1px solid #d97706;
-      border-radius: 8px;
-      padding: 4px 8px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
+    /* KONTROL & INPUT */
     .controls-bar {
-      background: var(--gold-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 11px;
-      margin-bottom: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      justify-content: space-between;
+      background: var(--gold-soft); border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px 12px; margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
     }
-
-    .date-box { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700; color: var(--emerald-deep); }
+    .date-box { display: flex; align-items: center; gap: 6px; font-size: 0.84rem; font-weight: 700; color: var(--emerald-deep); }
 
     input[type="date"], input[type="number"], input[type="text"], input[type="tel"], input[type="month"], select, textarea {
-      border: 1px solid var(--gold);
-      border-radius: 9px;
-      padding: 6px 9px;
-      font-size: 0.83rem;
-      color: var(--text);
-      background: var(--card);
-      font-weight: 600;
-      outline: none;
+      border: 1px solid var(--border);
+      border-radius: 6px; padding: 8px 10px; font-size: 0.85rem;
+      color: var(--text); background: var(--card); font-weight: 600; outline: none;
+      transition: border-color 0.2s;
     }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold-soft); }
 
     details.subtle-slip {
-      background: var(--gold-soft);
-      border: 1px dashed var(--gold);
-      border-radius: 11px;
-      padding: 8px 11px;
-      margin-bottom: 10px;
-      font-size: 0.8rem;
+      background: var(--gold-soft); border: 1px dashed var(--gold); border-radius: 8px;
+      padding: 10px 12px; margin-bottom: 12px; font-size: 0.82rem;
     }
-
     details.subtle-slip > summary {
-      cursor: pointer;
-      font-weight: 800;
-      color: var(--emerald);
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      cursor: pointer; font-weight: 800; color: var(--emerald);
+      list-style: none; display: flex; justify-content: space-between; align-items: center;
     }
 
-    .student-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-
+    /* KARTU SANTRI */
+    .student-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
     .student-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--gold);
-      border-radius: calc(var(--radius-card) - 5px);
-      padding: 11px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      box-shadow: 0 3px 10px rgba(6, 53, 45, 0.04);
+      background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--gold);
+      border-radius: 8px; padding: 12px 14px;
+      display: flex; flex-direction: column; gap: 8px;
+      box-shadow: 0 2px 8px rgba(4, 43, 36, 0.04);
     }
-
-    .student-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
-    .student-name { font-family: var(--font-display); font-weight: 700; font-size: 1.18rem; color: var(--emerald-deep); }
+    .student-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .student-name { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--emerald-deep); }
 
     .juz-tur-pill {
-      font-size: 0.71rem;
-      font-weight: 700;
-      background: var(--gold-soft);
-      border: 1px solid var(--gold-light);
-      color: var(--emerald-deep);
-      padding: 2px 8px;
-      border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; background: var(--gold-soft);
+      border: 1px solid var(--gold-light); color: var(--emerald-deep);
+      padding: 3px 9px; border-radius: 4px;
     }
 
-    .rapor-student-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--gold);
-      border-radius: calc(var(--radius-card) - 5px);
-      padding: 11px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .rapor-stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .rapor-stat-chip {
-      background: var(--gold-soft);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 6px 8px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--emerald-deep);
-      text-align: center;
-    }
-
-    .rapor-actions-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 7px;
-      align-items: center;
-    }
-
-    .status-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
-    .prayer-group { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+    /* TOMBOL STATUS ABSEN */
+    .status-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .prayer-group { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 
     .st-btn {
-      padding: 7px 5px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--gold-soft);
-      color: var(--text);
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
+      padding: 8px 6px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--gold-soft); color: var(--text); font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      transition: all 0.15s;
     }
-
+    .st-btn:hover { border-color: var(--gold); }
     .st-btn.active-setor, .st-btn.active-pray { background: var(--success-bg); color: var(--success-tx); border-color: #4ade80; }
     .st-btn.active-vermeyen { background: var(--danger-bg); color: var(--danger-tx); border-color: #f87171; }
     .st-btn.active-izin { background: var(--warn-bg); color: var(--warn-tx); border-color: #fbbf24; }
     .st-btn.active-hasta { background: var(--info-bg); color: var(--info-tx); border-color: #38bdf8; }
 
-    .talebe-edit-row { display: grid; grid-template-columns: 1.3fr 1fr 68px 68px; gap: 7px; }
-    .special-sched-row { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 7px; }
-    .field-lbl { font-size: 0.7rem; font-weight: 700; color: var(--muted); display: block; margin-bottom: 2px; }
-
-    .action-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-
+    /* TOMBOL UTAMA */
+    .action-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .btn {
-      border: none;
-      border-radius: 11px;
-      padding: 10px 13px;
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: transform 0.12s ease;
+      border: none; border-radius: 8px; padding: 12px 16px;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all 0.15s ease;
     }
-
-    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
     .btn:disabled { opacity: 0.65; cursor: not-allowed; }
-
     .btn-primary { background: linear-gradient(135deg, var(--emerald), var(--emerald-deep)); color: #fffdf7; border: 1px solid var(--gold); }
     .btn-wa { background: linear-gradient(135deg, var(--wa), var(--wa-dark)); color: #fff; }
-    .btn-sm { padding: 7px 11px; font-size: 0.76rem; border-radius: 9px; }
+    .btn-sm { padding: 8px 12px; font-size: 0.78rem; border-radius: 6px; }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px; }
-    .kpi-box { background: var(--gold-soft); border: 1px solid var(--gold-light); border-radius: 12px; padding: 10px; text-align: center; }
-    .kpi-val { font-family: var(--font-display); font-size: 1.42rem; font-weight: 700; color: var(--emerald-deep); }
-    .kpi-lbl { font-size: 0.71rem; font-weight: 700; color: var(--muted); }
+    /* LAIN-LAIN */
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .kpi-box { background: var(--gold-soft); border: 1px solid var(--gold-light); border-radius: 8px; padding: 12px; text-align: center; }
+    .kpi-val { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--emerald-deep); }
+    .kpi-lbl { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
 
-    .chart-card {
-      background: linear-gradient(155deg, var(--card), var(--gold-soft));
-      border: 1.5px solid var(--gold-light);
-      border-radius: calc(var(--radius-card) - 5px);
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-
-    .chart-title { font-family: var(--font-display); font-size: 1.18rem; font-weight: 700; color: var(--emerald-deep); margin-bottom: 8px; }
-    .bar-row { margin-bottom: 9px; }
-    .bar-meta { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 700; margin-bottom: 3px; gap: 6px; flex-wrap: wrap; }
-    .bar-track { width: 100%; height: 12px; background: var(--border); border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--emerald), var(--gold)); border-radius: 999px; transition: width 0.3s ease; }
+    .chart-card { padding: 14px; margin-bottom: 14px; }
+    .chart-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: var(--emerald-deep); margin-bottom: 10px; }
+    .bar-row { margin-bottom: 10px; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; gap: 8px; flex-wrap: wrap; }
+    .bar-track { width: 100%; height: 14px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--emerald), var(--gold)); border-radius: 999px; transition: width 0.4s ease; }
 
     .rank-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 11px;
-      border-radius: 10px;
-      background: var(--gold-soft);
-      border: 1px solid var(--border);
-      margin-bottom: 6px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      flex-wrap: wrap;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 6px;
+      background: var(--gold-soft); border: 1px solid var(--border);
+      margin-bottom: 8px; font-size: 0.82rem; font-weight: 700; flex-wrap: wrap;
     }
 
     .bengali-box {
       font-family: var(--font-bn), var(--font-body);
-      background: var(--card);
-      border: 1.5px dashed var(--gold);
-      border-radius: 11px;
-      padding: 11px;
-      font-size: 0.94rem;
-      line-height: 1.6;
-      white-space: pre-wrap;
-      word-break: break-word;
+      background: var(--card); border: 1.5px dashed var(--gold); border-radius: 8px;
+      padding: 14px; font-size: 0.96rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word;
     }
 
     .setting-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px dashed var(--border);
-      font-size: 0.85rem;
-      font-weight: 700;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 12px 0; border-bottom: 1px dashed var(--border); font-size: 0.88rem; font-weight: 700;
     }
-
     .setting-row:last-child { border-bottom: none; }
 
     .toast {
-      position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--emerald-deep);
-      border: 1px solid var(--gold);
-      color: #fffdf7;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      z-index: 999;
-      animation: pageEnter 0.18s ease-out both;
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--emerald-deep); border: 1px solid var(--gold); color: #fffdf7;
+      padding: 10px 18px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; z-index: 999;
+      animation: pageEnter 0.2s ease-out both; box-shadow: 0 8px 20px rgba(0,0,0,0.2);
     }
 
     .error-msg {
-      color: var(--danger-tx);
-      background: var(--danger-bg);
-      border: 1px solid #fca5a5;
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.8rem;
-      margin-top: 10px;
-      font-weight: 700;
+      color: var(--danger-tx); background: var(--danger-bg); border: 1px solid #fca5a5;
+      border-radius: 6px; padding: 10px 12px; font-size: 0.82rem; margin-top: 12px; font-weight: 700;
+    }
+
+    .missing-banner {
+      background: var(--warn-bg); color: var(--warn-tx); border: 1px solid #f59e0b;
+      border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; font-size: 0.82rem; font-weight: 700;
+    }
+    .missing-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .missing-date-btn {
+      background: var(--card); color: var(--warn-tx); border: 1px solid #d97706;
+      border-radius: 6px; padding: 5px 9px; font-size: 0.76rem; font-weight: 800; cursor: pointer;
     }
 
     @media (max-width: 600px) {
@@ -746,19 +530,20 @@
         </div>
       </div>
 
+      <!-- Siluet Hagia Sophia & Masjid Biru yang Lebih Detail -->
       <svg class="istanbul-silhouette" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
         <path fill="#fffdf7" d="
-          M0,120 L0,92 L12,92 L14,22 L16,12 L18,22 L20,92 L55,92
-          Q75,52 110,52 Q145,52 165,92
-          Q195,38 245,38 Q295,38 325,92
-          Q350,62 378,62 Q406,62 428,92
-          L475,92 L477,16 L479,6 L481,16 L483,92
-          L540,92 Q575,30 625,30 Q675,30 710,92
-          Q738,54 768,54 Q798,54 824,92
-          L885,92 L887,20 L889,10 L891,20 L893,92
-          Q930,48 975,48 Q1020,48 1055,92
-          L1140,92 L1142,24 L1144,14 L1146,24 L1148,92
-          L1200,92 L1200,120 Z" />
+          M0,120 L0,100 L10,100 L12,30 L14,15 L16,30 L18,100 
+          L50,100 Q60,60 80,55 Q100,60 110,100 
+          L150,100 Q170,40 210,40 Q250,40 270,100 
+          L320,100 L322,20 L324,10 L326,20 L328,100 
+          L380,100 Q400,65 425,65 Q450,65 470,100 
+          L520,100 Q550,25 600,25 Q650,25 680,100 
+          L730,100 Q760,50 790,50 Q820,50 850,100 
+          L900,100 L902,25 L904,12 L906,25 L908,100 
+          L960,100 Q980,55 1010,55 Q1040,55 1060,100 
+          L1120,100 L1122,30 L1124,15 L1126,30 L1128,100 
+          L1190,100 L1200,100 L1200,120 Z" />
       </svg>
     </header>
 
@@ -1157,7 +942,7 @@
       <div class="setting-row">
         <span>Renk Teması</span>
         <select id="setThemeSelect">
-          <option value="klasik">Zümrüt & Altın</option>
+          <option value="klasik">Zümrüt & Altın (Osmanlı)</option>
           <option value="gece">Gece İstanbul</option>
           <option value="gul">Gül Bahçesi</option>
         </select>
@@ -1168,7 +953,7 @@
         <select id="setCornerSelect">
           <option value="standart">Standart</option>
           <option value="yumusak">Yumuşak</option>
-          <option value="keskin">Keskin</option>
+          <option value="keskin">Keskin (Osmanlı)</option>
         </select>
       </div>
 
