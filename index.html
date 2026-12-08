@@ -2029,4 +2029,290 @@
     document.getElementById("backFromSettingsBtn").addEventListener("click", () => navigateTo(pageHome));
 
     raporMonthInput.addEventListener("change", () => {
-      selectedR
+      selectedRaporMonth = raporMonthInput.value || "2026-11";
+      if (selectedRaporGroupId && !pageRaporStudents.classList.contains("hidden")) {
+        renderRaporStudentsPage();
+      }
+    });
+
+    document.getElementById("raporWaPhoneInput").addEventListener("input", (e) => {
+      const st = students.find((s) => String(s.id) === String(selectedRaporStudentId));
+      if (st) st.waPhone = e.target.value.trim();
+    });
+
+    dashMonthInput.addEventListener("change", renderDashboardPage);
+    dashGroupFilter.addEventListener("change", renderDashboardPage);
+    namazDateInput.addEventListener("change", renderNamazPage);
+
+    document.getElementById("saveNamazBtn").addEventListener("click", () => {
+      localStorage.setItem(STORAGE_KEYS.namaz, JSON.stringify(namazEntries));
+      playAllahRaziOlsun();
+    });
+
+    document.getElementById("waBengaliBtn").addEventListener("click", () => {
+      const msg = document.getElementById("bengaliReportPreview").textContent || "";
+      const phone = document.getElementById("raporWaPhoneInput").value.trim();
+      openWhatsAppWithMessage(msg, phone);
+    });
+
+    document.getElementById("yoneticiUnlockBtn").addEventListener("click", () => {
+      const yPin = document.getElementById("yoneticiPinInput");
+      if (yPin.value.trim() === YONETICI_PIN) {
+        yoneticiUnlocked = true;
+        yPin.value = "";
+        syncGroups();
+        renderHolidayList();
+        navigateTo(pageYoneticiPanel);
+        showToast("Yönetici paneli açıldı");
+      } else {
+        showToast("Hatalı Yönetici PIN kodu!");
+        pageYoneticiAuth.classList.remove("anim-shake");
+        void pageYoneticiAuth.offsetWidth;
+        pageYoneticiAuth.classList.add("anim-shake");
+      }
+    });
+
+    document.getElementById("addGroupActionBtn").addEventListener("click", () => {
+      const tInp = document.getElementById("newGroupTitleInput");
+      const lInp = document.getElementById("newGroupLeaderInput");
+      const fSel = document.getElementById("newGroupFlowerSelect");
+      const nextIdx = groups.length;
+      const title = tInp.value.trim() || `Grup ${nextIdx + 1}`;
+      const leader = lInp.value.trim() || `Hoca ${nextIdx + 1}`;
+      const flower = fSel.value || EMOJI.flowers[nextIdx % EMOJI.flowers.length];
+      if (groups.some((g) => g.id === title)) { showToast("Bu grup zaten var!"); return; }
+      groups.push({ id: title, title, leader, flower });
+      tInp.value = "";
+      lInp.value = "";
+      syncGroups();
+      renderGroupSelectionPages();
+      showToast(`${flower} ${title} eklendi`);
+    });
+
+    document.getElementById("addHolidayBtn").addEventListener("click", () => {
+      const gSel = document.getElementById("holidayGroupSelect");
+      const tSel = document.getElementById("holidayTypeSelect");
+      const sInp = document.getElementById("holidayStartInput");
+      const eInp = document.getElementById("holidayEndInput");
+      const nInp = document.getElementById("holidayNoteInput");
+
+      const groupId = gSel.value || "ALL";
+      const type = tSel.value || "TATIL";
+      const start = sInp.value;
+      const end = eInp.value || start;
+      const note = nInp.value.trim() || (type === "KONTROL_3AY" ? "3 Aylık Kontrolü" : "Tatil");
+
+      if (!start) { showToast("Başlangıç tarihi seçin"); return; }
+      holidays.push({
+        id: "H" + Date.now(),
+        groupId,
+        type,
+        start,
+        end: end < start ? start : end,
+        note
+      });
+      sInp.value = "";
+      eInp.value = "";
+      nInp.value = "";
+      renderHolidayList();
+      showToast("Plan eklendi");
+    });
+
+    async function saveAllConfigAndStudents() {
+      const cleanGroups = groups.map((g, idx) => ({
+        id: String(g.id || `Grup ${idx + 1}`).trim(),
+        title: String(g.title || g.id || `Grup ${idx + 1}`).trim(),
+        leader: String(g.leader || `Hoca ${idx + 1}`).trim(),
+        flower: String(g.flower || EMOJI.flowers[idx % EMOJI.flowers.length]).trim()
+      }));
+
+      const cleanStudents = students
+        .filter((s) => String(s.name || "").trim() !== "")
+        .map((s, idx) => ({
+          id: String(s.id || (idx + 1)),
+          name: String(s.name).trim(),
+          group: String(s.group || cleanGroups[0].id).trim(),
+          waPhone: String(s.waPhone || "").trim(),
+          juz: Math.max(1, Number(s.juz) || 1),
+          tur: Math.max(1, Number(s.tur) || 1)
+        }));
+
+      const res = await fetch((SCRIPT_URL || "").trim(), {
+        method: "POST",
+        body: JSON.stringify({
+          action: "saveStudents",
+          pin: currentPin,
+          groups: cleanGroups,
+          students: cleanStudents,
+          holidays: holidays
+        })
+      });
+      const data = await parseSafeJson(res);
+      if (!data.ok) throw new Error(data.error || "Kaydedilemedi.");
+
+      applyServerPayload(data, currentDate);
+    }
+
+    document.getElementById("saveYoneticiBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("saveYoneticiBtn");
+      btn.disabled = true;
+      try {
+        const soz = mutiaraEditInput.value.trim() || "Kur'an kalbin nurudur; her gün bir yaprak bile olsa onunla diril.";
+        localStorage.setItem(STORAGE_KEYS.mutiara, soz);
+        mutiaraDisplay.textContent = `"${soz}"`;
+        await saveAllConfigAndStudents();
+        playAllahRaziOlsun();
+      } catch (err) {
+        showToast("Hata: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("addTalebeBtn").addEventListener("click", () => {
+      if (!selectedTalebeGroupId) return;
+      const newId = String(Date.now());
+      students.push({ id: newId, name: "", waPhone: "", group: selectedTalebeGroupId, juz: 1, tur: 1 });
+      dailyEntries[newId] = { status: "Setor", juz: 1, tur: 1 };
+      renderTalebeDetailPage();
+      renderGroupSelectionPages();
+    });
+
+    document.getElementById("saveTalebeBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("saveTalebeBtn");
+      btn.disabled = true;
+      try {
+        await saveAllConfigAndStudents();
+        playAllahRaziOlsun();
+      } catch (err) {
+        showToast("Hata: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    datePicker.addEventListener("change", async () => {
+      if (!datePicker.value) return;
+      try {
+        await loadData(datePicker.value, false);
+        if (selectedGunlukGroupId) renderGunlukDetailPage();
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    document.getElementById("saveGunlukBtn").addEventListener("click", async () => {
+      if (!selectedGunlukGroupId) return;
+      const btn = document.getElementById("saveGunlukBtn");
+      btn.disabled = true;
+      try {
+        const list = getStudentsByGroup(selectedGunlukGroupId);
+        const records = list.map((st) => {
+          const entry = dailyEntries[st.id] || { status: "Setor" };
+          const sched = getScheduleMatchForStudentOnDate(st, currentDate);
+          const finalStatus = (sched && sched.type === "KONTROL_3AY") ? "Izin" : entry.status;
+          return {
+            id: st.id,
+            name: st.name,
+            status: finalStatus,
+            juz: Math.max(1, Number(st.juz) || 1),
+            tur: Math.max(1, Number(st.tur) || 1)
+          };
+        });
+
+        const res = await fetch((SCRIPT_URL || "").trim(), {
+          method: "POST",
+          body: JSON.stringify({
+            action: "saveAttendance",
+            pin: currentPin,
+            date: currentDate,
+            groupId: selectedGunlukGroupId,
+            records
+          })
+        });
+        const data = await parseSafeJson(res);
+        if (!data.ok) throw new Error(data.error || "Kaydedilemedi.");
+
+        applyServerPayload(data, currentDate);
+        renderGunlukDetailPage();
+        playAllahRaziOlsun();
+      } catch (err) {
+        showToast("Hata: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("waGunlukBtn").addEventListener("click", () => {
+      if (!selectedGunlukGroupId) return;
+      openWhatsAppWithMessage(buildWhatsAppMessage(), "");
+    });
+
+    pinSubmitBtn.addEventListener("click", async () => {
+      const entered = pinInput.value.trim();
+      pinError.classList.add("hidden");
+      if (!entered) {
+        pinError.textContent = "Lütfen PIN kodunu girin.";
+        pinError.classList.remove("hidden");
+        pinCard.classList.remove("anim-shake");
+        void pinCard.offsetWidth;
+        pinCard.classList.add("anim-shake");
+        return;
+      }
+
+      pinSubmitBtn.disabled = true;
+      pinSubmitBtn.innerHTML = `<span class="spinner"></span> Giriş...`;
+      try {
+        currentPin = entered;
+        hasFetchedInitialData = false;
+        await loadData(getTodayISO(), true);
+        sessionStorage.setItem("farukiye_pin", currentPin);
+        pinScreen.classList.add("hidden");
+        appScreen.classList.remove("hidden");
+        navigateTo(pageHome);
+      } catch (err) {
+        pinError.textContent = err.message || "Hatalı PIN kodu!";
+        pinError.classList.remove("hidden");
+        pinCard.classList.remove("anim-shake");
+        void pinCard.offsetWidth;
+        pinCard.classList.add("anim-shake");
+      } finally {
+        pinSubmitBtn.disabled = false;
+        pinSubmitBtn.innerHTML = `Giriş Yap`;
+      }
+    });
+
+    pinInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") pinSubmitBtn.click();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      currentPin = "";
+      yoneticiUnlocked = false;
+      hasFetchedInitialData = false;
+      sessionStorage.removeItem("farukiye_pin");
+      pinInput.value = "";
+      appScreen.classList.add("hidden");
+      pinScreen.classList.remove("hidden");
+    });
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      loadMutiaraAndDesign();
+      const savedPin = sessionStorage.getItem("farukiye_pin");
+      const cleanUrl = (SCRIPT_URL || "").trim();
+      if (savedPin && cleanUrl && !cleanUrl.startsWith("BURAYA_")) {
+        currentPin = savedPin;
+        try {
+          hasFetchedInitialData = false;
+          await loadData(getTodayISO(), true);
+          pinScreen.classList.add("hidden");
+          appScreen.classList.remove("hidden");
+          navigateTo(pageHome);
+        } catch (_) {
+          sessionStorage.removeItem("farukiye_pin");
+        }
+      }
+    });
+  </script>
+</body>
+</html>
