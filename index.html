@@ -97,7 +97,7 @@
 
     .hidden { display: none !important; }
 
-    /* ================= AESTHETIC KEYFRAMES & PAGE TRANSITIONS ================= */
+    /* ================= ANIMATIONS & PAGE TRANSITIONS ================= */
     @keyframes pageEnter {
       0% {
         opacity: 0;
@@ -342,7 +342,7 @@
       transform: translateY(-1px);
     }
 
-    /* ================= ANA SAYFA (AESTHETIC LANDING VIEW) ================= */
+    /* ================= ANA SAYFA ================= */
     .home-card {
       background: var(--card);
       border: 1.5px solid var(--gold-light);
@@ -479,38 +479,32 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin-bottom: 14px;
     }
 
     .group-pick-btn {
       border: 1.5px solid var(--border);
       border-radius: calc(var(--radius-card) - 4px);
-      padding: 13px;
+      padding: 14px;
       background: linear-gradient(150deg, var(--card), var(--gold-soft));
       color: var(--emerald-deep);
       text-align: left;
       cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
     }
 
     .group-pick-btn:hover {
       transform: translateY(-2px);
       border-color: var(--gold);
-      box-shadow: 0 8px 18px rgba(6, 53, 45, 0.1);
-    }
-
-    .group-pick-btn.picked {
       background: linear-gradient(145deg, var(--emerald-deep), var(--emerald));
-      border-color: var(--gold);
       color: #fffdf7;
-      box-shadow: 0 10px 22px rgba(6, 53, 45, 0.2);
+      box-shadow: 0 8px 18px rgba(6, 53, 45, 0.14);
     }
 
     .group-pick-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 1.3rem;
+      font-size: 1.32rem;
       margin-bottom: 4px;
     }
 
@@ -525,7 +519,7 @@
 
     .group-pick-title {
       font-family: var(--font-display);
-      font-size: 1.22rem;
+      font-size: 1.24rem;
       font-weight: 700;
     }
 
@@ -587,11 +581,6 @@
       flex-direction: column;
       gap: 8px;
       box-shadow: 0 4px 12px rgba(6, 53, 45, 0.04);
-      transition: transform 0.16s ease;
-    }
-
-    .student-card:hover {
-      transform: translateY(-1px);
     }
 
     .student-top {
@@ -807,7 +796,7 @@
       </div>
     </header>
 
-    <!-- PAGE 0: ANA SAYFA -->
+    <!-- PAGE 1: ANA SAYFA -->
     <section id="pageHome" class="home-card page-transition" aria-label="Ana Sayfa">
       <div class="mutiara-box">
         <div class="mutiara-label">✨ Günün Sözü</div>
@@ -827,122 +816,136 @@
       </div>
     </section>
 
-    <!-- PAGE 1: GÜNLÜK DERS VERME -->
-    <section id="pageGunluk" class="subpage-shell hidden" aria-label="Günlük Ders Verme">
+    <!-- PAGE 2A: GÜNLÜK DERS VERME - GRUP SEÇİM SAYFASI -->
+    <section id="pageGunlukGroups" class="subpage-shell hidden" aria-label="Günlük Ders Verme Gruplar">
       <div class="subpage-head">
-        <span class="subpage-title">📖 Günlük Ders Verme</span>
-        <button id="backFromGunlukBtn" class="back-btn" type="button">← Ana Sayfa</button>
+        <span class="subpage-title">📖 Günlük Ders Verme • Grup Seçin</span>
+        <button id="backFromGunlukGroupsBtn" class="back-btn" type="button">← Ana Sayfa</button>
       </div>
-
       <div id="gunlukGroupsGrid" class="group-pick-grid"></div>
+    </section>
 
-      <div id="gunlukSantriArea" class="hidden page-transition">
-        <div class="controls-bar">
-          <div class="date-box">
-            <label for="datePicker">📅 Tarih:</label>
-            <input type="date" id="datePicker" />
-          </div>
-          <div id="gunlukHocaBadge" class="juz-tur-pill">Hoca: -</div>
+    <!-- PAGE 2B: GÜNLÜK DERS VERME - SEÇİLİ GRUP SANTRİ SAYFASI -->
+    <section id="pageGunlukDetail" class="subpage-shell hidden" aria-label="Günlük Ders Verme Detay">
+      <div class="subpage-head">
+        <span id="gunlukDetailTitle" class="subpage-title">📖 Grup Ders Girişi</span>
+        <button id="backFromGunlukDetailBtn" class="back-btn" type="button">← Gruplar</button>
+      </div>
+
+      <div class="controls-bar">
+        <div class="date-box">
+          <label for="datePicker">📅 Tarih:</label>
+          <input type="date" id="datePicker" />
         </div>
+        <div id="gunlukHocaBadge" class="juz-tur-pill">Hoca: -</div>
+      </div>
 
-        <div id="gunlukStudentList" class="student-list"></div>
+      <div id="gunlukStudentList" class="student-list"></div>
 
-        <div class="action-bar">
-          <button id="saveGunlukBtn" class="btn btn-primary" type="button">💾 Kaydet</button>
-          <button id="waGunlukBtn" class="btn btn-wa" type="button">📲 WhatsApp'a Gönder</button>
-        </div>
+      <div class="action-bar">
+        <button id="saveGunlukBtn" class="btn btn-primary" type="button">💾 Kaydet</button>
+        <button id="waGunlukBtn" class="btn btn-wa" type="button">📲 WhatsApp'a Gönder</button>
+      </div>
 
-        <div class="wa-preview-card">
-          <div id="waPreviewTitle" class="wa-preview-title">📜 WhatsApp Mesaj Önizlemesi</div>
-          <pre id="waPreview" class="wa-text"></pre>
-        </div>
+      <div class="wa-preview-card">
+        <div id="waPreviewTitle" class="wa-preview-title">📜 WhatsApp Mesaj Önizlemesi</div>
+        <pre id="waPreview" class="wa-text"></pre>
       </div>
     </section>
 
-    <!-- PAGE 2: TALEBE VERİLERİ -->
-    <section id="pageTalebe" class="subpage-shell hidden" aria-label="Talebe Verileri">
+    <!-- PAGE 3A: TALEBE VERİLERİ - GRUP SEÇİM SAYFASI -->
+    <section id="pageTalebeGroups" class="subpage-shell hidden" aria-label="Talebe Verileri Gruplar">
       <div class="subpage-head">
-        <span class="subpage-title">👥 Talebe Verileri</span>
-        <button id="backFromTalebeBtn" class="back-btn" type="button">← Ana Sayfa</button>
+        <span class="subpage-title">👥 Talebe Verileri • Grup Seçin</span>
+        <button id="backFromTalebeGroupsBtn" class="back-btn" type="button">← Ana Sayfa</button>
       </div>
-
       <div id="talebeGroupsGrid" class="group-pick-grid"></div>
-
-      <div id="talebeDetailArea" class="hidden page-transition">
-        <div class="student-card" style="margin-bottom:12px;">
-          <span class="field-lbl">Grup Hocası</span>
-          <input type="text" id="talebeHocaInput" placeholder="Hoca adı" />
-        </div>
-
-        <div class="controls-bar">
-          <span id="talebeGroupLabel" class="date-box">Talebe Listesi</span>
-          <button id="addTalebeBtn" class="st-btn" type="button">+ Talebe Ekle</button>
-        </div>
-
-        <div id="talebeList" class="student-list"></div>
-
-        <div class="action-bar" style="grid-template-columns:1fr; margin-bottom:0;">
-          <button id="saveTalebeBtn" class="btn btn-primary" type="button">💾 Kaydet</button>
-        </div>
-      </div>
     </section>
 
-    <!-- PAGE 3: YÖNETİCİ (PIN 9999) -->
-    <section id="pageYonetici" class="subpage-shell hidden" aria-label="Yönetici">
+    <!-- PAGE 3B: TALEBE VERİLERİ - SEÇİLİ GRUP DÜZENLEME SAYFASI -->
+    <section id="pageTalebeDetail" class="subpage-shell hidden" aria-label="Talebe Verileri Detay">
       <div class="subpage-head">
-        <span class="subpage-title">🛡️ Yönetici</span>
-        <button id="backFromYoneticiBtn" class="back-btn" type="button">← Ana Sayfa</button>
+        <span id="talebeDetailTitle" class="subpage-title">👥 Grup Talebeleri</span>
+        <button id="backFromTalebeDetailBtn" class="back-btn" type="button">← Gruplar</button>
       </div>
 
-      <div id="yoneticiAuthBox">
-        <span class="field-lbl">Yönetici PIN Kodu</span>
-        <div style="display:flex; gap:8px;">
-          <input type="password" id="yoneticiPinInput" maxlength="6" inputmode="numeric" placeholder="••••" style="flex:1; text-align:center; letter-spacing:6px;" />
-          <button id="yoneticiUnlockBtn" class="btn btn-primary" type="button">Aç</button>
-        </div>
+      <div class="student-card" style="margin-bottom:12px;">
+        <span class="field-lbl">Grup Hocası</span>
+        <input type="text" id="talebeHocaInput" placeholder="Hoca adı" />
       </div>
 
-      <div id="yoneticiContentBox" class="hidden page-transition">
-        <div class="student-card" style="margin-bottom:12px;">
-          <span class="field-lbl">✨ Günün Sözü (Ana Sayfa)</span>
-          <textarea id="mutiaraEditInput" rows="2" placeholder="Günün sözünü yazın..."></textarea>
-        </div>
+      <div class="controls-bar">
+        <span id="talebeGroupLabel" class="date-box">Talebe Listesi</span>
+        <button id="addTalebeBtn" class="st-btn" type="button">+ Talebe Ekle</button>
+      </div>
 
-        <div class="student-card" style="margin-bottom:12px;">
-          <span class="field-lbl">➕ Yeni Grup Ekle</span>
-          <div class="talebe-edit-row" style="grid-template-columns: 1fr 1fr 84px;">
-            <div>
-              <span class="field-lbl">Grup Adı</span>
-              <input type="text" id="newGroupTitleInput" style="width:100%;" placeholder="Örn: Grup 5" />
-            </div>
-            <div>
-              <span class="field-lbl">Hoca Adı</span>
-              <input type="text" id="newGroupLeaderInput" style="width:100%;" placeholder="Hoca adı" />
-            </div>
-            <div>
-              <span class="field-lbl">Çiçek</span>
-              <select id="newGroupFlowerSelect" style="width:100%;">
-                <option value="🌸">🌸</option>
-                <option value="🌼">🌼</option>
-                <option value="🌻">🌻</option>
-                <option value="💐">💐</option>
-                <option value="🪷">🪷</option>
-                <option value="🌹">🌹</option>
-                <option value="🌷">🌷</option>
-                <option value="🌺">🌺</option>
-              </select>
-            </div>
-          </div>
-          <button id="addGroupActionBtn" class="st-btn" style="margin-top:6px;" type="button">+ Grubu Listeye Ekle</button>
-        </div>
+      <div id="talebeList" class="student-list"></div>
 
-        <div class="action-bar" style="grid-template-columns:1fr; margin-bottom:0;">
-          <button id="saveYoneticiBtn" class="btn btn-primary" type="button">💾 Kaydet</button>
-        </div>
+      <div class="action-bar" style="grid-template-columns:1fr; margin-bottom:0;">
+        <button id="saveTalebeBtn" class="btn btn-primary" type="button">💾 Kaydet</button>
       </div>
     </section>
 
-    <!-- PAGE 4: AYARLAR -->
+    <!-- PAGE 4A: YÖNETİCİ GİRİŞ SAYFASI (PIN 9999) -->
+    <section id="pageYoneticiAuth" class="subpage-shell hidden" aria-label="Yönetici Giriş">
+      <div class="subpage-head">
+        <span class="subpage-title">🛡️ Yönetici Girişi</span>
+        <button id="backFromYoneticiAuthBtn" class="back-btn" type="button">← Ana Sayfa</button>
+      </div>
+
+      <span class="field-lbl">Yönetici PIN Kodu</span>
+      <div style="display:flex; gap:8px;">
+        <input type="password" id="yoneticiPinInput" maxlength="6" inputmode="numeric" placeholder="••••" style="flex:1; text-align:center; letter-spacing:6px;" />
+        <button id="yoneticiUnlockBtn" class="btn btn-primary" type="button">Giriş</button>
+      </div>
+    </section>
+
+    <!-- PAGE 4B: YÖNETİCİ PANEL SAYFASI -->
+    <section id="pageYoneticiPanel" class="subpage-shell hidden" aria-label="Yönetici Paneli">
+      <div class="subpage-head">
+        <span class="subpage-title">🛡️ Yönetici Paneli</span>
+        <button id="backFromYoneticiPanelBtn" class="back-btn" type="button">← Ana Sayfa</button>
+      </div>
+
+      <div class="student-card" style="margin-bottom:12px;">
+        <span class="field-lbl">✨ Günün Sözü (Ana Sayfa)</span>
+        <textarea id="mutiaraEditInput" rows="2" placeholder="Günün sözünü yazın..."></textarea>
+      </div>
+
+      <div class="student-card" style="margin-bottom:12px;">
+        <span class="field-lbl">➕ Yeni Grup Ekle</span>
+        <div class="talebe-edit-row" style="grid-template-columns: 1fr 1fr 84px;">
+          <div>
+            <span class="field-lbl">Grup Adı</span>
+            <input type="text" id="newGroupTitleInput" style="width:100%;" placeholder="Örn: Grup 5" />
+          </div>
+          <div>
+            <span class="field-lbl">Hoca Adı</span>
+            <input type="text" id="newGroupLeaderInput" style="width:100%;" placeholder="Hoca adı" />
+          </div>
+          <div>
+            <span class="field-lbl">Çiçek</span>
+            <select id="newGroupFlowerSelect" style="width:100%;">
+              <option value="🌸">🌸</option>
+              <option value="🌼">🌼</option>
+              <option value="🌻">🌻</option>
+              <option value="💐">💐</option>
+              <option value="🪷">🪷</option>
+              <option value="🌹">🌹</option>
+              <option value="🌷">🌷</option>
+              <option value="🌺">🌺</option>
+            </select>
+          </div>
+        </div>
+        <button id="addGroupActionBtn" class="st-btn" style="margin-top:6px;" type="button">+ Grubu Listeye Ekle</button>
+      </div>
+
+      <div class="action-bar" style="grid-template-columns:1fr; margin-bottom:0;">
+        <button id="saveYoneticiBtn" class="btn btn-primary" type="button">💾 Kaydet</button>
+      </div>
+    </section>
+
+    <!-- PAGE 5: AYARLAR SAYFASI -->
     <section id="pageSettings" class="subpage-shell hidden" aria-label="Ayarlar">
       <div class="subpage-head">
         <span class="subpage-title">⚙️ Ayarlar</span>
@@ -1049,9 +1052,12 @@
     const mutiaraEditInput = document.getElementById("mutiaraEditInput");
 
     const pageHome = document.getElementById("pageHome");
-    const pageGunluk = document.getElementById("pageGunluk");
-    const pageTalebe = document.getElementById("pageTalebe");
-    const pageYonetici = document.getElementById("pageYonetici");
+    const pageGunlukGroups = document.getElementById("pageGunlukGroups");
+    const pageGunlukDetail = document.getElementById("pageGunlukDetail");
+    const pageTalebeGroups = document.getElementById("pageTalebeGroups");
+    const pageTalebeDetail = document.getElementById("pageTalebeDetail");
+    const pageYoneticiAuth = document.getElementById("pageYoneticiAuth");
+    const pageYoneticiPanel = document.getElementById("pageYoneticiPanel");
     const pageSettings = document.getElementById("pageSettings");
 
     const menuGunlukBtn = document.getElementById("menuGunlukBtn");
@@ -1060,13 +1066,16 @@
     const openSettingsBtn = document.getElementById("openSettingsBtn");
     const logoutBtn = document.getElementById("logoutBtn");
 
-    const backFromGunlukBtn = document.getElementById("backFromGunlukBtn");
-    const backFromTalebeBtn = document.getElementById("backFromTalebeBtn");
-    const backFromYoneticiBtn = document.getElementById("backFromYoneticiBtn");
+    const backFromGunlukGroupsBtn = document.getElementById("backFromGunlukGroupsBtn");
+    const backFromGunlukDetailBtn = document.getElementById("backFromGunlukDetailBtn");
+    const backFromTalebeGroupsBtn = document.getElementById("backFromTalebeGroupsBtn");
+    const backFromTalebeDetailBtn = document.getElementById("backFromTalebeDetailBtn");
+    const backFromYoneticiAuthBtn = document.getElementById("backFromYoneticiAuthBtn");
+    const backFromYoneticiPanelBtn = document.getElementById("backFromYoneticiPanelBtn");
     const backFromSettingsBtn = document.getElementById("backFromSettingsBtn");
 
     const gunlukGroupsGrid = document.getElementById("gunlukGroupsGrid");
-    const gunlukSantriArea = document.getElementById("gunlukSantriArea");
+    const gunlukDetailTitle = document.getElementById("gunlukDetailTitle");
     const gunlukHocaBadge = document.getElementById("gunlukHocaBadge");
     const datePicker = document.getElementById("datePicker");
     const gunlukStudentList = document.getElementById("gunlukStudentList");
@@ -1076,15 +1085,13 @@
     const waPreview = document.getElementById("waPreview");
 
     const talebeGroupsGrid = document.getElementById("talebeGroupsGrid");
-    const talebeDetailArea = document.getElementById("talebeDetailArea");
+    const talebeDetailTitle = document.getElementById("talebeDetailTitle");
     const talebeHocaInput = document.getElementById("talebeHocaInput");
     const talebeGroupLabel = document.getElementById("talebeGroupLabel");
     const addTalebeBtn = document.getElementById("addTalebeBtn");
     const talebeList = document.getElementById("talebeList");
     const saveTalebeBtn = document.getElementById("saveTalebeBtn");
 
-    const yoneticiAuthBox = document.getElementById("yoneticiAuthBox");
-    const yoneticiContentBox = document.getElementById("yoneticiContentBox");
     const yoneticiPinInput = document.getElementById("yoneticiPinInput");
     const yoneticiUnlockBtn = document.getElementById("yoneticiUnlockBtn");
     const newGroupTitleInput = document.getElementById("newGroupTitleInput");
@@ -1096,6 +1103,17 @@
     const setThemeSelect = document.getElementById("setThemeSelect");
     const setCornerSelect = document.getElementById("setCornerSelect");
     const setAnimSelect = document.getElementById("setAnimSelect");
+
+    const ALL_PAGES = [
+      pageHome,
+      pageGunlukGroups,
+      pageGunlukDetail,
+      pageTalebeGroups,
+      pageTalebeDetail,
+      pageYoneticiAuth,
+      pageYoneticiPanel,
+      pageSettings
+    ];
 
     function getTodayISO() {
       const now = new Date();
@@ -1109,8 +1127,7 @@
     }
 
     function navigateTo(targetPage) {
-      const pages = [pageHome, pageGunluk, pageTalebe, pageYonetici, pageSettings];
-      pages.forEach((p) => {
+      ALL_PAGES.forEach((p) => {
         p.classList.add("hidden");
         p.classList.remove("page-transition");
       });
@@ -1258,12 +1275,10 @@
       syncGroups();
       dailyEntries = data.dailyStatus || {};
       normalizeEntries();
-      renderGroupCards();
-      if (selectedGunlukGroupId) renderGunlukSantriArea();
-      if (selectedTalebeGroupId) renderTalebeDetailArea();
+      renderGroupSelectionPages();
     }
 
-    function renderGroupCards() {
+    function renderGroupSelectionPages() {
       gunlukGroupsGrid.innerHTML = "";
       talebeGroupsGrid.innerHTML = "";
 
@@ -1273,7 +1288,7 @@
 
         const gBtn = document.createElement("button");
         gBtn.type = "button";
-        gBtn.className = "group-pick-btn" + (selectedGunlukGroupId === grp.id ? " picked" : "");
+        gBtn.className = "group-pick-btn";
         gBtn.innerHTML = `
           <div class="group-pick-top"><span>${flower}</span><span class="group-pick-count">${count} Talebe</span></div>
           <div class="group-pick-title">${grp.title}</div>
@@ -1281,14 +1296,14 @@
         `;
         gBtn.addEventListener("click", () => {
           selectedGunlukGroupId = grp.id;
-          renderGroupCards();
-          renderGunlukSantriArea();
+          renderGunlukDetailPage();
+          navigateTo(pageGunlukDetail);
         });
         gunlukGroupsGrid.appendChild(gBtn);
 
         const tBtn = document.createElement("button");
         tBtn.type = "button";
-        tBtn.className = "group-pick-btn" + (selectedTalebeGroupId === grp.id ? " picked" : "");
+        tBtn.className = "group-pick-btn";
         tBtn.innerHTML = `
           <div class="group-pick-top"><span>${flower}</span><span class="group-pick-count">${count} Talebe</span></div>
           <div class="group-pick-title">${grp.title}</div>
@@ -1296,23 +1311,20 @@
         `;
         tBtn.addEventListener("click", () => {
           selectedTalebeGroupId = grp.id;
-          renderGroupCards();
-          renderTalebeDetailArea();
+          renderTalebeDetailPage();
+          navigateTo(pageTalebeDetail);
         });
         talebeGroupsGrid.appendChild(tBtn);
       });
     }
 
-    function renderGunlukSantriArea() {
-      if (!selectedGunlukGroupId) {
-        gunlukSantriArea.classList.add("hidden");
-        return;
-      }
-      gunlukSantriArea.classList.remove("hidden");
+    function renderGunlukDetailPage() {
+      if (!selectedGunlukGroupId) return;
       const grp = getGroupObj(selectedGunlukGroupId);
       const flower = getGroupFlower(selectedGunlukGroupId);
       const list = getStudentsByGroup(selectedGunlukGroupId);
 
+      gunlukDetailTitle.textContent = `📖 ${flower} ${grp.title}`;
       gunlukHocaBadge.textContent = `${EMOJI.teacher} Hoca: ${grp.leader || "-"}`;
       waPreviewTitle.textContent = `📜 ${flower} ${grp.title} WhatsApp Önizlemesi`;
       gunlukStudentList.innerHTML = "";
@@ -1341,7 +1353,7 @@
             btn.textContent = opt.label;
             btn.addEventListener("click", () => {
               dailyEntries[st.id].status = opt.key;
-              renderGunlukSantriArea();
+              renderGunlukDetailPage();
             });
             grpRow.appendChild(btn);
           });
@@ -1372,20 +1384,17 @@
       return lines.join("\n");
     }
 
-    function renderTalebeDetailArea() {
-      if (!selectedTalebeGroupId) {
-        talebeDetailArea.classList.add("hidden");
-        return;
-      }
-      talebeDetailArea.classList.remove("hidden");
+    function renderTalebeDetailPage() {
+      if (!selectedTalebeGroupId) return;
       const grp = getGroupObj(selectedTalebeGroupId);
       const flower = getGroupFlower(selectedTalebeGroupId);
 
+      talebeDetailTitle.textContent = `👥 ${flower} ${grp.title}`;
       talebeGroupLabel.textContent = `${flower} ${grp.title} Talebe Listesi`;
       talebeHocaInput.value = grp.leader || "";
       talebeHocaInput.oninput = () => {
         grp.leader = talebeHocaInput.value;
-        renderGroupCards();
+        renderGroupSelectionPages();
       };
 
       const list = getStudentsByGroup(selectedTalebeGroupId);
@@ -1422,44 +1431,54 @@
       });
     }
 
-    /* ================= PAGE NAVIGATION ================= */
+    /* ================= PAGE NAVIGATION EVENTS ================= */
     menuGunlukBtn.addEventListener("click", () => {
-      renderGroupCards();
-      navigateTo(pageGunluk);
+      renderGroupSelectionPages();
+      navigateTo(pageGunlukGroups);
     });
 
     menuTalebeBtn.addEventListener("click", () => {
-      renderGroupCards();
-      navigateTo(pageTalebe);
+      renderGroupSelectionPages();
+      navigateTo(pageTalebeGroups);
     });
 
     openYoneticiBtn.addEventListener("click", () => {
-      yoneticiAuthBox.classList.toggle("hidden", yoneticiUnlocked);
-      yoneticiContentBox.classList.toggle("hidden", !yoneticiUnlocked);
-      navigateTo(pageYonetici);
+      if (yoneticiUnlocked) {
+        navigateTo(pageYoneticiPanel);
+      } else {
+        navigateTo(pageYoneticiAuth);
+      }
     });
 
     openSettingsBtn.addEventListener("click", () => {
       navigateTo(pageSettings);
     });
 
-    backFromGunlukBtn.addEventListener("click", () => navigateTo(pageHome));
-    backFromTalebeBtn.addEventListener("click", () => navigateTo(pageHome));
-    backFromYoneticiBtn.addEventListener("click", () => navigateTo(pageHome));
+    backFromGunlukGroupsBtn.addEventListener("click", () => navigateTo(pageHome));
+    backFromGunlukDetailBtn.addEventListener("click", () => {
+      renderGroupSelectionPages();
+      navigateTo(pageGunlukGroups);
+    });
+    backFromTalebeGroupsBtn.addEventListener("click", () => navigateTo(pageHome));
+    backFromTalebeDetailBtn.addEventListener("click", () => {
+      renderGroupSelectionPages();
+      navigateTo(pageTalebeGroups);
+    });
+    backFromYoneticiAuthBtn.addEventListener("click", () => navigateTo(pageHome));
+    backFromYoneticiPanelBtn.addEventListener("click", () => navigateTo(pageHome));
     backFromSettingsBtn.addEventListener("click", () => navigateTo(pageHome));
 
     yoneticiUnlockBtn.addEventListener("click", () => {
       if (yoneticiPinInput.value.trim() === YONETICI_PIN) {
         yoneticiUnlocked = true;
         yoneticiPinInput.value = "";
-        yoneticiAuthBox.classList.add("hidden");
-        yoneticiContentBox.classList.remove("hidden");
-        showToast("Yönetici açıldı");
+        navigateTo(pageYoneticiPanel);
+        showToast("Yönetici paneli açıldı");
       } else {
         showToast("Hatalı Yönetici PIN kodu!");
-        pinCard.classList.remove("anim-shake");
-        void pinCard.offsetWidth;
-        pinCard.classList.add("anim-shake");
+        pageYoneticiAuth.classList.remove("anim-shake");
+        void pageYoneticiAuth.offsetWidth;
+        pageYoneticiAuth.classList.add("anim-shake");
       }
     });
 
@@ -1477,7 +1496,7 @@
       groups.push({ id: title, title, leader, flower });
       newGroupTitleInput.value = "";
       newGroupLeaderInput.value = "";
-      renderGroupCards();
+      renderGroupSelectionPages();
       showToast(`${flower} ${title} eklendi`);
     });
 
@@ -1515,9 +1534,9 @@
       students = data.students || cleanStudents;
       syncGroups();
       normalizeEntries();
-      renderGroupCards();
-      if (selectedGunlukGroupId) renderGunlukSantriArea();
-      if (selectedTalebeGroupId) renderTalebeDetailArea();
+      renderGroupSelectionPages();
+      if (selectedGunlukGroupId) renderGunlukDetailPage();
+      if (selectedTalebeGroupId) renderTalebeDetailPage();
     }
 
     saveYoneticiBtn.addEventListener("click", async () => {
@@ -1540,8 +1559,8 @@
       const newId = String(Date.now());
       students.push({ id: newId, name: "", group: selectedTalebeGroupId, juz: 1, tur: 1 });
       dailyEntries[newId] = { status: "Setor", juz: 1, tur: 1 };
-      renderTalebeDetailArea();
-      renderGroupCards();
+      renderTalebeDetailPage();
+      renderGroupSelectionPages();
     });
 
     saveTalebeBtn.addEventListener("click", async () => {
@@ -1560,6 +1579,7 @@
       if (!datePicker.value) return;
       try {
         await loadData(datePicker.value);
+        if (selectedGunlukGroupId) renderGunlukDetailPage();
       } catch (err) {
         showToast(err.message);
       }
@@ -1600,8 +1620,8 @@
           syncGroups();
           normalizeEntries();
         }
-        renderGroupCards();
-        renderGunlukSantriArea();
+        renderGroupSelectionPages();
+        renderGunlukDetailPage();
         playAllahRaziOlsun();
       } catch (err) {
         showToast("Hata: " + err.message);
