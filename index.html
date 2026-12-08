@@ -89,7 +89,6 @@
     .container { max-width: 860px; margin: 0 auto; }
     .hidden { display: none !important; }
 
-    /* ================= ANIMATIONS & PAGE TRANSITIONS ================= */
     @keyframes pageEnter {
       0% { opacity: 0; transform: translateY(15px) scale(0.985); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
@@ -137,7 +136,6 @@
       animation: spinLoader 0.7s linear infinite;
     }
 
-    /* ================= ALLAH RAZI OLSUN OVERLAY ================= */
     .blessing-overlay {
       position: fixed;
       inset: 0;
@@ -167,7 +165,6 @@
     .blessing-title { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--emerald-deep); line-height: 1.15; }
     .blessing-sub { font-size: 0.85rem; color: var(--muted); font-weight: 600; margin-top: 4px; }
 
-    /* ================= PIN SCREEN ================= */
     .pin-screen { min-height: 88vh; display: flex; align-items: center; justify-content: center; padding: 12px; }
 
     .pin-card {
@@ -199,7 +196,6 @@
       outline: none;
     }
 
-    /* ================= WIDE ISTANBUL MOSQUE HEADER BANNER ================= */
     .istanbul-banner {
       position: relative;
       overflow: hidden;
@@ -286,7 +282,6 @@
       opacity: 0.34;
     }
 
-    /* ================= DEDICATED GUNUN SOZU BANNER ================= */
     .mutiara-banner {
       background: linear-gradient(145deg, var(--card) 0%, var(--gold-soft) 100%);
       border: 1.5px solid var(--gold);
@@ -315,7 +310,6 @@
       line-height: 1.35;
     }
 
-    /* ================= SECTION BANNERS ON HOME ================= */
     .section-banner {
       background: var(--card);
       border: 1.5px solid var(--gold-light);
@@ -384,7 +378,6 @@
     .main-menu-icon { font-size: 1.7rem; }
     .main-menu-name { font-family: var(--font-display); font-size: 1.32rem; font-weight: 700; line-height: 1.12; }
 
-    /* ================= FULL SUBPAGES ================= */
     .subpage-shell {
       background: var(--card);
       border: 1.5px solid var(--gold-light);
@@ -680,7 +673,7 @@
       <div class="anim-float" style="font-size:1.5rem; margin-bottom:6px; color:var(--gold);">۞ ☪ ۞</div>
       <h1>Jhenaidah Farukiye</h1>
       <p>Devam etmek için PIN kodunu girin</p>
-      <input type="password" id="pinInput" class="pin-input" maxlength="8" inputmode="numeric" placeholder="••••••" />
+      <input type="password" id="pinInput" class="pin-input" maxlength="8" inputmode="numeric" placeholder="••••••" autocomplete="off" />
       <button id="pinSubmitBtn" class="btn btn-primary" style="width:100%;" type="button">Giriş Yap</button>
       <div id="pinError" class="error-msg hidden"></div>
     </div>
@@ -688,7 +681,6 @@
 
   <!-- MAIN APP -->
   <div id="appScreen" class="container hidden">
-    <!-- WIDE ISTANBUL SILHOUETTE BANNER -->
     <header class="istanbul-banner">
       <div class="banner-top-row">
         <div>
@@ -703,7 +695,6 @@
         </div>
       </div>
 
-      <!-- Istanbul Mosque Skyline Silhouette SVG -->
       <svg class="istanbul-silhouette" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
         <path fill="#fffdf7" d="
           M0,120 L0,92 L12,92 L14,22 L16,12 L18,22 L20,92 L55,92
@@ -720,14 +711,13 @@
       </svg>
     </header>
 
-    <!-- PAGE 1: ANA SAYFA (SEPARATE GUNUN SOZU BANNER + SECTION BANNERS) -->
+    <!-- PAGE 1: ANA SAYFA -->
     <section id="pageHome" class="page-transition" aria-label="Ana Sayfa">
       <div class="mutiara-banner">
         <div class="mutiara-label">✨ Günün Sözü</div>
         <div id="mutiaraDisplay" class="mutiara-text">"Kur'an kalbin nurudur; her gün bir yaprak bile olsa onunla diril."</div>
       </div>
 
-      <!-- BANNER 1: TAHFIDZ -->
       <div class="section-banner">
         <div class="section-banner-head">
           <span class="section-banner-title">📖 Tahfidz</span>
@@ -756,7 +746,6 @@
         </div>
       </div>
 
-      <!-- BANNER 2: HAZIRLIK (PRA-TAHFIDZ) -->
       <div class="section-banner">
         <div class="section-banner-head">
           <span class="section-banner-title">🌱 Hazırlık</span>
@@ -770,7 +759,6 @@
         </div>
       </div>
 
-      <!-- BANNER 3: DAIMI (HADIS dll.) -->
       <div class="section-banner">
         <div class="section-banner-head">
           <span class="section-banner-title">🕌 Daimi</span>
@@ -779,12 +767,11 @@
         <div class="two-menus" style="grid-template-columns:1fr;">
           <button id="menuHadisBtn" class="main-menu-btn" type="button">
             <span class="main-menu-icon anim-float">📜</span>
-            <span class="main-menu-name">Hadis Ezber Yoklama</span>
+            <span class="main-menu-name">Haftalık Hadis Ezber Takibi</span>
           </button>
         </div>
       </div>
 
-      <!-- BANNER 4: 5 VAKIT NAMAZ -->
       <div class="section-banner">
         <div class="section-banner-head">
           <span class="section-banner-title">🕰️ 5 Vakit Namaz</span>
@@ -969,7 +956,7 @@
       </div>
     </section>
 
-    <!-- PAGE DAIMI - HADIS YOKLAMA (EMBEDDED HADIS_SCRIPT_URL) -->
+    <!-- PAGE DAIMI - HAFTALIK HADIS EZBER TAKIBI -->
     <section id="pageHadis" class="subpage-shell hidden">
       <div class="subpage-head">
         <span class="subpage-title">📜 Daimi • Haftalık Hadis Ezber Takibi</span>
@@ -990,7 +977,6 @@
           title="Haftalık Hadis Ezber Takibi"
           src="about:blank"
           style="width:100%; height:760px; border:0; display:block;"
-          loading="lazy"
         ></iframe>
       </div>
     </section>
@@ -1134,9 +1120,9 @@
   <div id="toast" class="toast hidden"></div>
 
   <script>
-    // 1) URL WEB APP UTAMA (TAHFIDZ)
+    // 1) URL WEB APP UTAMA (TAHFIDZ) - WAJIB DIGANTI DENGAN URL /exec ANDA
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxuDVKRLWDI82ciCjISZgGMYLUUljMk27t5wNIp0k_cPsZE4cd4dopNv5k7z6o-lsg/exec";
-    // 2) URL WEB APP KHUSUS ABSEN HADIS (DAIMI)
+    // 2) URL WEB APP HAFTALIK HADIS EZBER TAKIBI - WAJIB DIGANTI DENGAN URL /exec HADIS ANDA
     const HADIS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzpkA4-ttXX_oVacZzaTNewWuYdjFpcV0IlZnDrjT1C2T_wJawKdOwWzMTEPO4dsBG_/exec?kurs=Jhenaidah%20Farukiye";
 
     const YONETICI_PIN = "9999";
@@ -1144,8 +1130,7 @@
     const STORAGE_KEYS = {
       mutiara: "farukiye_mutiara_v1",
       design: "farukiye_design_v1",
-      namaz: "farukiye_namaz_v1",
-      hadisLocal: "farukiye_hadis_local_v1"
+      namaz: "farukiye_namaz_v1"
     };
 
     const EMOJI = {
@@ -1200,7 +1185,6 @@
     let allLogs = [];
     let monthlyHistory = [];
     let dailyEntries = {};
-    let hadisEntries = {};
     let namazEntries = {};
     let selectedGunlukGroupId = "";
     let selectedTalebeGroupId = "";
@@ -1249,12 +1233,10 @@
     const raporMonthInput = document.getElementById("raporMonthInput");
     const dashMonthInput = document.getElementById("dashMonthInput");
     const dashGroupFilter = document.getElementById("dashGroupFilter");
-    const hadisDateInput = document.getElementById("hadisDateInput");
     const namazDateInput = document.getElementById("namazDateInput");
 
     raporMonthInput.value = selectedRaporMonth;
     dashMonthInput.value = selectedRaporMonth;
-    hadisDateInput.value = getTodayISO();
     namazDateInput.value = getTodayISO();
 
     function getTodayISO() {
@@ -1339,11 +1321,6 @@
       try {
         const rawNamaz = localStorage.getItem(STORAGE_KEYS.namaz);
         if (rawNamaz) namazEntries = JSON.parse(rawNamaz);
-      } catch (_) {}
-
-      try {
-        const rawHadis = localStorage.getItem(STORAGE_KEYS.hadisLocal);
-        if (rawHadis) hadisEntries = JSON.parse(rawHadis);
       } catch (_) {}
     }
 
@@ -1445,15 +1422,18 @@
     }
 
     async function loadData(dateStr) {
-      if (!SCRIPT_URL || SCRIPT_URL.startsWith("BURAYA_")) throw new Error("SCRIPT_URL tanımlanmamış.");
+      const cleanUrl = (SCRIPT_URL || "").trim();
+      if (!cleanUrl || cleanUrl.startsWith("BURAYA_")) {
+        throw new Error("SCRIPT_URL belum diisi pada index.html.");
+      }
       currentDate = dateStr;
       datePicker.value = currentDate;
       turkishDateDisplay.textContent = formatTurkishDate(currentDate);
 
-      const url = `${SCRIPT_URL}?action=getInitialData&pin=${encodeURIComponent(currentPin)}&date=${encodeURIComponent(currentDate)}`;
+      const url = `${cleanUrl}?action=getInitialData&pin=${encodeURIComponent(currentPin)}&date=${encodeURIComponent(currentDate)}`;
       const res = await fetch(url);
       const data = await parseSafeJson(res);
-      if (!data.ok) throw new Error(data.error || "Veri alınamadı.");
+      if (!data.ok) throw new Error(data.error || "Hatalı PIN kodu!");
 
       if (Array.isArray(data.groups) && data.groups.length) {
         groups = data.groups.map((g, idx) => ({
@@ -1879,8 +1859,9 @@
       const iframe = document.getElementById("hadisIframe");
       const warn = document.getElementById("hadisUrlWarning");
       const tabLink = document.getElementById("openHadisTabLink");
+      const cleanHadis = (HADIS_SCRIPT_URL || "").trim();
 
-      const validUrl = HADIS_SCRIPT_URL && !HADIS_SCRIPT_URL.startsWith("BURAYA_");
+      const validUrl = cleanHadis && !cleanHadis.startsWith("BURAYA_");
       if (!validUrl) {
         warn.classList.remove("hidden");
         tabLink.href = "#";
@@ -1889,45 +1870,10 @@
       }
 
       warn.classList.add("hidden");
-      tabLink.href = HADIS_SCRIPT_URL;
-      if (iframe.getAttribute("src") !== HADIS_SCRIPT_URL) {
-        iframe.src = HADIS_SCRIPT_URL;
+      tabLink.href = cleanHadis;
+      if (iframe.getAttribute("src") !== cleanHadis) {
+        iframe.src = cleanHadis;
       }
-    }
-
-    document.getElementById("reloadHadisFrameBtn").addEventListener("click", () => {
-      const iframe = document.getElementById("hadisIframe");
-      if (HADIS_SCRIPT_URL && !HADIS_SCRIPT_URL.startsWith("BURAYA_")) {
-        iframe.src = "about:blank";
-        setTimeout(() => { iframe.src = HADIS_SCRIPT_URL; }, 60);
-        showToast("Hadis sayfası yenileniyor...");
-      }
-    });
-
-      if (!students.length) {
-        box.innerHTML = `<div class="student-card">Talebe listesi boş.</div>`;
-        return;
-      }
-
-      students.forEach((st, idx) => {
-        const cur = hadisEntries[hDate][st.id] || "Ezberledi";
-        const card = document.createElement("div");
-        card.className = "student-card";
-        card.innerHTML = `
-          <div class="student-top">
-            <span class="student-name">${idx + 1}. ${st.name}</span>
-            <span class="juz-tur-pill">${st.group}</span>
-          </div>
-          <div class="status-group" style="grid-template-columns:1fr 1fr;">
-            <button type="button" class="st-btn ${cur === "Ezberledi" ? "active-setor" : ""}">✅ Ezberledi</button>
-            <button type="button" class="st-btn ${cur === "Eksik" ? "active-vermeyen" : ""}">❌ Eksik</button>
-          </div>
-        `;
-        const [b1, b2] = card.querySelectorAll("button");
-        b1.addEventListener("click", () => { hadisEntries[hDate][st.id] = "Ezberledi"; renderHadisPage(); });
-        b2.addEventListener("click", () => { hadisEntries[hDate][st.id] = "Eksik"; renderHadisPage(); });
-        box.appendChild(card);
-      });
     }
 
     function renderNamazPage() {
@@ -1994,7 +1940,6 @@
       });
     }
 
-    /* ================= NAVIGATION EVENTS ================= */
     document.getElementById("menuGunlukBtn").addEventListener("click", () => { renderGroupSelectionPages(); navigateTo(pageGunlukGroups); });
     document.getElementById("menuTalebeBtn").addEventListener("click", () => { renderGroupSelectionPages(); navigateTo(pageTalebeGroups); });
     document.getElementById("menuRaporBtn").addEventListener("click", () => { renderGroupSelectionPages(); navigateTo(pageRaporGroups); });
@@ -2002,6 +1947,16 @@
     document.getElementById("menuHazirlikBtn").addEventListener("click", () => navigateTo(pageHazirlik));
     document.getElementById("menuHadisBtn").addEventListener("click", () => { renderHadisPage(); navigateTo(pageHadis); });
     document.getElementById("menuNamazBtn").addEventListener("click", () => { renderNamazPage(); navigateTo(pageNamaz); });
+
+    document.getElementById("reloadHadisFrameBtn").addEventListener("click", () => {
+      const iframe = document.getElementById("hadisIframe");
+      const cleanHadis = (HADIS_SCRIPT_URL || "").trim();
+      if (cleanHadis && !cleanHadis.startsWith("BURAYA_")) {
+        iframe.src = "about:blank";
+        setTimeout(() => { iframe.src = cleanHadis; }, 60);
+        showToast("Hadis sayfası yenileniyor...");
+      }
+    });
 
     document.getElementById("openYoneticiBtn").addEventListener("click", () => {
       renderHolidayList();
@@ -2031,42 +1986,7 @@
 
     dashMonthInput.addEventListener("change", renderDashboardPage);
     dashGroupFilter.addEventListener("change", renderDashboardPage);
-    hadisDateInput.addEventListener("change", renderHadisPage);
     namazDateInput.addEventListener("change", renderNamazPage);
-
-    document.getElementById("saveHadisBtn").addEventListener("click", async () => {
-      const btn = document.getElementById("saveHadisBtn");
-      btn.disabled = true;
-      const hDate = hadisDateInput.value || getTodayISO();
-      const dayMap = hadisEntries[hDate] || {};
-      localStorage.setItem(STORAGE_KEYS.hadisLocal, JSON.stringify(hadisEntries));
-
-      const records = students.map((st) => ({
-        id: st.id,
-        name: st.name,
-        group: st.group,
-        status: dayMap[st.id] || "Ezberledi"
-      }));
-
-      try {
-        if (HADIS_SCRIPT_URL && !HADIS_SCRIPT_URL.startsWith("BURAYA_")) {
-          await fetch(HADIS_SCRIPT_URL, {
-            method: "POST",
-            body: JSON.stringify({
-              action: "saveHadis",
-              pin: currentPin,
-              date: hDate,
-              records
-            })
-          });
-        }
-        playAllahRaziOlsun();
-      } catch (err) {
-        showToast("Lokal kaydedildi, hadis sunucusu: " + err.message);
-      } finally {
-        btn.disabled = false;
-      }
-    });
 
     document.getElementById("saveNamazBtn").addEventListener("click", () => {
       localStorage.setItem(STORAGE_KEYS.namaz, JSON.stringify(namazEntries));
@@ -2151,7 +2071,7 @@
           controlDate: s.controlDate || ""
         }));
 
-      const res = await fetch(SCRIPT_URL, {
+      const res = await fetch((SCRIPT_URL || "").trim(), {
         method: "POST",
         body: JSON.stringify({
           action: "saveStudents",
@@ -2239,7 +2159,7 @@
           };
         });
 
-        const res = await fetch(SCRIPT_URL, {
+        const res = await fetch((SCRIPT_URL || "").trim(), {
           method: "POST",
           body: JSON.stringify({
             action: "saveAttendance",
@@ -2320,7 +2240,8 @@
     window.addEventListener("DOMContentLoaded", async () => {
       loadMutiaraAndDesign();
       const savedPin = sessionStorage.getItem("farukiye_pin");
-      if (savedPin && SCRIPT_URL && !SCRIPT_URL.startsWith("BURAYA_")) {
+      const cleanUrl = (SCRIPT_URL || "").trim();
+      if (savedPin && cleanUrl && !cleanUrl.startsWith("BURAYA_")) {
         currentPin = savedPin;
         try {
           await loadData(getTodayISO());
