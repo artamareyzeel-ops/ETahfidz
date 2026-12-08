@@ -90,7 +90,7 @@
     .hidden { display: none !important; }
 
     @keyframes pageEnter {
-      0% { opacity: 0; transform: translateY(12px) scale(0.99); }
+      0% { opacity: 0; transform: translateY(10px) scale(0.99); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -117,7 +117,7 @@
 
     @keyframes spinLoader { to { transform: rotate(360deg); } }
 
-    .page-transition { animation: pageEnter 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .page-transition { animation: pageEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .anim-float { display: inline-block; animation: floatSlow 3.4s ease-in-out infinite; }
     .anim-shake { animation: shakeError 0.32s ease; }
 
@@ -136,7 +136,6 @@
       animation: spinLoader 0.7s linear infinite;
     }
 
-    /* ================= ALLAH RAZI OLSUN OVERLAY ================= */
     .blessing-overlay {
       position: fixed;
       inset: 0;
@@ -158,7 +157,7 @@
       width: 100%;
       text-align: center;
       box-shadow: 0 20px 42px rgba(0, 0, 0, 0.32);
-      animation: pageEnter 0.28s ease both;
+      animation: pageEnter 0.24s ease both;
     }
 
     .blessing-person { font-size: 3rem; line-height: 1.15; display: inline-block; animation: prayBounce 1.1s ease-in-out infinite; margin-bottom: 6px; }
@@ -166,7 +165,6 @@
     .blessing-title { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; color: var(--emerald-deep); line-height: 1.15; }
     .blessing-sub { font-size: 0.84rem; color: var(--muted); font-weight: 600; margin-top: 4px; }
 
-    /* ================= PIN LOGIN ================= */
     .pin-screen { min-height: 88vh; display: flex; align-items: center; justify-content: center; padding: 12px; }
 
     .pin-card {
@@ -178,7 +176,7 @@
       max-width: 380px;
       text-align: center;
       box-shadow: 0 18px 36px rgba(6, 53, 45, 0.14), inset 0 0 0 4px var(--gold-soft);
-      animation: pageEnter 0.35s ease both;
+      animation: pageEnter 0.3s ease both;
     }
 
     .pin-card h1 { font-family: var(--font-display); font-size: 1.65rem; font-weight: 700; color: var(--emerald-deep); margin-bottom: 6px; }
@@ -198,7 +196,6 @@
       outline: none;
     }
 
-    /* ================= WIDE ISTANBUL SILHOUETTE BANNER ================= */
     .istanbul-banner {
       position: relative;
       overflow: hidden;
@@ -283,7 +280,6 @@
       opacity: 0.34;
     }
 
-    /* ================= GUNUN SOZU BANNER ================= */
     .mutiara-banner {
       background: linear-gradient(145deg, var(--card) 0%, var(--gold-soft) 100%);
       border: 1.5px solid var(--gold);
@@ -312,7 +308,6 @@
       line-height: 1.3;
     }
 
-    /* ================= COMPACT SECTION BANNERS ================= */
     .section-banner {
       background: var(--card);
       border: 1.5px solid var(--gold-light);
@@ -368,7 +363,7 @@
       gap: 4px;
       font-weight: 700;
       box-shadow: 0 3px 10px rgba(6, 53, 45, 0.04);
-      transition: transform 0.16s ease, background 0.18s ease, color 0.18s ease;
+      transition: transform 0.14s ease, background 0.16s ease, color 0.16s ease;
     }
 
     .main-menu-btn:hover {
@@ -380,7 +375,6 @@
     .main-menu-icon { font-size: 1.25rem; line-height: 1.1; }
     .main-menu-name { font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; line-height: 1.15; }
 
-    /* ================= SUBPAGES ================= */
     .subpage-shell {
       background: var(--card);
       border: 1.5px solid var(--gold-light);
@@ -426,7 +420,7 @@
       color: var(--emerald-deep);
       text-align: left;
       cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
     }
 
     .group-pick-btn:hover {
@@ -608,7 +602,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: transform 0.14s ease;
+      transition: transform 0.12s ease;
     }
 
     .btn:hover:not(:disabled) { transform: translateY(-1px); }
@@ -635,7 +629,7 @@
     .bar-row { margin-bottom: 9px; }
     .bar-meta { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 700; margin-bottom: 3px; gap: 6px; flex-wrap: wrap; }
     .bar-track { width: 100%; height: 12px; background: var(--border); border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--emerald), var(--gold)); border-radius: 999px; transition: width 0.4s ease; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--emerald), var(--gold)); border-radius: 999px; transition: width 0.3s ease; }
 
     .rank-item {
       display: flex;
@@ -690,7 +684,7 @@
       font-size: 0.82rem;
       font-weight: 700;
       z-index: 999;
-      animation: pageEnter 0.2s ease-out both;
+      animation: pageEnter 0.18s ease-out both;
     }
 
     .error-msg {
@@ -717,7 +711,6 @@
 </head>
 <body>
 
-  <!-- ALLAH RAZI OLSUN OVERLAY -->
   <div id="blessingOverlay" class="blessing-overlay hidden" aria-hidden="true">
     <div class="blessing-card">
       <div class="blessing-flowers">🪷 🌹 🌷 🌺</div>
@@ -727,7 +720,6 @@
     </div>
   </div>
 
-  <!-- PIN LOGIN -->
   <div id="pinScreen" class="pin-screen">
     <div id="pinCard" class="pin-card">
       <div class="anim-float" style="font-size:1.45rem; margin-bottom:6px; color:var(--gold);">۞ ☪ ۞</div>
@@ -739,7 +731,6 @@
     </div>
   </div>
 
-  <!-- MAIN APP -->
   <div id="appScreen" class="container hidden">
     <header class="istanbul-banner">
       <div class="banner-top-row">
@@ -771,14 +762,12 @@
       </svg>
     </header>
 
-    <!-- PAGE 1: ANA SAYFA -->
     <section id="pageHome" class="page-transition" aria-label="Ana Sayfa">
       <div class="mutiara-banner">
         <div class="mutiara-label">✨ Günün Sözü</div>
         <div id="mutiaraDisplay" class="mutiara-text">"Kur'an kalbin nurudur; her gün bir yaprak bile olsa onunla diril."</div>
       </div>
 
-      <!-- HAFIZLIK BANNER -->
       <div class="section-banner">
         <div class="section-banner-head">
           <span class="section-banner-title">📖 Hafızlık</span>
@@ -807,7 +796,6 @@
         </div>
       </div>
 
-      <!-- HAZIRLIK BANNER -->
       <div class="section-banner">
         <div class="section-banner-head">
           <span class="section-banner-title">🌱 Hazırlık</span>
@@ -821,7 +809,6 @@
         </div>
       </div>
 
-      <!-- DAIMI BANNER -->
       <div class="section-banner">
         <div class="section-banner-head">
           <span class="section-banner-title">🕌 Daimi</span>
@@ -835,7 +822,6 @@
         </div>
       </div>
 
-      <!-- 5 VAKIT NAMAZ BANNER -->
       <div class="section-banner">
         <div class="section-banner-head">
           <span class="section-banner-title">🕰️ 5 Vakit Namaz</span>
@@ -850,7 +836,6 @@
       </div>
     </section>
 
-    <!-- PAGE 2A: GUNLUK DERS VERME - GRUP SECIMI -->
     <section id="pageGunlukGroups" class="subpage-shell hidden">
       <div class="subpage-head">
         <span class="subpage-title">📖 Günlük Ders Verme • Grup Seçin</span>
@@ -859,7 +844,6 @@
       <div id="gunlukGroupsGrid" class="group-pick-grid"></div>
     </section>
 
-    <!-- PAGE 2B: GUNLUK DERS VERME - SECILI GRUP -->
     <section id="pageGunlukDetail" class="subpage-shell hidden">
       <div class="subpage-head">
         <span id="gunlukDetailTitle" class="subpage-title">📖 Grup Ders Girişi</span>
@@ -900,7 +884,6 @@
       </div>
     </section>
 
-    <!-- PAGE 3A: TALEBE VERILERI - GRUP SECIMI -->
     <section id="pageTalebeGroups" class="subpage-shell hidden">
       <div class="subpage-head">
         <span class="subpage-title">👥 Talebe Verileri • Grup Seçin</span>
@@ -909,7 +892,6 @@
       <div id="talebeGroupsGrid" class="group-pick-grid"></div>
     </section>
 
-    <!-- PAGE 3B: TALEBE VERILERI - SECILI GRUP -->
     <section id="pageTalebeDetail" class="subpage-shell hidden">
       <div class="subpage-head">
         <span id="talebeDetailTitle" class="subpage-title">👥 Grup Talebeleri</span>
@@ -933,7 +915,6 @@
       </div>
     </section>
 
-    <!-- PAGE 4A: AYLIK VELI RAPORU - AY & GRUP -->
     <section id="pageRaporGroups" class="subpage-shell hidden">
       <div class="subpage-head">
         <span class="subpage-title">📊 Aylık Veli Raporu • Ay ve Grup</span>
@@ -951,7 +932,6 @@
       <div id="raporGroupsGrid" class="group-pick-grid"></div>
     </section>
 
-    <!-- PAGE 4B: AYLIK VELI RAPORU - SANTRI SECIMI + VERDI / VERMEDI / HUSUSI DURUM + WA -->
     <section id="pageRaporStudents" class="subpage-shell hidden">
       <div class="subpage-head">
         <span id="raporStudentsTitle" class="subpage-title">📊 Talebe Seçin</span>
@@ -960,7 +940,6 @@
       <div id="raporStudentList" class="student-list"></div>
     </section>
 
-    <!-- PAGE 4C: AYLIK VELI RAPORU - BENGALI MESAJ + NO WA -->
     <section id="pageRaporDetail" class="subpage-shell hidden">
       <div class="subpage-head">
         <span id="raporDetailTitle" class="subpage-title">📊 Veli Raporu</span>
@@ -981,7 +960,6 @@
       </div>
     </section>
 
-    <!-- PAGE 5: GRUP GRAFIK & SIRALAMA -->
     <section id="pageDashboard" class="subpage-shell hidden">
       <div class="subpage-head">
         <span class="subpage-title">🏆 Grup Grafik & Sıralama</span>
@@ -1024,7 +1002,6 @@
       </div>
     </section>
 
-    <!-- PAGE HAZIRLIK -->
     <section id="pageHazirlik" class="subpage-shell hidden">
       <div class="subpage-head">
         <span class="subpage-title">🌱 Hazırlık (Pra-Tahfidz)</span>
@@ -1038,7 +1015,6 @@
       </div>
     </section>
 
-    <!-- PAGE DAIMI - HAFTALIK HADIS EZBER TAKIBI -->
     <section id="pageHadis" class="subpage-shell hidden">
       <div class="subpage-head">
         <span class="subpage-title">📜 Daimi • Haftalık Hadis Ezber Takibi</span>
@@ -1063,7 +1039,6 @@
       </div>
     </section>
 
-    <!-- PAGE 5 VAKIT NAMAZ -->
     <section id="pageNamaz" class="subpage-shell hidden">
       <div class="subpage-head">
         <span class="subpage-title">🕰️ 5 Vakit Namaz Yoklaması</span>
@@ -1085,7 +1060,6 @@
       </div>
     </section>
 
-    <!-- PAGE YONETICI GIRIS (PIN 9999) -->
     <section id="pageYoneticiAuth" class="subpage-shell hidden">
       <div class="subpage-head">
         <span class="subpage-title">🛡️ Yönetici Girişi</span>
@@ -1099,7 +1073,6 @@
       </div>
     </section>
 
-    <!-- PAGE YONETICI PANELI -->
     <section id="pageYoneticiPanel" class="subpage-shell hidden">
       <div class="subpage-head">
         <span class="subpage-title">🛡️ Yönetici Paneli</span>
@@ -1175,7 +1148,6 @@
       </div>
     </section>
 
-    <!-- PAGE AYARLAR -->
     <section id="pageSettings" class="subpage-shell hidden">
       <div class="subpage-head">
         <span class="subpage-title">⚙️ Ayarlar</span>
@@ -1213,11 +1185,8 @@
   <div id="toast" class="toast hidden"></div>
 
   <script>
-    // 1) URL WEB APP UTAMA (HAFIZLIK)
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxuDVKRLWDI82ciCjISZgGMYLUUljMk27t5wNIp0k_cPsZE4cd4dopNv5k7z6o-lsg/exec";
-    // 2) URL WEB APP HAFTALIK HADIS EZBER TAKIBI
     const HADIS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzpkA4-ttXX_oVacZzaTNewWuYdjFpcV0IlZnDrjT1C2T_wJawKdOwWzMTEPO4dsBG_/exec?kurs=Jhenaidah%20Farukiye";
-
     const YONETICI_PIN = "9999";
 
     const STORAGE_KEYS = {
@@ -1288,6 +1257,7 @@
     let selectedRaporGroupId = "";
     let selectedRaporStudentId = "";
     let yoneticiUnlocked = false;
+    let hasFetchedInitialData = false;
 
     const blessingOverlay = document.getElementById("blessingOverlay");
     const pinScreen = document.getElementById("pinScreen");
@@ -1346,10 +1316,6 @@
       return new Date(p[0], p[1] - 1, p[2]);
     }
 
-    function toISO(dt) {
-      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
-    }
-
     function formatTurkishDate(isoStr) {
       const dt = parseISO(isoStr);
       return `${DAYS_TR[dt.getDay()]} ${dt.getDate()} ${MONTHS_TR[dt.getMonth()]} ${dt.getFullYear()}`;
@@ -1377,7 +1343,7 @@
       targetPage.classList.remove("hidden");
       void targetPage.offsetWidth;
       targetPage.classList.add("page-transition");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "auto" });
     }
 
     function showToast(msg) {
@@ -1385,7 +1351,7 @@
       t.textContent = msg;
       t.classList.remove("hidden");
       clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => t.classList.add("hidden"), 2300);
+      showToast._timer = setTimeout(() => t.classList.add("hidden"), 2000);
     }
 
     function playAllahRaziOlsun() {
@@ -1393,7 +1359,7 @@
       clearTimeout(playAllahRaziOlsun._timer);
       playAllahRaziOlsun._timer = setTimeout(() => {
         blessingOverlay.classList.add("hidden");
-      }, 1900);
+      }, 1600);
     }
 
     function loadMutiaraAndDesign() {
@@ -1456,7 +1422,8 @@
       const dt = parseISO(isoStr);
       if (dt.getDay() === 0) return { type: "PAZAR", note: "Pazar" };
 
-      for (const h of holidays) {
+      for (let i = 0; i < holidays.length; i++) {
+        const h = holidays[i];
         if (!h.start) continue;
         const end = h.end || h.start;
         if (isoStr >= h.start && isoStr <= end) {
@@ -1471,7 +1438,9 @@
 
     function isHolidayISO(isoStr) {
       if (parseISO(isoStr).getDay() === 0) return true;
-      return holidays.some((h) => h.start && isoStr >= h.start && isoStr <= (h.end || h.start) && (h.groupId || "ALL") === "ALL");
+      return holidays.some(
+        (h) => h.start && isoStr >= h.start && isoStr <= (h.end || h.start) && (h.groupId || "ALL") === "ALL"
+      );
     }
 
     function syncGroups() {
@@ -1520,30 +1489,7 @@
     }
     function getStudentsByGroup(gid) { return students.filter((s) => (s.group || groups[0].id) === gid); }
 
-    function normalizeEntries() {
-      const next = {};
-      students.forEach((st) => {
-        const prev = dailyEntries[st.id];
-        const status = typeof prev === "object" && prev ? (prev.status || "Setor") : (typeof prev === "string" && prev ? prev : "Setor");
-        next[st.id] = { status, juz: Number(st.juz) || 1, tur: Number(st.tur) || 1 };
-      });
-      dailyEntries = next;
-    }
-
-    async function loadData(dateStr) {
-      const cleanUrl = (SCRIPT_URL || "").trim();
-      if (!cleanUrl || cleanUrl.startsWith("BURAYA_")) {
-        throw new Error("SCRIPT_URL belum diisi pada index.html.");
-      }
-      currentDate = dateStr;
-      datePicker.value = currentDate;
-      turkishDateDisplay.textContent = formatTurkishDate(currentDate);
-
-      const url = `${cleanUrl}?action=getInitialData&pin=${encodeURIComponent(currentPin)}&date=${encodeURIComponent(currentDate)}`;
-      const res = await fetch(url);
-      const data = await parseSafeJson(res);
-      if (!data.ok) throw new Error(data.error || "Hatalı PIN kodu!");
-
+    function applyServerPayload(data, targetDate) {
       if (Array.isArray(data.groups) && data.groups.length) {
         groups = data.groups.map((g, idx) => ({
           id: String(g.id || `Grup ${idx + 1}`).trim(),
@@ -1558,16 +1504,60 @@
         group: String(st.group || groups[0].id).trim(),
         waPhone: String(st.waPhone || st.phone || st.veliPhone || "").trim()
       }));
-      holidays = Array.isArray(data.holidays) ? data.holidays : [];
-      allLogs = Array.isArray(data.logs) ? data.logs : [];
-      monthlyHistory = Array.isArray(data.monthlyHistory) ? data.monthlyHistory : [];
-      manualMonthlyStats = Array.isArray(data.manualMonthlyStats) ? data.manualMonthlyStats : [];
-      dailyEntries = data.dailyStatus || {};
+      holidays = Array.isArray(data.holidays) ? data.holidays : holidays;
+      if (Array.isArray(data.logs)) allLogs = data.logs;
+      monthlyHistory = Array.isArray(data.monthlyHistory) ? data.monthlyHistory : monthlyHistory;
+      manualMonthlyStats = Array.isArray(data.manualMonthlyStats) ? data.manualMonthlyStats : manualMonthlyStats;
 
       syncGroups();
-      normalizeEntries();
+      buildDailyEntriesForDate(targetDate, data.dailyStatus || null);
       renderGroupSelectionPages();
       renderHolidayList();
+    }
+
+    function buildDailyEntriesForDate(dateStr, serverDailyStatus) {
+      const next = {};
+      students.forEach((st) => {
+        const srv = serverDailyStatus && serverDailyStatus[st.id];
+        next[st.id] = {
+          status: srv ? (srv.status || "Setor") : "Setor",
+          juz: Number(st.juz) || 1,
+          tur: Number(st.tur) || 1
+        };
+      });
+
+      if (!serverDailyStatus && allLogs.length) {
+        for (let i = 0; i < allLogs.length; i++) {
+          const l = allLogs[i];
+          if (l.date === dateStr && next[l.studentId]) {
+            next[l.studentId].status = l.status || "Setor";
+          }
+        }
+      }
+      dailyEntries = next;
+    }
+
+    async function loadData(dateStr, forceServer = false) {
+      const cleanUrl = (SCRIPT_URL || "").trim();
+      if (!cleanUrl || cleanUrl.startsWith("BURAYA_")) {
+        throw new Error("SCRIPT_URL belum diisi pada index.html.");
+      }
+      currentDate = dateStr;
+      datePicker.value = currentDate;
+      turkishDateDisplay.textContent = formatTurkishDate(currentDate);
+
+      if (hasFetchedInitialData && !forceServer) {
+        buildDailyEntriesForDate(currentDate, null);
+        return;
+      }
+
+      const url = `${cleanUrl}?action=getInitialData&pin=${encodeURIComponent(currentPin)}&date=${encodeURIComponent(currentDate)}`;
+      const res = await fetch(url);
+      const data = await parseSafeJson(res);
+      if (!data.ok) throw new Error(data.error || "Hatalı PIN kodu!");
+
+      hasFetchedInitialData = true;
+      applyServerPayload(data, currentDate);
     }
 
     function getMissingDatesForGroup(groupId, ym) {
@@ -1583,9 +1573,13 @@
       const grpStudents = getStudentsByGroup(groupId);
       if (!grpStudents.length) return [];
 
-      const loggedByDate = new Set(
-        allLogs.filter((l) => grpStudents.some((s) => String(s.id) === String(l.studentId))).map((l) => l.date)
-      );
+      const idSet = new Set(grpStudents.map((s) => String(s.id)));
+      const loggedByDate = new Set();
+      for (let i = 0; i < allLogs.length; i++) {
+        if (idSet.has(String(allLogs[i].studentId))) {
+          loggedByDate.add(allLogs[i].date);
+        }
+      }
 
       const missing = [];
       for (let d = 1; d <= maxDay; d++) {
@@ -1673,7 +1667,7 @@
           btn.className = "missing-date-btn";
           btn.textContent = `📅 ${formatTurkishDate(mISO)} Doldur`;
           btn.addEventListener("click", async () => {
-            await loadData(mISO);
+            await loadData(mISO, false);
             renderGunlukDetailPage();
           });
           wrap.appendChild(btn);
@@ -1689,12 +1683,16 @@
       if (!list.length) {
         listEl.innerHTML = `<div class="student-card">Bu grupta henüz talebe bulunmuyor.</div>`;
       } else {
+        const holidayToday = isHolidayISO(currentDate);
         list.forEach((st, idx) => {
           const entry = dailyEntries[st.id] || { status: "Setor" };
           const sched = getScheduleMatchForStudentOnDate(st, currentDate);
           const isControl = sched && sched.type === "KONTROL_3AY";
+          const activeStatus = isControl ? "Izin" : entry.status;
+
           const card = document.createElement("div");
           card.className = "student-card";
+          card.dataset.studentId = st.id;
 
           const top = document.createElement("div");
           top.className = "student-top";
@@ -1706,16 +1704,26 @@
 
           const grpRow = document.createElement("div");
           grpRow.className = "status-group";
+          const btnRefs = [];
+
           STATUS_OPTIONS.forEach((opt) => {
             const btn = document.createElement("button");
             btn.type = "button";
-            const activeStatus = isControl ? "Izin" : entry.status;
-            btn.className = "st-btn" + (!isHolidayISO(currentDate) && activeStatus === opt.key ? ` ${opt.cls}` : "");
+            const isActive = !holidayToday && activeStatus === opt.key;
+            btn.className = "st-btn" + (isActive ? ` ${opt.cls}` : "");
             btn.textContent = opt.label;
             btn.addEventListener("click", () => {
               dailyEntries[st.id].status = opt.key;
-              renderGunlukDetailPage();
+              if (!isHolidayISO(currentDate)) {
+                btnRefs.forEach((b) => {
+                  b.classList.remove("active-setor", "active-vermeyen", "active-izin", "active-hasta");
+                  if (b.dataset.statusKey === opt.key) b.classList.add(opt.cls);
+                });
+              }
+              document.getElementById("waPreview").textContent = buildWhatsAppMessage();
             });
+            btn.dataset.statusKey = opt.key;
+            btnRefs.push(btn);
             grpRow.appendChild(btn);
           });
 
@@ -1827,23 +1835,23 @@
         return { verdi, vermedi, hususi, totalWorkDays };
       }
 
-      const monthLogs = allLogs.filter(
-        (l) => String(l.studentId) === String(student.id) && l.date.slice(0, 7) === ym && parseISO(l.date).getDay() !== 0
-      );
-
       let verdi = 0, vermedi = 0, hususi = 0;
-      monthLogs.forEach((l) => {
+      for (let i = 0; i < allLogs.length; i++) {
+        const l = allLogs[i];
+        if (String(l.studentId) !== String(student.id) || l.date.slice(0, 7) !== ym) continue;
+        if (parseISO(l.date).getDay() === 0) continue;
+
         const sched = getScheduleMatchForStudentOnDate(student, l.date);
         if (sched && sched.type === "KONTROL_3AY") {
           hususi++;
-          return;
+          continue;
         }
-        if (sched && sched.type === "TATIL") return;
+        if (sched && sched.type === "TATIL") continue;
 
         if (l.status === "Setor" || l.status === "Verdi") verdi++;
         else if (l.status === "Tidak Setor" || l.status === "Vermedi") vermedi++;
         else if (l.status === "Izin" || l.status === "Sakit" || l.status === "Hususi") hususi++;
-      });
+      }
 
       return { verdi, vermedi, hususi, totalWorkDays: verdi + vermedi + hususi };
     }
@@ -2074,8 +2082,10 @@
           btn.className = "st-btn" + (active ? " active-pray" : "");
           btn.textContent = `${active ? "✅" : "○"} ${vakit}`;
           btn.addEventListener("click", () => {
-            stPray[vakit] = !active;
-            renderNamazPage();
+            const nextState = !stPray[vakit];
+            stPray[vakit] = nextState;
+            btn.classList.toggle("active-pray", nextState);
+            btn.textContent = `${nextState ? "✅" : "○"} ${vakit}`;
           });
           row.appendChild(btn);
         });
@@ -2280,18 +2290,7 @@
       const data = await parseSafeJson(res);
       if (!data.ok) throw new Error(data.error || "Kaydedilemedi.");
 
-      if (Array.isArray(data.groups) && data.groups.length) groups = data.groups;
-      students = (data.students || cleanStudents).map((st) => ({
-        ...st,
-        waPhone: String(st.waPhone || st.phone || "").trim()
-      }));
-      holidays = Array.isArray(data.holidays) ? data.holidays : holidays;
-      monthlyHistory = Array.isArray(data.monthlyHistory) ? data.monthlyHistory : monthlyHistory;
-      manualMonthlyStats = Array.isArray(data.manualMonthlyStats) ? data.manualMonthlyStats : manualMonthlyStats;
-      syncGroups();
-      normalizeEntries();
-      renderGroupSelectionPages();
-      renderHolidayList();
+      applyServerPayload(data, currentDate);
     }
 
     document.getElementById("saveYoneticiBtn").addEventListener("click", async () => {
@@ -2335,7 +2334,7 @@
     datePicker.addEventListener("change", async () => {
       if (!datePicker.value) return;
       try {
-        await loadData(datePicker.value);
+        await loadData(datePicker.value, false);
         if (selectedGunlukGroupId) renderGunlukDetailPage();
       } catch (err) {
         showToast(err.message);
@@ -2374,7 +2373,7 @@
         const data = await parseSafeJson(res);
         if (!data.ok) throw new Error(data.error || "Kaydedilemedi.");
 
-        await loadData(currentDate);
+        applyServerPayload(data, currentDate);
         renderGunlukDetailPage();
         playAllahRaziOlsun();
       } catch (err) {
@@ -2405,7 +2404,8 @@
       pinSubmitBtn.innerHTML = `<span class="spinner"></span> Giriş...`;
       try {
         currentPin = entered;
-        await loadData(getTodayISO());
+        hasFetchedInitialData = false;
+        await loadData(getTodayISO(), true);
         sessionStorage.setItem("farukiye_pin", currentPin);
         pinScreen.classList.add("hidden");
         appScreen.classList.remove("hidden");
@@ -2429,6 +2429,7 @@
     document.getElementById("logoutBtn").addEventListener("click", () => {
       currentPin = "";
       yoneticiUnlocked = false;
+      hasFetchedInitialData = false;
       sessionStorage.removeItem("farukiye_pin");
       pinInput.value = "";
       appScreen.classList.add("hidden");
@@ -2442,7 +2443,8 @@
       if (savedPin && cleanUrl && !cleanUrl.startsWith("BURAYA_")) {
         currentPin = savedPin;
         try {
-          await loadData(getTodayISO());
+          hasFetchedInitialData = false;
+          await loadData(getTodayISO(), true);
           pinScreen.classList.add("hidden");
           appScreen.classList.remove("hidden");
           navigateTo(pageHome);
