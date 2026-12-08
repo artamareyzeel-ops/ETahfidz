@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jhenaidah Farukiye</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,12 +10,12 @@
   <style>
     :root {
       /* Palet Warna Utsmani */
-      --bg-cream: #f4ecd8;
+      --bg-cream: #f4ecd8; /* Warna kertas kuno */
       --card: #fdfbf7;
-      --emerald: #0a4a3f;
+      --emerald: #0a4a3f; /* Hijau Zamrud Utsmani */
       --emerald-deep: #042b24;
       --emerald-light: #146c5c;
-      --gold: #c69c3f;
+      --gold: #c69c3f; /* Emas Tua */
       --gold-light: #e8d2a2;
       --gold-soft: #f9f2e2;
       --text: #1c2421;
@@ -37,6 +37,7 @@
       --font-bn: "Hind Siliguri", sans-serif;
     }
 
+    /* Tema Gelap Turki */
     body[data-theme="gece"] {
       --bg-cream: #0a1210;
       --card: #111d1a;
@@ -51,6 +52,7 @@
       --border: #263d37;
     }
 
+    /* Tema Gül (Rose) */
     body[data-theme="gul"] {
       --bg-cream: #fbf0f2;
       --card: #fffcfd;
@@ -66,25 +68,26 @@
     }
 
     body[data-corner="yumusak"] { --radius-card: 22px; }
-    body[data-corner="keskin"] { --radius-card: 4px; }
+    body[data-corner="keskin"] { --radius-card: 4px; } /* Kotak khas Turki */
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       font-family: var(--font-body);
-      -webkit-tap-highlight-color: transparent; /* Hilangkan efek biru saat di-tap di HP */
     }
 
+    /* BACKGROUND ORNAMEN ISLAMI */
     body {
       background-color: var(--bg-cream);
       background-image: 
+        /* Ornamen geometris bintang 8 (Khas Utsmani) */
         url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c69c3f' stroke-opacity='0.12' stroke-width='1.5'%3E%3Cpath d='M30 0l30 30-30 30L0 30z'/%3E%3Cpath d='M30 8l22 22-22 22-22-22z'/%3E%3Ccircle cx='30' cy='30' r='8'/%3E%3C/g%3E%3C/svg%3E"),
         radial-gradient(circle at 50% 0%, rgba(198, 156, 63, 0.1), transparent 70%),
         radial-gradient(circle at 100% 100%, rgba(10, 74, 63, 0.08), transparent 60%);
       color: var(--text);
       min-height: 100vh;
-      padding: 10px;
+      padding: 12px;
       overflow-x: hidden;
       background-attachment: fixed;
     }
@@ -92,6 +95,7 @@
     .container { max-width: 840px; margin: 0 auto; }
     .hidden { display: none !important; }
 
+    /* ANIMASI */
     @keyframes pageEnter {
       0% { opacity: 0; transform: translateY(12px) scale(0.98); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
@@ -164,7 +168,7 @@
     .blessing-sub { font-size: 0.85rem; color: var(--muted); font-weight: 600; margin-top: 6px; }
 
     /* LAYAR PIN */
-    .pin-screen { min-height: 85vh; display: flex; align-items: center; justify-content: center; padding: 12px; }
+    .pin-screen { min-height: 88vh; display: flex; align-items: center; justify-content: center; padding: 12px; }
     .pin-card {
       background: var(--card);
       border: 2px solid var(--gold);
@@ -205,8 +209,8 @@
       color: #fffdf7;
       border: 2px solid var(--gold);
       border-radius: var(--radius-card) var(--radius-card) 0 0;
-      padding: 16px 16px 50px;
-      margin-bottom: 12px;
+      padding: 22px 20px 60px;
+      margin-bottom: 14px;
       box-shadow: 0 12px 28px rgba(4, 43, 36, 0.25);
     }
     
@@ -221,31 +225,31 @@
     .banner-top-row { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
 
     .banner-kicker {
-      font-size: 0.68rem; font-weight: 800; letter-spacing: 1.2px;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 1.2px;
       text-transform: uppercase; color: var(--gold-light); margin-bottom: 4px;
     }
 
     .brand-title {
-      font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1.05;
+      font-family: var(--font-display); font-size: 1.85rem; font-weight: 700; line-height: 1.05;
       text-shadow: 0 2px 4px rgba(0,0,0,0.3);
     }
 
-    .brand-date { font-size: 0.78rem; color: var(--gold-light); font-weight: 600; margin-top: 4px; }
+    .brand-date { font-size: 0.82rem; color: var(--gold-light); font-weight: 600; margin-top: 6px; }
 
-    .top-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; width: 100%; justify-content: flex-start; margin-top: 10px; }
+    .top-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 
     .mini-btn {
-      background: rgba(255, 253, 247, 0.15);
+      background: rgba(255, 253, 247, 0.1);
       border: 1px solid rgba(232, 210, 162, 0.6);
       color: #fffdf7; border-radius: 6px;
-      padding: 8px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      padding: 6px 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
       transition: all 0.2s;
     }
     .mini-btn:hover { background: var(--gold); color: var(--emerald-deep); border-color: var(--gold); }
 
     .istanbul-silhouette {
       position: absolute; left: 0; right: 0; bottom: -2px;
-      width: 100%; height: 50px; z-index: 1; pointer-events: none; opacity: 0.35;
+      width: 100%; height: 60px; z-index: 1; pointer-events: none; opacity: 0.35;
     }
 
     /* KARTU-KARTU */
@@ -259,38 +263,38 @@
 
     .mutiara-banner {
       border-left: 5px solid var(--gold);
-      padding: 12px 14px; margin-bottom: 12px;
+      padding: 14px 16px; margin-bottom: 14px;
     }
     .mutiara-label {
-      font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;
+      font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;
       color: var(--gold); margin-bottom: 4px;
     }
     .mutiara-text {
-      font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; font-style: italic;
+      font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; font-style: italic;
       color: var(--emerald-deep); line-height: 1.3;
     }
 
-    .section-banner { padding: 12px; margin-bottom: 10px; }
+    .section-banner { padding: 14px; margin-bottom: 12px; }
     .section-banner-head {
       display: flex; justify-content: space-between; align-items: center;
-      gap: 8px; padding-bottom: 8px; margin-bottom: 10px;
+      gap: 8px; padding-bottom: 10px; margin-bottom: 12px;
       border-bottom: 1px dashed var(--border);
     }
-    .section-banner-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--emerald-deep); display: flex; align-items: center; gap: 6px; }
-    .section-banner-tag { font-size: 0.65rem; font-weight: 800; padding: 2px 8px; border-radius: 4px; background: var(--gold-soft); border: 1px solid var(--gold-light); color: var(--emerald); }
+    .section-banner-title { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--emerald-deep); display: flex; align-items: center; gap: 8px; }
+    .section-banner-tag { font-size: 0.68rem; font-weight: 800; padding: 3px 9px; border-radius: 4px; background: var(--gold-soft); border: 1px solid var(--gold-light); color: var(--emerald); }
 
-    .two-menus { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .two-menus { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 
     /* TOMBOL MENU */
     .main-menu-btn {
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 14px;
+      padding: 14px 12px;
       background: linear-gradient(155deg, var(--card) 0%, var(--gold-soft) 100%);
       color: var(--emerald-deep);
       cursor: pointer;
-      text-align: left;
-      display: flex; flex-direction: row; align-items: center; gap: 12px;
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
       font-weight: 700;
       box-shadow: 0 2px 8px rgba(4, 43, 36, 0.04);
       transition: all 0.2s ease;
@@ -301,47 +305,49 @@
       content: ""; position: absolute; bottom: 0; left: 0; width: 100%; height: 3px;
       background: var(--gold); opacity: 0; transition: opacity 0.2s;
     }
-    .main-menu-btn:hover, .main-menu-btn:active {
+    .main-menu-btn:hover {
+      transform: translateY(-3px);
       background: var(--emerald);
       color: #fffdf7;
       border-color: var(--emerald-deep);
       box-shadow: 0 8px 20px rgba(4, 43, 36, 0.15);
     }
-    .main-menu-btn:hover::after, .main-menu-btn:active::after { opacity: 1; }
+    .main-menu-btn:hover::after { opacity: 1; }
 
-    .main-menu-icon { font-size: 1.5rem; line-height: 1; }
-    .main-menu-name { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; line-height: 1.15; }
+    .main-menu-icon { font-size: 1.4rem; line-height: 1.1; }
+    .main-menu-name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; line-height: 1.15; }
 
     /* HALAMAN SUB (Shell) */
-    .subpage-shell { padding: 14px 12px; margin-bottom: 14px; }
+    .subpage-shell { padding: 16px 14px; margin-bottom: 16px; }
     .subpage-head {
-      display: flex; flex-direction: column; align-items: flex-start;
-      gap: 10px; margin-bottom: 14px; padding-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 14px; padding-bottom: 10px;
       border-bottom: 1px dashed var(--border);
     }
-    .subpage-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--emerald-deep); line-height: 1.2; }
+    .subpage-title { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--emerald-deep); }
 
     .back-btn {
       background: var(--gold-soft); border: 1px solid var(--gold);
       color: var(--emerald-deep); border-radius: 6px;
-      padding: 10px 14px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
-      transition: all 0.2s; width: 100%; text-align: center;
+      padding: 7px 12px; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+      transition: all 0.2s;
     }
     .back-btn:hover { background: var(--emerald); color: #fffdf7; }
 
     /* KARTU PILIHAN GRUP */
-    .group-pick-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 14px; }
+    .group-pick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
     .group-pick-btn {
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 14px;
+      padding: 12px 14px;
       background: linear-gradient(150deg, var(--card), var(--gold-soft));
       color: var(--emerald-deep);
       text-align: left;
       cursor: pointer;
       transition: all 0.2s ease;
     }
-    .group-pick-btn:hover, .group-pick-btn:active {
+    .group-pick-btn:hover {
+      transform: translateY(-2px);
       border-color: var(--gold);
       background: linear-gradient(145deg, var(--emerald-deep), var(--emerald));
       color: #fffdf7;
@@ -354,23 +360,22 @@
     /* KONTROL & INPUT */
     .controls-bar {
       background: var(--gold-soft); border: 1px solid var(--border); border-radius: 8px;
-      padding: 10px; margin-bottom: 12px;
-      display: flex; flex-direction: column; gap: 10px;
+      padding: 10px 12px; margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
     }
-    .date-box { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 700; color: var(--emerald-deep); width: 100%; justify-content: space-between; }
+    .date-box { display: flex; align-items: center; gap: 6px; font-size: 0.84rem; font-weight: 700; color: var(--emerald-deep); }
 
-    /* PENTING: font-size 16px agar iOS tidak auto-zoom saat input diklik */
     input[type="date"], input[type="number"], input[type="text"], input[type="tel"], input[type="month"], select, textarea {
       border: 1px solid var(--border);
-      border-radius: 6px; padding: 10px 12px; font-size: 16px; 
+      border-radius: 6px; padding: 8px 10px; font-size: 0.85rem;
       color: var(--text); background: var(--card); font-weight: 600; outline: none;
-      transition: border-color 0.2s; width: 100%;
+      transition: border-color 0.2s;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold-soft); }
 
     details.subtle-slip {
       background: var(--gold-soft); border: 1px dashed var(--gold); border-radius: 8px;
-      padding: 10px; margin-bottom: 12px; font-size: 0.82rem;
+      padding: 10px 12px; margin-bottom: 12px; font-size: 0.82rem;
     }
     details.subtle-slip > summary {
       cursor: pointer; font-weight: 800; color: var(--emerald);
@@ -381,66 +386,66 @@
     .student-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
     .student-card {
       background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--gold);
-      border-radius: 8px; padding: 12px;
-      display: flex; flex-direction: column; gap: 10px;
+      border-radius: 8px; padding: 12px 14px;
+      display: flex; flex-direction: column; gap: 8px;
       box-shadow: 0 2px 8px rgba(4, 43, 36, 0.04);
     }
-    .student-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 6px; }
-    .student-name { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; color: var(--emerald-deep); line-height: 1.2; }
+    .student-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .student-name { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--emerald-deep); }
 
     .juz-tur-pill {
-      font-size: 0.7rem; font-weight: 700; background: var(--gold-soft);
+      font-size: 0.72rem; font-weight: 700; background: var(--gold-soft);
       border: 1px solid var(--gold-light); color: var(--emerald-deep);
-      padding: 3px 8px; border-radius: 4px;
+      padding: 3px 9px; border-radius: 4px;
     }
 
-    /* TOMBOL STATUS ABSEN (Di HP jadi 2x2 agar besar) */
-    .status-group { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .prayer-group { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    /* TOMBOL STATUS ABSEN */
+    .status-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .prayer-group { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 
     .st-btn {
-      padding: 12px 8px; border-radius: 6px; border: 1px solid var(--border);
-      background: var(--gold-soft); color: var(--text); font-size: 0.85rem; font-weight: 700; cursor: pointer;
-      transition: all 0.15s; text-align: center;
+      padding: 8px 6px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--gold-soft); color: var(--text); font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      transition: all 0.15s;
     }
-    .st-btn:active { transform: scale(0.96); }
+    .st-btn:hover { border-color: var(--gold); }
     .st-btn.active-setor, .st-btn.active-pray { background: var(--success-bg); color: var(--success-tx); border-color: #4ade80; }
     .st-btn.active-vermeyen { background: var(--danger-bg); color: var(--danger-tx); border-color: #f87171; }
     .st-btn.active-izin { background: var(--warn-bg); color: var(--warn-tx); border-color: #fbbf24; }
     .st-btn.active-hasta { background: var(--info-bg); color: var(--info-tx); border-color: #38bdf8; }
 
-    /* TOMBOL UTAMA (Aksi Simpan / WA) */
-    .action-bar { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 14px; }
+    /* TOMBOL UTAMA */
+    .action-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .btn {
-      border: none; border-radius: 8px; padding: 14px 16px;
-      font-weight: 700; font-size: 0.95rem; cursor: pointer;
+      border: none; border-radius: 8px; padding: 12px 16px;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       transition: all 0.15s ease;
     }
-    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
     .btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-primary { background: linear-gradient(135deg, var(--emerald), var(--emerald-deep)); color: #fffdf7; border: 1px solid var(--gold); }
     .btn-wa { background: linear-gradient(135deg, var(--wa), var(--wa-dark)); color: #fff; }
-    .btn-sm { padding: 10px 12px; font-size: 0.8rem; border-radius: 6px; }
+    .btn-sm { padding: 8px 12px; font-size: 0.78rem; border-radius: 6px; }
 
     /* LAIN-LAIN */
-    .kpi-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 12px; }
-    .kpi-box { background: var(--gold-soft); border: 1px solid var(--gold-light); border-radius: 8px; padding: 12px; display: flex; justify-content: space-between; align-items: center; text-align: left; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .kpi-box { background: var(--gold-soft); border: 1px solid var(--gold-light); border-radius: 8px; padding: 12px; text-align: center; }
     .kpi-val { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--emerald-deep); }
-    .kpi-lbl { font-size: 0.75rem; font-weight: 700; color: var(--muted); }
+    .kpi-lbl { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
 
     .chart-card { padding: 14px; margin-bottom: 14px; }
     .chart-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: var(--emerald-deep); margin-bottom: 10px; }
     .bar-row { margin-bottom: 10px; }
     .bar-meta { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; gap: 8px; flex-wrap: wrap; }
-    .bar-track { width: 100%; height: 12px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .bar-track { width: 100%; height: 14px; background: var(--border); border-radius: 999px; overflow: hidden; }
     .bar-fill { height: 100%; background: linear-gradient(90deg, var(--emerald), var(--gold)); border-radius: 999px; transition: width 0.4s ease; }
 
     .rank-item {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 12px; border-radius: 6px;
+      padding: 10px 12px; border-radius: 6px;
       background: var(--gold-soft); border: 1px solid var(--border);
-      margin-bottom: 8px; font-size: 0.85rem; font-weight: 700; flex-wrap: wrap;
+      margin-bottom: 8px; font-size: 0.82rem; font-weight: 700; flex-wrap: wrap;
     }
 
     .bengali-box {
@@ -460,7 +465,6 @@
       background: var(--emerald-deep); border: 1px solid var(--gold); color: #fffdf7;
       padding: 10px 18px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; z-index: 999;
       animation: pageEnter 0.2s ease-out both; box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-      width: max-content; max-width: 90vw; text-align: center;
     }
 
     .error-msg {
@@ -475,45 +479,17 @@
     .missing-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .missing-date-btn {
       background: var(--card); color: var(--warn-tx); border: 1px solid #d97706;
-      border-radius: 6px; padding: 8px 10px; font-size: 0.76rem; font-weight: 800; cursor: pointer;
+      border-radius: 6px; padding: 5px 9px; font-size: 0.76rem; font-weight: 800; cursor: pointer;
     }
 
-    /* GRID UNTUK EDIT TALEBA */
-    .talebe-edit-row { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 10px; }
-    .special-sched-row { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    .rapor-stats-row { display: grid; grid-template-columns: 1fr; gap: 6px; margin: 8px 0; }
-    .rapor-stat-chip { background: var(--gold-soft); border: 1px solid var(--border); border-radius: 6px; padding: 8px; font-size: 0.8rem; font-weight: 800; color: var(--emerald-deep); text-align: left; display: flex; justify-content: space-between; }
-    .rapor-actions-row { display: grid; grid-template-columns: 1fr; gap: 8px; }
-
-    /* TAMPILAN UNTUK LAYAR LEBIH BESAR (Tablet/PC) */
-    @media (min-width: 601px) {
-      body { padding: 12px; }
-      .two-menus { grid-template-columns: repeat(2, 1fr); }
-      .main-menu-btn { flex-direction: column; text-align: center; padding: 14px 12px; }
-      .main-menu-name { font-size: 1.15rem; }
-      .top-actions { width: auto; margin-top: 0; }
-      .brand-title { font-size: 1.85rem; }
-      .istanbul-banner { padding: 22px 20px 60px; }
-      
-      .subpage-head { flex-direction: row; align-items: center; justify-content: space-between; }
-      .back-btn { width: auto; }
-      
-      .group-pick-grid { grid-template-columns: repeat(2, 1fr); }
-      .controls-bar { flex-direction: row; align-items: center; justify-content: space-between; }
-      .date-box { width: auto; }
-      
-      .status-group { grid-template-columns: repeat(4, 1fr); }
-      .prayer-group { grid-template-columns: repeat(5, 1fr); }
-      .action-bar { grid-template-columns: 1fr 1fr; }
-      
-      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
-      .kpi-box { display: block; text-align: center; }
-      
-      .talebe-edit-row { grid-template-columns: 1.3fr 1fr 68px 68px; }
-      .special-sched-row { grid-template-columns: 1fr 1fr 1fr 1fr; }
-      .rapor-stats-row { grid-template-columns: repeat(3, 1fr); }
-      .rapor-stat-chip { justify-content: center; text-align: center; }
-      .rapor-actions-row { grid-template-columns: 1fr auto; }
+    @media (max-width: 600px) {
+      .group-pick-grid, .action-bar, .kpi-grid, .special-sched-row, .rapor-stats-row { grid-template-columns: 1fr; }
+      .status-group { grid-template-columns: repeat(2, 1fr); }
+      .prayer-group { grid-template-columns: repeat(3, 1fr); }
+      .talebe-edit-row { grid-template-columns: 1fr 1fr; }
+      .talebe-edit-row > div:first-child,
+      .talebe-edit-row > div:nth-child(2) { grid-column: 1 / -1; }
+      .rapor-actions-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -543,7 +519,7 @@
     <header class="istanbul-banner">
       <div class="banner-top-row">
         <div>
-          <div class="banner-kicker">۞ İstanbul Medrese & Hafızlık Portalı ۞</div>
+          <div class="banner-kicker">۞ Hafızlık Kuran Kursu Portalı ۞</div>
           <div class="brand-title">Jhenaidah Farukiye</div>
           <div id="turkishDateDisplay" class="brand-date">...</div>
         </div>
@@ -554,6 +530,7 @@
         </div>
       </div>
 
+      <!-- Siluet Hagia Sophia & Masjid Biru yang Lebih Detail -->
       <svg class="istanbul-silhouette" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
         <path fill="#fffdf7" d="
           M0,120 L0,100 L10,100 L12,30 L14,15 L16,30 L18,100 
@@ -713,7 +690,7 @@
 
       <div class="controls-bar">
         <span id="talebeGroupLabel" class="date-box">Talebe Listesi</span>
-        <button id="addTalebeBtn" class="st-btn" type="button" style="width:100%;">+ Talebe Ekle</button>
+        <button id="addTalebeBtn" class="st-btn" type="button">+ Talebe Ekle</button>
       </div>
 
       <div id="talebeList" class="student-list"></div>
@@ -734,7 +711,7 @@
           <label for="raporMonthInput">🗓️ Ay:</label>
           <input type="month" id="raporMonthInput" />
         </div>
-        <span class="juz-tur-pill" style="text-align:center;">Pazar Günleri Boş</span>
+        <span class="juz-tur-pill">Pazar Günleri Boş</span>
       </div>
 
       <div id="raporGroupsGrid" class="group-pick-grid"></div>
@@ -786,21 +763,21 @@
 
       <div class="kpi-grid">
         <div class="kpi-box">
-          <div class="kpi-lbl">Toplam Verdi</div>
           <div id="kpiSetorVal" class="kpi-val">0</div>
+          <div class="kpi-lbl">Toplam Verdi</div>
         </div>
         <div class="kpi-box">
-          <div class="kpi-lbl">Toplam Vermedi</div>
           <div id="kpiVermeyenVal" class="kpi-val">0</div>
+          <div class="kpi-lbl">Toplam Vermedi</div>
         </div>
         <div class="kpi-box">
-          <div class="kpi-lbl">Verdi Oranı</div>
           <div id="kpiRateVal" class="kpi-val">0%</div>
+          <div class="kpi-lbl">Verdi Oranı</div>
         </div>
       </div>
 
       <div class="chart-card">
-        <div class="chart-title">📈 Grup Gelişim Grafiği</div>
+        <div class="chart-title">📈 Grup Gelişim Grafiği (Verdi Oranı & Geçmiş Aylar)</div>
         <div id="groupChartBars"></div>
       </div>
 
@@ -826,9 +803,10 @@
     <section id="pageHadis" class="subpage-shell hidden">
       <div class="subpage-head">
         <span class="subpage-title">📜 Daimi • Haftalık Hadis Ezber Takibi</span>
-        <div style="display:flex; gap:5px; flex-wrap:wrap; width:100%; margin-top:8px;">
-          <button id="reloadHadisFrameBtn" class="back-btn" type="button" style="flex:1;">🔄 Yenile</button>
-          <a id="openHadisTabLink" href="#" target="_blank" rel="noopener noreferrer" class="back-btn" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center; flex:1;">↗ Yeni Sekme</a>
+        <div style="display:flex; gap:5px; flex-wrap:wrap;">
+          <button id="reloadHadisFrameBtn" class="back-btn" type="button">🔄 Yenile</button>
+          <a id="openHadisTabLink" href="#" target="_blank" rel="noopener noreferrer" class="back-btn" style="text-decoration:none; display:inline-flex; align-items:center;">↗ Yeni Sekme</a>
+          <button id="backFromHadisBtn" class="back-btn" type="button">← Ana Sayfa</button>
         </div>
       </div>
 
@@ -841,7 +819,7 @@
           id="hadisIframe"
           title="Haftalık Hadis Ezber Takibi"
           src="about:blank"
-          style="width:100%; height:70vh; border:0; display:block;"
+          style="width:100%; height:760px; border:0; display:block;"
         ></iframe>
       </div>
     </section>
@@ -857,7 +835,7 @@
           <label for="namazDateInput">📅 Tarih:</label>
           <input type="date" id="namazDateInput" />
         </div>
-        <span class="juz-tur-pill" style="text-align:center;">Sabah • Öğle • İkindi • Akşam • Yatsı</span>
+        <span class="juz-tur-pill">Sabah • Öğle • İkindi • Akşam • Yatsı</span>
       </div>
 
       <div id="namazStudentList" class="student-list"></div>
@@ -876,7 +854,7 @@
       <span class="field-lbl">Yönetici PIN Kodu</span>
       <div style="display:flex; gap:8px;">
         <input type="password" id="yoneticiPinInput" maxlength="6" inputmode="numeric" placeholder="••••" style="flex:1; text-align:center; letter-spacing:6px;" />
-        <button id="yoneticiUnlockBtn" class="btn btn-primary" type="button" style="width:auto;">Giriş</button>
+        <button id="yoneticiUnlockBtn" class="btn btn-primary" type="button">Giriş</button>
       </div>
     </section>
 
@@ -893,18 +871,18 @@
 
       <div class="student-card" style="margin-bottom:10px;">
         <span class="field-lbl">➕ Yeni Grup Ekle</span>
-        <div class="talebe-edit-row">
+        <div class="talebe-edit-row" style="grid-template-columns: 1fr 1fr 78px;">
           <div>
             <span class="field-lbl">Grup Adı</span>
-            <input type="text" id="newGroupTitleInput" placeholder="Örn: Grup 5" />
+            <input type="text" id="newGroupTitleInput" style="width:100%;" placeholder="Örn: Grup 5" />
           </div>
           <div>
             <span class="field-lbl">Hoca Adı</span>
-            <input type="text" id="newGroupLeaderInput" placeholder="Hoca adı" />
+            <input type="text" id="newGroupLeaderInput" style="width:100%;" placeholder="Hoca adı" />
           </div>
           <div>
             <span class="field-lbl">Çiçek</span>
-            <select id="newGroupFlowerSelect">
+            <select id="newGroupFlowerSelect" style="width:100%;">
               <option value="🌸">🌸</option>
               <option value="🌼">🌼</option>
               <option value="🌻">🌻</option>
@@ -916,37 +894,37 @@
             </select>
           </div>
         </div>
-        <button id="addGroupActionBtn" class="st-btn" style="margin-top:6px; width:100%;" type="button">+ Grubu Listeye Ekle</button>
+        <button id="addGroupActionBtn" class="st-btn" style="margin-top:6px;" type="button">+ Grubu Listeye Ekle</button>
       </div>
 
       <div class="student-card" style="margin-bottom:10px;">
-        <span class="field-lbl">🏖️ Tatil Planı & 3 Aylık Kontrolü</span>
+        <span class="field-lbl">🏖️ Tatil Planı & 3 Aylık Kontrolü (3 Aylık Kontrolü = İzin)</span>
         <div class="special-sched-row">
           <div>
             <span class="field-lbl">Grup</span>
-            <select id="holidayGroupSelect"></select>
+            <select id="holidayGroupSelect" style="width:100%;"></select>
           </div>
           <div>
             <span class="field-lbl">Tür</span>
-            <select id="holidayTypeSelect">
+            <select id="holidayTypeSelect" style="width:100%;">
               <option value="TATIL">Tatil</option>
               <option value="KONTROL_3AY">3 Aylık Kontrolü</option>
             </select>
           </div>
           <div>
             <span class="field-lbl">Başlangıç</span>
-            <input type="date" id="holidayStartInput" />
+            <input type="date" id="holidayStartInput" style="width:100%;" />
           </div>
           <div>
             <span class="field-lbl">Bitiş</span>
-            <input type="date" id="holidayEndInput" />
+            <input type="date" id="holidayEndInput" style="width:100%;" />
           </div>
         </div>
-        <div style="margin-top:10px;">
+        <div style="margin-top:6px;">
           <span class="field-lbl">Not</span>
-          <input type="text" id="holidayNoteInput" placeholder="Tatil / 3 Aylık Kontrolü notu" />
+          <input type="text" id="holidayNoteInput" style="width:100%;" placeholder="Tatil / 3 Aylık Kontrolü notu" />
         </div>
-        <button id="addHolidayBtn" class="st-btn" style="margin-top:10px; width:100%;" type="button">+ Plana Ekle</button>
+        <button id="addHolidayBtn" class="st-btn" style="margin-top:6px;" type="button">+ Plana Ekle</button>
         <div id="holidayListBox" style="margin-top:8px;"></div>
       </div>
 
@@ -1130,64 +1108,12 @@
 
     function formatBengaliMonthYear(ym) {
       const [y, m] = ym.split("-").map(Number);
-      // Memperbaiki format tahun menjadi Bengali
-      return `${MONTHS_BN[(m || 1) - 1]}${toBengaliDigits(y)}`;
+      return `${MONTHS_BN[(m || 1) - 1]}${y}`;
     }
 
     function toBengaliDigits(num) {
       const map = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
       return String(num).replace(/\d/g, (d) => map[Number(d)]);
-    }
-
-    // Fungsi Transliterasi Nama Latin ke Bengali
-    function transliterateToBengali(str) {
-      if (!str) return "";
-      let res = str.toLowerCase()
-        .replace(/md\./g, "মোঃ")
-        .replace(/mohammad/g, "মোহাম্মদ")
-        .replace(/muhammad/g, "মুহাম্মদ")
-        .replace(/abdul/g, "আবদুল")
-        .replace(/islam/g, "ইসলাম")
-        .replace(/ahmed/g, "আহমেদ")
-        .replace(/hasan/g, "হাসান")
-        .replace(/hossain/g, "হোসেন")
-        .replace(/rahman/g, "রহমান")
-        .replace(/mia/g, "মিয়া")
-        .replace(/mollah/g, "মোল্লা")
-        .replace(/molla/g, "মোল্লা")
-        .replace(/ali/g, "আলী")
-        .replace(/hafiz/g, "হাফিজ")
-        .replace(/sayed/g, "সৈয়দ")
-        .replace(/syed/g, "সৈয়দ");
-
-      const charMap = {
-        'a': 'া', 'b': 'ব', 'c': 'চ', 'd': 'দ', 'e': 'ে', 'f': 'ফ',
-        'g': 'গ', 'h': 'হ', 'i': 'ি', 'j': 'জ', 'k': 'ক', 'l': 'ল',
-        'm': 'ম', 'n': 'ন', 'o': 'ো', 'p': 'প', 'q': 'ক', 'r': 'র',
-        's': 'স', 't': 'ত', 'u': 'ু', 'v': 'ভ', 'w': 'ও', 'x': 'ক্স',
-        'y': 'য়', 'z': 'জ', ' ': ' '
-      };
-
-      res = res.replace(/sh/g, 'শ').replace(/kh/g, 'খ').replace(/gh/g, 'ঘ')
-               .replace(/ch/g, 'ছ').replace(/jh/g, 'ঝ').replace(/th/g, 'থ')
-               .replace(/dh/g, 'ধ').replace(/ph/g, 'ফ').replace(/bh/g, 'ভ')
-               .replace(/ng/g, 'ং');
-
-      let bengaliStr = "";
-      for (let i = 0; i < res.length; i++) {
-        let char = res[i];
-        if (charMap[char]) {
-          if (i === 0 && ['া','ে','ি','ো','ু'].includes(charMap[char])) {
-            let vowels = {'া':'আ', 'ে':'এ', 'ি':'ই', 'ো':'ও', 'ু':'উ'};
-            bengaliStr += vowels[charMap[char]];
-          } else {
-            bengaliStr += charMap[char];
-          }
-        } else {
-          bengaliStr += char;
-        }
-      }
-      return bengaliStr;
     }
 
     function normName(s) {
@@ -1720,14 +1646,13 @@
       const stats = computeMonthlyStatsForStudent(student, ym);
       const monthBn = formatBengaliMonthYear(ym);
       const hocaName = grp && grp.leader ? grp.leader : "Hoca";
-      const bengaliName = transliterateToBengali(student.name);
 
       return [
         `*ঝিনাইদহ ফারুকিয়া*`,
         `*হিফজ বিভাগ*`,
         `মাসিক পড়া মূল্যায়ন প্রতিবেদন ${monthBn}`,
         ``,
-        `শিক্ষার্থীর নাম: *${bengaliName}*`,
+        `শিক্ষার্থীর নাম: *${student.name}*`,
         ``,
         `*মোট কার্যদিবস: ${toBengaliDigits(stats.totalWorkDays)} দিন*`,
         `*নিয়মিত পড়া দিয়েছে: ${toBengaliDigits(stats.verdi)} দিন*`,
@@ -1778,9 +1703,9 @@
             <span class="juz-tur-pill">${st.waPhone ? `WA: ${st.waPhone}` : "WA No Yok"}</span>
           </div>
           <div class="rapor-stats-row">
-            <div class="rapor-stat-chip"><span>✅ Verdi:</span> <span>${stStats.verdi}</span></div>
-            <div class="rapor-stat-chip"><span>❌ Vermedi:</span> <span>${stStats.vermedi}</span></div>
-            <div class="rapor-stat-chip"><span>📌 Hususi:</span> <span>${stStats.hususi}</span></div>
+            <div class="rapor-stat-chip">✅ Verdi: ${stStats.verdi}</div>
+            <div class="rapor-stat-chip">❌ Vermedi: ${stStats.vermedi}</div>
+            <div class="rapor-stat-chip">📌 Hususi Durum: ${stStats.hususi}</div>
           </div>
           <div class="rapor-actions-row">
             <button type="button" class="st-btn open-rapor-btn">📄 Raporu Aç</button>
@@ -1970,7 +1895,7 @@
         div.className = "rank-item";
         div.innerHTML = `
           <span>📌 <strong>${gLabel}</strong> • ${tLabel} • ${h.start}${h.end && h.end !== h.start ? ` → ${h.end}` : ""} (${h.note || "-"})</span>
-          <button type="button" class="st-btn" style="padding:6px 10px; font-size:0.75rem; width:auto; margin-top:6px;">Sil</button>
+          <button type="button" class="st-btn">Sil</button>
         `;
         div.querySelector("button").addEventListener("click", () => {
           holidays.splice(i, 1);
