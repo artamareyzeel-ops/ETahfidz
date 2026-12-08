@@ -6,21 +6,21 @@
   <title>ETahfidz / SMART / HAFİZLİK</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-cream: #f7f3eb;
+      --bg-cream: #f6f1e7;
       --card: #fffdf9;
-      --emerald: #0b4f44;
+      --emerald: #0c5246;
       --emerald-deep: #06352d;
-      --emerald-light: #136f60;
+      --emerald-light: #167565;
       --gold: #c6973f;
-      --gold-light: #e7cf9b;
-      --gold-soft: #fbf5e8;
+      --gold-light: #e8d2a2;
+      --gold-soft: #fbf5e7;
       --text: #1c2421;
-      --muted: #646e69;
-      --border: #e3d8c3;
-      --radius-card: 18px;
+      --muted: #626d68;
+      --border: #e3d7c1;
+      --radius-card: 20px;
       --success-bg: #dcfce7;
       --success-tx: #14532d;
       --danger-bg: #fee2e2;
@@ -36,39 +36,39 @@
     }
 
     body[data-theme="gece"] {
-      --bg-cream: #0e1a18;
-      --card: #152522;
-      --emerald: #136f60;
-      --emerald-deep: #092c26;
-      --emerald-light: #1a8775;
-      --gold: #d4a64a;
-      --gold-light: #ebd39d;
-      --gold-soft: #1d322e;
-      --text: #f3efe6;
-      --muted: #a6b5b0;
-      --border: #28423d;
+      --bg-cream: #0c1816;
+      --card: #132320;
+      --emerald: #137363;
+      --emerald-deep: #082923;
+      --emerald-light: #1b8c79;
+      --gold: #d6a74b;
+      --gold-light: #ebd4a0;
+      --gold-soft: #1b302c;
+      --text: #f4f0e7;
+      --muted: #a3b3ae;
+      --border: #26403b;
     }
 
     body[data-theme="gul"] {
-      --bg-cream: #fbf4f5;
+      --bg-cream: #fbf3f4;
       --card: #fffcfd;
-      --emerald: #6e1d36;
-      --emerald-deep: #460f20;
-      --emerald-light: #8d2948;
-      --gold: #c88a4b;
-      --gold-light: #edd0b0;
-      --gold-soft: #fdf4f5;
+      --emerald: #6f1d36;
+      --emerald-deep: #460e20;
+      --emerald-light: #8f2a49;
+      --gold: #c98b4c;
+      --gold-light: #edd1b2;
+      --gold-soft: #fdf3f4;
       --text: #26161c;
       --muted: #785d66;
-      --border: #ecd6dc;
+      --border: #ecd5dc;
     }
 
     body[data-corner="yumusak"] {
-      --radius-card: 26px;
+      --radius-card: 28px;
     }
 
     body[data-corner="keskin"] {
-      --radius-card: 10px;
+      --radius-card: 11px;
     }
 
     * {
@@ -80,9 +80,13 @@
 
     body {
       background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(198, 151, 63, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(12, 82, 70, 0.09), transparent 40%),
+        url("data:image/svg+xml,%3Csvg width='68' height='68' viewBox='0 0 68 68' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c6973f' stroke-opacity='0.13' stroke-width='1'%3E%3Cpolygon points='34,4 42,26 64,34 42,42 34,64 26,42 4,34 26,26'/%3E%3Ccircle cx='34' cy='34' r='11'/%3E%3C/g%3E%3C/svg%3E");
       color: var(--text);
       min-height: 100vh;
-      padding: 14px;
+      padding: 15px;
       overflow-x: hidden;
     }
 
@@ -93,15 +97,36 @@
 
     .hidden { display: none !important; }
 
-    /* ================= LIGHTWEIGHT ANIMATIONS ================= */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* ================= AESTHETIC KEYFRAMES & PAGE TRANSITIONS ================= */
+    @keyframes pageEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(2deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 8px 22px rgba(6, 53, 45, 0.08); }
+      50% { box-shadow: 0 12px 28px rgba(198, 151, 63, 0.22); }
+    }
+
+    @keyframes sheenSweep {
+      0% { transform: translateX(-140%) skewX(-20deg); }
+      65%, 100% { transform: translateX(260%) skewX(-20deg); }
     }
 
     @keyframes prayBounce {
       0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-6px) scale(1.06); }
+      50% { transform: translateY(-6px) scale(1.07); }
     }
 
     @keyframes shakeError {
@@ -114,7 +139,15 @@
       to { transform: rotate(360deg); }
     }
 
-    .anim-show { animation: fadeUp 0.24s ease-out both; }
+    .page-transition {
+      animation: pageEnter 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .anim-float {
+      display: inline-block;
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
     .anim-shake { animation: shakeError 0.32s ease; }
 
     body.no-anim *, body.no-anim *::before, body.no-anim *::after {
@@ -136,7 +169,8 @@
     .blessing-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(6, 53, 45, 0.65);
+      background: rgba(6, 53, 45, 0.66);
+      backdrop-filter: blur(3px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -145,19 +179,19 @@
     }
 
     .blessing-card {
-      background: var(--card);
+      background: linear-gradient(155deg, var(--card), var(--gold-soft));
       border: 2.5px solid var(--gold);
       border-radius: var(--radius-card);
-      padding: 28px 24px;
+      padding: 30px 24px;
       max-width: 340px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.28);
-      animation: fadeUp 0.25s ease-out both;
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.32);
+      animation: pageEnter 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .blessing-person {
-      font-size: 3.1rem;
+      font-size: 3.2rem;
       line-height: 1.15;
       display: inline-block;
       animation: prayBounce 1.1s ease-in-out infinite;
@@ -165,14 +199,14 @@
     }
 
     .blessing-flowers {
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       letter-spacing: 5px;
       margin-bottom: 6px;
     }
 
     .blessing-title {
       font-family: var(--font-display);
-      font-size: 1.95rem;
+      font-size: 2rem;
       font-weight: 700;
       color: var(--emerald-deep);
       line-height: 1.15;
@@ -197,17 +231,18 @@
     .pin-card {
       background: var(--card);
       border: 2px solid var(--gold);
-      border-radius: var(--radius-card);
-      padding: 32px 24px;
+      border-radius: calc(var(--radius-card) + 18px) calc(var(--radius-card) + 18px) var(--radius-card) var(--radius-card);
+      padding: 34px 24px 28px;
       width: 100%;
-      max-width: 380px;
+      max-width: 385px;
       text-align: center;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 18px 36px rgba(6, 53, 45, 0.14), inset 0 0 0 4px var(--gold-soft);
+      animation: pageEnter 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .pin-card h1 {
       font-family: var(--font-display);
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       font-weight: 700;
       color: var(--emerald-deep);
       margin-bottom: 6px;
@@ -235,16 +270,32 @@
 
     /* ================= TOP HEADER ================= */
     .header {
-      background: linear-gradient(140deg, var(--emerald-deep), var(--emerald));
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--emerald-deep) 0%, var(--emerald) 55%, var(--emerald-light) 100%);
       color: #fffdf7;
       border: 1.5px solid var(--gold);
       border-radius: var(--radius-card);
-      padding: 15px 18px;
-      margin-bottom: 12px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(6, 53, 45, 0.18);
+    }
+
+    .header::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(232, 210, 162, 0.18), transparent);
+      animation: sheenSweep 5.5s ease-in-out infinite;
+      pointer-events: none;
     }
 
     .header-top {
+      position: relative;
+      z-index: 2;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -254,16 +305,17 @@
 
     .brand-title {
       font-family: var(--font-display);
-      font-size: 1.38rem;
+      font-size: 1.42rem;
       font-weight: 700;
       line-height: 1.1;
+      letter-spacing: 0.2px;
     }
 
     .brand-date {
       font-size: 0.8rem;
       color: var(--gold-light);
       font-weight: 600;
-      margin-top: 3px;
+      margin-top: 4px;
     }
 
     .top-actions {
@@ -274,46 +326,55 @@
     }
 
     .mini-btn {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid var(--gold-light);
+      background: rgba(255, 253, 247, 0.14);
+      border: 1px solid rgba(232, 210, 162, 0.7);
       color: #fffdf7;
-      border-radius: 10px;
-      padding: 6px 10px;
+      border-radius: 11px;
+      padding: 6px 11px;
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
+      transition: transform 0.16s ease, background 0.18s ease;
     }
 
-    /* ================= ANA SAYFA (2 MAIN MENUS + GÜNÜN SÖZÜ) ================= */
+    .mini-btn:hover {
+      background: rgba(255, 253, 247, 0.24);
+      transform: translateY(-1px);
+    }
+
+    /* ================= ANA SAYFA (AESTHETIC LANDING VIEW) ================= */
     .home-card {
       background: var(--card);
       border: 1.5px solid var(--gold-light);
       border-radius: var(--radius-card);
-      padding: 16px;
-      margin-bottom: 12px;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 26px rgba(6, 53, 45, 0.08);
+      animation: pulseGlow 4.5s ease-in-out infinite;
     }
 
     .mutiara-box {
-      background: var(--gold-soft);
+      position: relative;
+      background: linear-gradient(145deg, var(--gold-soft), var(--card));
+      border: 1px solid var(--gold-light);
       border-left: 4px solid var(--gold);
-      border-radius: 12px;
-      padding: 11px 13px;
-      margin-bottom: 14px;
+      border-radius: calc(var(--radius-card) - 4px);
+      padding: 13px 15px;
+      margin-bottom: 16px;
     }
 
     .mutiara-label {
       font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.7px;
       color: var(--emerald);
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
     .mutiara-text {
       font-family: var(--font-display);
-      font-size: 1.18rem;
+      font-size: 1.24rem;
       font-weight: 700;
       font-style: italic;
       color: var(--emerald-deep);
@@ -327,93 +388,130 @@
     }
 
     .main-menu-btn {
+      position: relative;
+      overflow: hidden;
       border: 1.5px solid var(--gold);
       border-radius: var(--radius-card);
-      padding: 18px 14px;
-      background: linear-gradient(150deg, var(--card), var(--gold-soft));
+      padding: 22px 14px;
+      background: linear-gradient(155deg, var(--card) 0%, var(--gold-soft) 100%);
       color: var(--emerald-deep);
       cursor: pointer;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       font-weight: 700;
+      box-shadow: 0 6px 16px rgba(6, 53, 45, 0.06);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
 
-    .main-menu-btn.active {
+    .main-menu-btn:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 14px 26px rgba(6, 53, 45, 0.15);
       background: linear-gradient(145deg, var(--emerald-deep), var(--emerald));
       color: #fffdf7;
     }
 
+    .main-menu-btn:active {
+      transform: scale(0.98);
+    }
+
     .main-menu-icon {
-      font-size: 1.65rem;
+      font-size: 1.85rem;
     }
 
     .main-menu-name {
       font-family: var(--font-display);
-      font-size: 1.32rem;
+      font-size: 1.38rem;
       font-weight: 700;
-      line-height: 1.1;
+      line-height: 1.12;
+      letter-spacing: 0.2px;
     }
 
-    /* ================= STEP PANEL ================= */
-    .step-panel {
+    /* ================= FULL SUB-PAGES ================= */
+    .subpage-shell {
       background: var(--card);
       border: 1.5px solid var(--gold-light);
       border-radius: var(--radius-card);
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 26px rgba(6, 53, 45, 0.08);
     }
 
-    .step-head {
+    .subpage-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
       border-bottom: 1px dashed var(--border);
     }
 
-    .step-title {
+    .subpage-title {
       font-family: var(--font-display);
-      font-size: 1.28rem;
+      font-size: 1.38rem;
       font-weight: 700;
       color: var(--emerald-deep);
+    }
+
+    .back-btn {
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      color: var(--emerald-deep);
+      border-radius: 11px;
+      padding: 7px 13px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.18s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--emerald);
+      color: #fffdf7;
+      transform: translateX(-2px);
     }
 
     .group-pick-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .group-pick-btn {
       border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      background: var(--gold-soft);
+      border-radius: calc(var(--radius-card) - 4px);
+      padding: 13px;
+      background: linear-gradient(150deg, var(--card), var(--gold-soft));
       color: var(--emerald-deep);
       text-align: left;
       cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .group-pick-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 8px 18px rgba(6, 53, 45, 0.1);
     }
 
     .group-pick-btn.picked {
       background: linear-gradient(145deg, var(--emerald-deep), var(--emerald));
       border-color: var(--gold);
       color: #fffdf7;
+      box-shadow: 0 10px 22px rgba(6, 53, 45, 0.2);
     }
 
     .group-pick-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 1.25rem;
-      margin-bottom: 3px;
+      font-size: 1.3rem;
+      margin-bottom: 4px;
     }
 
     .group-pick-count {
@@ -427,13 +525,13 @@
 
     .group-pick-title {
       font-family: var(--font-display);
-      font-size: 1.18rem;
+      font-size: 1.22rem;
       font-weight: 700;
     }
 
     .group-pick-hoca {
-      font-size: 0.76rem;
-      opacity: 0.86;
+      font-size: 0.78rem;
+      opacity: 0.88;
       font-weight: 600;
       margin-top: 2px;
     }
@@ -442,7 +540,7 @@
     .controls-bar {
       background: var(--gold-soft);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 13px;
       padding: 10px 12px;
       margin-bottom: 12px;
       display: flex;
@@ -483,11 +581,17 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-left: 4px solid var(--gold);
-      border-radius: 14px;
-      padding: 11px 13px;
+      border-radius: calc(var(--radius-card) - 4px);
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
       gap: 8px;
+      box-shadow: 0 4px 12px rgba(6, 53, 45, 0.04);
+      transition: transform 0.16s ease;
+    }
+
+    .student-card:hover {
+      transform: translateY(-1px);
     }
 
     .student-top {
@@ -501,7 +605,7 @@
     .student-name {
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: 1.2rem;
+      font-size: 1.24rem;
       color: var(--emerald-deep);
     }
 
@@ -530,8 +634,10 @@
       font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
+      transition: transform 0.14s ease, background 0.16s ease;
     }
 
+    .st-btn:active { transform: scale(0.97); }
     .st-btn.active-setor { background: var(--success-bg); color: var(--success-tx); border-color: #4ade80; }
     .st-btn.active-vermeyen { background: var(--danger-bg); color: var(--danger-tx); border-color: #f87171; }
     .st-btn.active-izin { background: var(--warn-bg); color: var(--warn-tx); border-color: #fbbf24; }
@@ -569,8 +675,11 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
+      transition: transform 0.15s ease, opacity 0.16s ease;
     }
 
+    .btn:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
     .btn:disabled { opacity: 0.65; cursor: not-allowed; }
 
     .btn-primary {
@@ -593,7 +702,7 @@
 
     .wa-preview-title {
       font-family: var(--font-display);
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       font-weight: 700;
       color: var(--emerald-deep);
       margin-bottom: 6px;
@@ -615,9 +724,9 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 10px 0;
+      padding: 11px 0;
       border-bottom: 1px dashed var(--border);
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 700;
     }
 
@@ -636,6 +745,7 @@
       font-size: 0.84rem;
       font-weight: 700;
       z-index: 999;
+      animation: pageEnter 0.22s ease-out both;
     }
 
     .error-msg {
@@ -671,7 +781,8 @@
 
   <!-- PIN LOGIN -->
   <div id="pinScreen" class="pin-screen">
-    <div id="pinCard" class="pin-card anim-show">
+    <div id="pinCard" class="pin-card">
+      <div class="anim-float" style="font-size:1.5rem; margin-bottom:6px; color:var(--gold);">۞ ☪ ۞</div>
       <h1>ETahfidz / SMART / HAFİZLİK</h1>
       <p>Devam etmek için PIN kodunu girin</p>
       <input type="password" id="pinInput" class="pin-input" maxlength="8" inputmode="numeric" placeholder="••••••" />
@@ -696,8 +807,8 @@
       </div>
     </header>
 
-    <!-- ANA SAYFA: GÜNÜN SÖZÜ + 2 ANA MENÜ -->
-    <section class="home-card" aria-label="Ana Sayfa">
+    <!-- PAGE 0: ANA SAYFA -->
+    <section id="pageHome" class="home-card page-transition" aria-label="Ana Sayfa">
       <div class="mutiara-box">
         <div class="mutiara-label">✨ Günün Sözü</div>
         <div id="mutiaraDisplay" class="mutiara-text">"Kur'an kalbin nurudur; her gün bir yaprak bile olsa onunla diril."</div>
@@ -705,27 +816,27 @@
 
       <div class="two-menus">
         <button id="menuGunlukBtn" class="main-menu-btn" type="button">
-          <span class="main-menu-icon">📖</span>
+          <span class="main-menu-icon anim-float">📖</span>
           <span class="main-menu-name">Günlük Ders Verme</span>
         </button>
 
         <button id="menuTalebeBtn" class="main-menu-btn" type="button">
-          <span class="main-menu-icon">👥</span>
+          <span class="main-menu-icon anim-float" style="animation-delay:0.5s;">👥</span>
           <span class="main-menu-name">Talebe Verileri</span>
         </button>
       </div>
     </section>
 
-    <!-- PANEL 1: GÜNLÜK DERS VERME (GRUP SEÇİMİ -> SANTRİ LİSTESİ) -->
-    <section id="panelGunluk" class="step-panel hidden anim-show">
-      <div class="step-head">
-        <span class="step-title">📖 Günlük Ders Verme — Grup Seçin</span>
-        <button id="closeGunlukBtn" class="mini-btn" style="color:var(--emerald-deep); background:var(--gold-soft); border-color:var(--gold);" type="button">Kapat</button>
+    <!-- PAGE 1: GÜNLÜK DERS VERME -->
+    <section id="pageGunluk" class="subpage-shell hidden" aria-label="Günlük Ders Verme">
+      <div class="subpage-head">
+        <span class="subpage-title">📖 Günlük Ders Verme</span>
+        <button id="backFromGunlukBtn" class="back-btn" type="button">← Ana Sayfa</button>
       </div>
 
       <div id="gunlukGroupsGrid" class="group-pick-grid"></div>
 
-      <div id="gunlukSantriArea" class="hidden anim-show">
+      <div id="gunlukSantriArea" class="hidden page-transition">
         <div class="controls-bar">
           <div class="date-box">
             <label for="datePicker">📅 Tarih:</label>
@@ -748,16 +859,16 @@
       </div>
     </section>
 
-    <!-- PANEL 2: TALEBE VERİLERİ (GRUP SEÇİMİ -> HOCA, CÜZ & TUR) -->
-    <section id="panelTalebe" class="step-panel hidden anim-show">
-      <div class="step-head">
-        <span class="step-title">👥 Talebe Verileri — Grup Seçin</span>
-        <button id="closeTalebeBtn" class="mini-btn" style="color:var(--emerald-deep); background:var(--gold-soft); border-color:var(--gold);" type="button">Kapat</button>
+    <!-- PAGE 2: TALEBE VERİLERİ -->
+    <section id="pageTalebe" class="subpage-shell hidden" aria-label="Talebe Verileri">
+      <div class="subpage-head">
+        <span class="subpage-title">👥 Talebe Verileri</span>
+        <button id="backFromTalebeBtn" class="back-btn" type="button">← Ana Sayfa</button>
       </div>
 
       <div id="talebeGroupsGrid" class="group-pick-grid"></div>
 
-      <div id="talebeDetailArea" class="hidden anim-show">
+      <div id="talebeDetailArea" class="hidden page-transition">
         <div class="student-card" style="margin-bottom:12px;">
           <span class="field-lbl">Grup Hocası</span>
           <input type="text" id="talebeHocaInput" placeholder="Hoca adı" />
@@ -776,11 +887,11 @@
       </div>
     </section>
 
-    <!-- PANEL 3: YÖNETİCİ (PIN 9999: GRUP EKLEME & GÜNÜN SÖZÜ DÜZENLEME) -->
-    <section id="panelYonetici" class="step-panel hidden anim-show">
-      <div class="step-head">
-        <span class="step-title">🛡️ Yönetici Paneli</span>
-        <button id="closeYoneticiBtn" class="mini-btn" style="color:var(--emerald-deep); background:var(--gold-soft); border-color:var(--gold);" type="button">Kapat</button>
+    <!-- PAGE 3: YÖNETİCİ (PIN 9999) -->
+    <section id="pageYonetici" class="subpage-shell hidden" aria-label="Yönetici">
+      <div class="subpage-head">
+        <span class="subpage-title">🛡️ Yönetici</span>
+        <button id="backFromYoneticiBtn" class="back-btn" type="button">← Ana Sayfa</button>
       </div>
 
       <div id="yoneticiAuthBox">
@@ -791,14 +902,14 @@
         </div>
       </div>
 
-      <div id="yoneticiContentBox" class="hidden anim-show">
+      <div id="yoneticiContentBox" class="hidden page-transition">
         <div class="student-card" style="margin-bottom:12px;">
           <span class="field-lbl">✨ Günün Sözü (Ana Sayfa)</span>
           <textarea id="mutiaraEditInput" rows="2" placeholder="Günün sözünü yazın..."></textarea>
         </div>
 
         <div class="student-card" style="margin-bottom:12px;">
-          <span class="field-lbl">➕ Yeni Grup Ekle (Yönetici Yetkisi)</span>
+          <span class="field-lbl">➕ Yeni Grup Ekle</span>
           <div class="talebe-edit-row" style="grid-template-columns: 1fr 1fr 84px;">
             <div>
               <span class="field-lbl">Grup Adı</span>
@@ -826,16 +937,16 @@
         </div>
 
         <div class="action-bar" style="grid-template-columns:1fr; margin-bottom:0;">
-          <button id="saveYoneticiBtn" class="btn btn-primary" type="button">💾 Yönetici Değişikliklerini Kaydet</button>
+          <button id="saveYoneticiBtn" class="btn btn-primary" type="button">💾 Kaydet</button>
         </div>
       </div>
     </section>
 
-    <!-- PANEL 4: MİNİMALİST TASARIM AYARLARI -->
-    <section id="panelSettings" class="step-panel hidden anim-show">
-      <div class="step-head">
-        <span class="step-title">⚙️ Tasarım Ayarları</span>
-        <button id="closeSettingsBtn" class="mini-btn" style="color:var(--emerald-deep); background:var(--gold-soft); border-color:var(--gold);" type="button">Kapat</button>
+    <!-- PAGE 4: AYARLAR -->
+    <section id="pageSettings" class="subpage-shell hidden" aria-label="Ayarlar">
+      <div class="subpage-head">
+        <span class="subpage-title">⚙️ Ayarlar</span>
+        <button id="backFromSettingsBtn" class="back-btn" type="button">← Ana Sayfa</button>
       </div>
 
       <div class="setting-row">
@@ -857,10 +968,10 @@
       </div>
 
       <div class="setting-row">
-        <span>Mobil Performans (Animasyon)</span>
+        <span>Mobil Animasyon</span>
         <select id="setAnimSelect">
-          <option value="acik">Açık (Hafif)</option>
-          <option value="kapali">Kapalı (En Hızlı)</option>
+          <option value="acik">Açık</option>
+          <option value="kapali">Kapalı (Hızlı)</option>
         </select>
       </div>
     </section>
@@ -937,21 +1048,22 @@
     const mutiaraDisplay = document.getElementById("mutiaraDisplay");
     const mutiaraEditInput = document.getElementById("mutiaraEditInput");
 
+    const pageHome = document.getElementById("pageHome");
+    const pageGunluk = document.getElementById("pageGunluk");
+    const pageTalebe = document.getElementById("pageTalebe");
+    const pageYonetici = document.getElementById("pageYonetici");
+    const pageSettings = document.getElementById("pageSettings");
+
     const menuGunlukBtn = document.getElementById("menuGunlukBtn");
     const menuTalebeBtn = document.getElementById("menuTalebeBtn");
     const openYoneticiBtn = document.getElementById("openYoneticiBtn");
     const openSettingsBtn = document.getElementById("openSettingsBtn");
     const logoutBtn = document.getElementById("logoutBtn");
 
-    const panelGunluk = document.getElementById("panelGunluk");
-    const panelTalebe = document.getElementById("panelTalebe");
-    const panelYonetici = document.getElementById("panelYonetici");
-    const panelSettings = document.getElementById("panelSettings");
-
-    const closeGunlukBtn = document.getElementById("closeGunlukBtn");
-    const closeTalebeBtn = document.getElementById("closeTalebeBtn");
-    const closeYoneticiBtn = document.getElementById("closeYoneticiBtn");
-    const closeSettingsBtn = document.getElementById("closeSettingsBtn");
+    const backFromGunlukBtn = document.getElementById("backFromGunlukBtn");
+    const backFromTalebeBtn = document.getElementById("backFromTalebeBtn");
+    const backFromYoneticiBtn = document.getElementById("backFromYoneticiBtn");
+    const backFromSettingsBtn = document.getElementById("backFromSettingsBtn");
 
     const gunlukGroupsGrid = document.getElementById("gunlukGroupsGrid");
     const gunlukSantriArea = document.getElementById("gunlukSantriArea");
@@ -994,6 +1106,18 @@
       const parts = isoStr.split("-").map(Number);
       const dt = new Date(parts[0], parts[1] - 1, parts[2]);
       return `${DAYS_TR[dt.getDay()]} ${dt.getDate()} ${MONTHS_TR[dt.getMonth()]} ${dt.getFullYear()}`;
+    }
+
+    function navigateTo(targetPage) {
+      const pages = [pageHome, pageGunluk, pageTalebe, pageYonetici, pageSettings];
+      pages.forEach((p) => {
+        p.classList.add("hidden");
+        p.classList.remove("page-transition");
+      });
+      targetPage.classList.remove("hidden");
+      void targetPage.offsetWidth;
+      targetPage.classList.add("page-transition");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function showToast(msg) {
@@ -1298,45 +1422,31 @@
       });
     }
 
-    function openOnlyPanel(panel) {
-      [panelGunluk, panelTalebe, panelYonetici, panelSettings].forEach((p) => {
-        if (p === panel) p.classList.remove("hidden");
-        else p.classList.add("hidden");
-      });
-      menuGunlukBtn.classList.toggle("active", panel === panelGunluk);
-      menuTalebeBtn.classList.toggle("active", panel === panelTalebe);
-    }
-
+    /* ================= PAGE NAVIGATION ================= */
     menuGunlukBtn.addEventListener("click", () => {
-      const opening = panelGunluk.classList.contains("hidden");
-      openOnlyPanel(opening ? panelGunluk : null);
       renderGroupCards();
+      navigateTo(pageGunluk);
     });
 
     menuTalebeBtn.addEventListener("click", () => {
-      const opening = panelTalebe.classList.contains("hidden");
-      openOnlyPanel(opening ? panelTalebe : null);
       renderGroupCards();
+      navigateTo(pageTalebe);
     });
 
     openYoneticiBtn.addEventListener("click", () => {
-      const opening = panelYonetici.classList.contains("hidden");
-      openOnlyPanel(opening ? panelYonetici : null);
-      if (opening) {
-        yoneticiAuthBox.classList.toggle("hidden", yoneticiUnlocked);
-        yoneticiContentBox.classList.toggle("hidden", !yoneticiUnlocked);
-      }
+      yoneticiAuthBox.classList.toggle("hidden", yoneticiUnlocked);
+      yoneticiContentBox.classList.toggle("hidden", !yoneticiUnlocked);
+      navigateTo(pageYonetici);
     });
 
     openSettingsBtn.addEventListener("click", () => {
-      const opening = panelSettings.classList.contains("hidden");
-      openOnlyPanel(opening ? panelSettings : null);
+      navigateTo(pageSettings);
     });
 
-    closeGunlukBtn.addEventListener("click", () => openOnlyPanel(null));
-    closeTalebeBtn.addEventListener("click", () => openOnlyPanel(null));
-    closeYoneticiBtn.addEventListener("click", () => openOnlyPanel(null));
-    closeSettingsBtn.addEventListener("click", () => openOnlyPanel(null));
+    backFromGunlukBtn.addEventListener("click", () => navigateTo(pageHome));
+    backFromTalebeBtn.addEventListener("click", () => navigateTo(pageHome));
+    backFromYoneticiBtn.addEventListener("click", () => navigateTo(pageHome));
+    backFromSettingsBtn.addEventListener("click", () => navigateTo(pageHome));
 
     yoneticiUnlockBtn.addEventListener("click", () => {
       if (yoneticiPinInput.value.trim() === YONETICI_PIN) {
@@ -1344,7 +1454,7 @@
         yoneticiPinInput.value = "";
         yoneticiAuthBox.classList.add("hidden");
         yoneticiContentBox.classList.remove("hidden");
-        showToast("Yönetici paneli açıldı");
+        showToast("Yönetici açıldı");
       } else {
         showToast("Hatalı Yönetici PIN kodu!");
         pinCard.classList.remove("anim-shake");
@@ -1413,9 +1523,9 @@
     saveYoneticiBtn.addEventListener("click", async () => {
       saveYoneticiBtn.disabled = true;
       try {
-        const söz = mutiaraEditInput.value.trim() || "Kur'an kalbin nurudur; her gün bir yaprak bile olsa onunla diril.";
-        localStorage.setItem(STORAGE_KEYS.mutiara, söz);
-        mutiaraDisplay.textContent = `"${söz}"`;
+        const soz = mutiaraEditInput.value.trim() || "Kur'an kalbin nurudur; her gün bir yaprak bile olsa onunla diril.";
+        localStorage.setItem(STORAGE_KEYS.mutiara, soz);
+        mutiaraDisplay.textContent = `"${soz}"`;
         await saveGroupsAndStudentsToServer();
         playAllahRaziOlsun();
       } catch (err) {
@@ -1531,6 +1641,7 @@
         sessionStorage.setItem("etahfidz_pin", currentPin);
         pinScreen.classList.add("hidden");
         appScreen.classList.remove("hidden");
+        navigateTo(pageHome);
       } catch (err) {
         pinError.textContent = err.message || "Hatalı PIN kodu!";
         pinError.classList.remove("hidden");
@@ -1565,6 +1676,7 @@
           await loadData(getTodayISO());
           pinScreen.classList.add("hidden");
           appScreen.classList.remove("hidden");
+          navigateTo(pageHome);
         } catch (_) {
           sessionStorage.removeItem("etahfidz_pin");
         }
