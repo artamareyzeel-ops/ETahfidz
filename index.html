@@ -1181,22 +1181,62 @@
 
     function buildDailyEntriesForDate(dateStr, serverDailyStatus) {
   const next = {};
+  
+  // Urutkan allLogs
+  const sortedLogs = [...allLogs].sort((a,b) => a.date.localeCompare(b.date));
+
   students.forEach((st) => {
-    // Cari apakah di tanggal ini sudah ada log sebelumnya
+    // Cari log pada tanggal ini
     const existingLog = allLogs.find(l => l.date === dateStr && String(l.studentId) === String(st.id));
     
-    // Jika ada log, pakai data log. Jika tidak, status KOSONG ("")
-    const srv = serverDailyStatus && serverDailyStatus[st.id];
     let finalStatus = "";
-    
-    if (existingLog) finalStatus = existingLog.status;
-    else if (srv && srv.status) finalStatus = srv.status;
+    let finalJuz = st.juz;
+    let finalTur = st.tur;
+
+    if (existingLog) {
+      finalStatus = existingLog.status;
+      finalJuz = existingLog.juz;
+      finalTur = existingLog.tur;
+    } else {
+      // Jika tidak ada log di tanggal ini, tebak Juz-nya!
+      // Cari log pertama SETELAH tanggal ini
+      const nextLog = sortedLogs.find(l => l.date > dateStr && String(l.studentId) === String(st.id));
+      
+      if (nextLog) {
+        // Karena kita punya log setelahnya (misal tgl 9 Juz 7 Setor),
+        // maka tgl 8 (jika setor) Juz 6.
+        // Mundur 1 Juz untuk setiap log SETOR di depannya? 
+        // Lebih aman: tgl 9 Juz 7, maka tgl 8 Juz 6.
+        let guessJuz = nextLog.juz;
+        if (nextLog.status === "Setor") guessJuz -= 1; // Jika besoknya Setor, hari ini Juz 1 lebih rendah
+        // Jika nextLog bukan Setor, Juz tgl 8 sama dengan tgl 9.
+        
+        // Tapi ini belum tentu benar jika jaraknya beberapa hari. 
+        // Cara paling akurat: Cari log terakhir SEBELUM tanggal ini.
+        const prevLog = [...sortedLogs].reverse().find(l => l.date < dateStr && String(l.studentId) === String(st.id));
+        if (prevLog) {
+           let guessFromPrev = prevLog.juz;
+           if (prevLog.status === "Setor") guessFromPrev += 1; // Jika kmrn setor, hari ini naik 1
+           finalJuz = guessFromPrev;
+        } else {
+           finalJuz = Math.max(1, guessJuz);
+        }
+      } else {
+        // Jika tidak ada log setelahnya, cari log sebelum nya
+        const prevLog = [...sortedLogs].reverse().find(l => l.date < dateStr && String(l.studentId) === String(st.id));
+        if (prevLog) {
+           finalJuz = prevLog.juz;
+           if (prevLog.status === "Setor") finalJuz += 1;
+        } else {
+           finalJuz = st.juz; // Default master
+        }
+      }
+    }
 
     next[st.id] = {
       status: finalStatus, 
-      // Jika ada log, pakai Juz saat itu. Jika tidak, pakai Juz terbaru dari Master Data siswa
-      juz: existingLog ? existingLog.juz : (Number(st.juz) || 1),
-      tur: existingLog ? existingLog.tur : (Number(st.tur) || 1)
+      juz: finalJuz,
+      tur: finalTur
     };
   });
 
@@ -1395,7 +1435,7 @@
           const top = document.createElement("div");
           top.className = "student-top";
           const tagExtra = isControl ? " • 3 Aylık Kontrolü (İzin)" : (sched ? ` • ${sched.note || "Tatil"}` : "");
-          top.innerHTML = `<span class="student-name">${idx + 1}. ${st.name}</span><span class="juz-tur-pill">Cüz ${st.juz || 1} • Tur ${st.tur || 1}${tagExtra}</span>`;
+          const entry = dailyEntries[st.id] || { juz: st.juz, tur: st.tur }; top.innerHTML = `<span class="student-name">${idx + 1}. ${st.name}</span><span class="juz-tur-pill">Cüz ${entry.juz} • Tur ${entry.tur}${tagExtra}</span>`;
 
           const grpRow = document.createElement("div");
           grpRow.className = "status-group";
