@@ -1253,7 +1253,7 @@
       return missing;
     }
 
-    function renderMissingStudentsHome() {
+        function renderMissingStudentsHome() {
       const box = document.getElementById("missingStudentsBox");
       if (!box) return;
       
@@ -1272,14 +1272,20 @@
       } 
       else if (currentHomeFilter === "buhafta") {
         const today = new Date();
+        today.setHours(0,0,0,0); // Reset jam ke 00:00 agar akurat
         const dayOfWeek = today.getDay();
         const diffToMonday = (dayOfWeek === 0 ? -6 : 1 - dayOfWeek);
         const monday = new Date(today);
         monday.setDate(today.getDate() + diffToMonday);
         
-        for (let i = 0; i < 6; i++) {
+        for (let i = 0; i < 6; i++) { // Senin (0) s/d Sabtu (5)
           const d = new Date(monday);
           d.setDate(monday.getDate() + i);
+          d.setHours(0,0,0,0);
+
+          // ⛔ STOP: Jangan hitung hari esok / masa depan!
+          if (d > today) break; 
+          
           const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
           
           if (isHolidayISO(iso)) continue;
@@ -1317,7 +1323,6 @@
         `;
       }
     }
-
     document.getElementById("filterBtnBugun").addEventListener("click", (e) => {
       currentHomeFilter = "bugun";
       document.getElementById("filterBtnBugun").classList.add("active");
