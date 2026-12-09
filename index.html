@@ -1110,39 +1110,32 @@
 
     // === APPLY SERVER PAYLOAD (login / getInitialData) ===
     function applyServerPayload(data, targetDate, opts = {}) {
-      if (Array.isArray(data.groups) && data.groups.length) {
-        groups = data.groups.map((g, idx) => ({
-          id: String(g.id || `Grup ${idx + 1}`).trim(),
-          title: String(g.title || g.id || `Grup ${idx + 1}`).trim(),
-          leader: String(g.leader || `Hoca ${idx + 1}`).trim(),
-          flower: String(g.flower || EMOJI.flowers[idx % EMOJI.flowers.length]).trim()
-        }));
-      }
+  if (Array.isArray(data.groups) && data.groups.length) {
+    groups = data.groups.map((g, idx) => ({
+      id: String(g.id || `Grup ${idx + 1}`).trim(),
+      title: String(g.title || g.id || `Grup ${idx + 1}`).trim(),
+      leader: String(g.leader || `Hoca ${idx + 1}`).trim(),
+      flower: String(g.flower || EMOJI.flowers[idx % EMOJI.flowers.length]).trim()
+    }));
+  }
 
-      students = (data.students || []).map((st) => ({
-        ...st,
-        group: String(st.group || groups[0].id).trim(),
-        waPhone: String(st.waPhone || st.phone || st.veliPhone || "").trim()
-      }));
-      if (Array.isArray(data.holidays)) holidays = data.holidays;
-      if (Array.isArray(data.logs)) allLogs = data.logs;
-      if (Array.isArray(data.monthlyHistory)) monthlyHistory = data.monthlyHistory;
-      if (Array.isArray(data.manualMonthlyStats)) manualMonthlyStats = data.manualMonthlyStats;
+  students = (data.students || []).map((st) => ({
+    ...st,
+    group: String(st.group || groups[0].id).trim(),
+    waPhone: String(st.waPhone || st.phone || st.veliPhone || "").trim()
+  }));
+  if (Array.isArray(data.holidays)) holidays = data.holidays;
+  if (Array.isArray(data.logs)) allLogs = data.logs; // <--- Terima log dari login
+  if (Array.isArray(data.monthlyHistory)) monthlyHistory = data.monthlyHistory;
+  if (Array.isArray(data.manualMonthlyStats)) manualMonthlyStats = data.manualMonthlyStats;
 
-      syncGroups();
+  syncGroups();
+  if (!opts.skipDailyRebuild) buildDailyEntriesForDate(targetDate, data.dailyStatus || null);
 
-      if (!opts.skipDailyRebuild) {
-        buildDailyEntriesForDate(targetDate, data.dailyStatus || null);
-      }
-
-      // Invalidate cache statistik karena data bisa berubah
-      _statsCache.clear();
-      _missingCache.clear();
-      historyLoaded = false;
-
-      // ❌ TIDAK render apa-apa — lazy render saat halaman dibuka
-    }
-
+  _statsCache.clear();
+  _missingCache.clear();
+  historyLoaded = false;
+}
     // === APPLY SAVE PAYLOAD (save attendance / save students) ===
     function applySavePayload(data, dateStr, records, groupId) {
       if (Array.isArray(data.groups) && data.groups.length) {
@@ -1208,30 +1201,29 @@
       dailyEntries = next;
     }
 
-    async function loadData(dateStr, forceServer = false) {
-      const cleanUrl = (SCRIPT_URL || "").trim();
-      if (!cleanUrl || cleanUrl.startsWith("BURAYA_")) throw new Error("Sunucu adresi ayarlanmamış.");
+   async function loadData(dateStr, forceServer = false) {
+  const cleanUrl = (SCRIPT_URL || "").trim();
+  if (!cleanUrl || cleanUrl.startsWith("BURAYA_")) throw new Error("Sunucu adresi ayarlanmamış.");
 
-      currentDate = dateStr;
-      datePicker.value = currentDate;
-      turkishDateDisplay.textContent = formatTurkishDate(currentDate);
+  currentDate = dateStr;
+  datePicker.value = currentDate;
+  turkishDateDisplay.textContent = formatTurkishDate(currentDate);
 
-      if (hasFetchedInitialData && !forceServer) {
-        const hasLogs = allLogs.some(l => l.date === currentDate);
-        if (hasLogs || historyLoaded) {
-          buildDailyEntriesForDate(currentDate, null);
-          return;
-        }
-      }
+  // KUNCI: Jika masih di bulan yang sama, TIDAK PERLU ke server!
+  const todayMonth = getTodayISO().slice(0, 7);
+  if (!forceServer && hasFetchedInitialData && currentDate.slice(0, 7) === todayMonth) {
+    buildDailyEntriesForDate(currentDate, null);
+    return;
+  }
 
-      const url = `${cleanUrl}?action=getLoginData&pin=${encodeURIComponent(currentPin)}&date=${encodeURIComponent(currentDate)}`;
-      const res = await fetchWithTimeout(url, {}, 10000);
-      const data = await parseSafeJson(res);
-      if (!data.ok) throw new Error(data.error || "Hatalı PIN kodu!");
+  const url = `${cleanUrl}?action=getLoginData&pin=${encodeURIComponent(currentPin)}&date=${encodeURIComponent(currentDate)}`;
+  const res = await fetchWithTimeout(url, {}, 10000);
+  const data = await parseSafeJson(res);
+  if (!data.ok) throw new Error(data.error || "Hatalı PIN kodu!");
 
-      hasFetchedInitialData = true;
-      applyServerPayload(data, currentDate);
-    }
+  hasFetchedInitialData = true;
+  applyServerPayload(data, currentDate);
+}
 
     // === LAZY LOAD HISTORY (dipanggil saat buka Rapor/Dashboard) ===
     async function loadHistoryIfNeeded() {
@@ -1259,11 +1251,10 @@
   }
 }
 
-    function getMissingDatesForGroup(groupId, ym) {
+  function getMissingDatesForGroup(groupId, ym) {
   const cacheKey = `${groupId}__${ym}__${allLogs.length}__${holidays.length}`;
   if (_missingCache.has(cacheKey)) return _missingCache.get(cacheKey);
 
-  // Hanya bisa cek bulan berjalan (log yang dikirim server cuma 1 bulan)
   const todayMonth = getTodayISO().slice(0, 7);
   if (ym !== todayMonth) {
     _missingCache.set(cacheKey, []);
