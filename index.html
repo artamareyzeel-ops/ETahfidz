@@ -6,16 +6,22 @@
   <title>Jhenaidah Farukiye</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Hind+Siliguri:wght@400;600&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Hind+Siliguri:wght@400;600&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"
+        media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Hind+Siliguri:wght@400;600&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
+  </noscript>
   <style>
     :root {
-      /* Palet Warna Utsmani */
-      --bg-cream: #f4ecd8; /* Warna kertas kuno */
+      --bg-cream: #f4ecd8;
       --card: #fdfbf7;
-      --emerald: #0a4a3f; /* Hijau Zamrud Utsmani */
+      --emerald: #0a4a3f;
       --emerald-deep: #042b24;
       --emerald-light: #146c5c;
-      --gold: #c69c3f; /* Emas Tua */
+      --gold: #c69c3f;
       --gold-light: #e8d2a2;
       --gold-soft: #f9f2e2;
       --text: #1c2421;
@@ -37,7 +43,6 @@
       --font-bn: "Hind Siliguri", sans-serif;
     }
 
-    /* Tema Gelap Turki */
     body[data-theme="gece"] {
       --bg-cream: #0a1210;
       --card: #111d1a;
@@ -52,7 +57,6 @@
       --border: #263d37;
     }
 
-    /* Tema Gül (Rose) */
     body[data-theme="gul"] {
       --bg-cream: #fbf0f2;
       --card: #fffcfd;
@@ -68,20 +72,13 @@
     }
 
     body[data-corner="yumusak"] { --radius-card: 22px; }
-    body[data-corner="keskin"] { --radius-card: 4px; } /* Kotak khas Turki */
+    body[data-corner="keskin"] { --radius-card: 4px; }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: var(--font-body);
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-body); }
 
-    /* BACKGROUND ORNAMEN ISLAMI */
     body {
       background-color: var(--bg-cream);
-      background-image: 
-        /* Ornamen geometris bintang 8 (Khas Utsmani) */
+      background-image:
         url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c69c3f' stroke-opacity='0.12' stroke-width='1.5'%3E%3Cpath d='M30 0l30 30-30 30L0 30z'/%3E%3Cpath d='M30 8l22 22-22 22-22-22z'/%3E%3Ccircle cx='30' cy='30' r='8'/%3E%3C/g%3E%3C/svg%3E"),
         radial-gradient(circle at 50% 0%, rgba(198, 156, 63, 0.1), transparent 70%),
         radial-gradient(circle at 100% 100%, rgba(10, 74, 63, 0.08), transparent 60%);
@@ -95,28 +92,11 @@
     .container { max-width: 840px; margin: 0 auto; }
     .hidden { display: none !important; }
 
-    /* ANIMASI */
-    @keyframes pageEnter {
-      0% { opacity: 0; transform: translateY(12px) scale(0.98); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-3px); }
-    }
-    @keyframes sheenSweep {
-      0% { transform: translateX(-140%) skewX(-20deg); }
-      65%, 100% { transform: translateX(260%) skewX(-20deg); }
-    }
-    @keyframes prayBounce {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-6px) scale(1.07); }
-    }
-    @keyframes shakeError {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
-    }
+    @keyframes pageEnter { 0% { opacity: 0; transform: translateY(12px) scale(0.98); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-3px); } }
+    @keyframes sheenSweep { 0% { transform: translateX(-140%) skewX(-20deg); } 65%, 100% { transform: translateX(260%) skewX(-20deg); } }
+    @keyframes prayBounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-6px) scale(1.07); } }
+    @keyframes shakeError { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
     @keyframes spinLoader { to { transform: rotate(360deg); } }
 
     .page-transition { animation: pageEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -128,307 +108,106 @@
       transition: none !important;
     }
 
-    .spinner {
-      width: 16px; height: 16px;
-      border: 2.5px solid rgba(255, 253, 247, 0.35);
-      border-top-color: #fffdf7;
-      border-radius: 50%;
-      display: inline-block;
-      animation: spinLoader 0.7s linear infinite;
-    }
+    .spinner { width: 16px; height: 16px; border: 2.5px solid rgba(255, 253, 247, 0.35); border-top-color: #fffdf7; border-radius: 50%; display: inline-block; animation: spinLoader 0.7s linear infinite; }
 
-    /* OVERLAY DOA */
-    .blessing-overlay {
-      position: fixed; inset: 0;
-      background: rgba(4, 43, 36, 0.75);
-      backdrop-filter: blur(4px);
-      display: flex; align-items: center; justify-content: center;
-      padding: 18px; z-index: 1200;
-    }
+    .blessing-overlay { position: fixed; inset: 0; background: rgba(4, 43, 36, 0.75); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 18px; z-index: 1200; }
 
-    .blessing-card {
-      background: var(--card);
-      border: 2px solid var(--gold);
-      border-radius: var(--radius-card);
-      padding: 32px 24px;
-      max-width: 340px; width: 100%; text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), inset 0 0 0 2px var(--gold-soft);
-      position: relative;
-      animation: pageEnter 0.24s ease both;
-    }
-    .blessing-card::before, .blessing-card::after {
-      content: "۞"; position: absolute; color: var(--gold); font-size: 1.5rem; opacity: 0.5;
-    }
+    .blessing-card { background: var(--card); border: 2px solid var(--gold); border-radius: var(--radius-card); padding: 32px 24px; max-width: 340px; width: 100%; text-align: center; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), inset 0 0 0 2px var(--gold-soft); position: relative; animation: pageEnter 0.24s ease both; }
+    .blessing-card::before, .blessing-card::after { content: "۞"; position: absolute; color: var(--gold); font-size: 1.5rem; opacity: 0.5; }
     .blessing-card::before { top: 10px; left: 14px; }
     .blessing-card::after { bottom: 10px; right: 14px; }
-
     .blessing-person { font-size: 3.5rem; display: inline-block; animation: prayBounce 1.1s ease-in-out infinite; margin-bottom: 8px; }
     .blessing-flowers { font-size: 1.2rem; letter-spacing: 5px; margin-bottom: 8px; }
     .blessing-title { font-family: var(--font-display); font-size: 2.1rem; font-weight: 700; color: var(--emerald-deep); line-height: 1.1; }
     .blessing-sub { font-size: 0.85rem; color: var(--muted); font-weight: 600; margin-top: 6px; }
 
-    /* LAYAR PIN */
     .pin-screen { min-height: 88vh; display: flex; align-items: center; justify-content: center; padding: 12px; }
-    .pin-card {
-      background: var(--card);
-      border: 2px solid var(--gold);
-      border-radius: var(--radius-card);
-      padding: 36px 26px 30px;
-      width: 100%; max-width: 390px; text-align: center;
-      box-shadow: 0 18px 40px rgba(4, 43, 36, 0.2), inset 0 0 0 4px var(--gold-soft);
-      position: relative;
-      animation: pageEnter 0.3s ease both;
-    }
-    .pin-card::before {
-      content: "☪";
-      position: absolute;
-      top: -16px; left: 50%;
-      transform: translateX(-50%);
-      background: var(--card);
-      color: var(--gold);
-      font-size: 1.5rem;
-      padding: 0 10px;
-      border-radius: 50%;
-    }
-
+    .pin-card { background: var(--card); border: 2px solid var(--gold); border-radius: var(--radius-card); padding: 36px 26px 30px; width: 100%; max-width: 390px; text-align: center; box-shadow: 0 18px 40px rgba(4, 43, 36, 0.2), inset 0 0 0 4px var(--gold-soft); position: relative; animation: pageEnter 0.3s ease both; }
+    .pin-card::before { content: "☪"; position: absolute; top: -16px; left: 50%; transform: translateX(-50%); background: var(--card); color: var(--gold); font-size: 1.5rem; padding: 0 10px; border-radius: 50%; }
     .pin-card h1 { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; color: var(--emerald-deep); margin-bottom: 6px; }
     .pin-card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 18px; }
+    .pin-input { width: 100%; text-align: center; font-size: 1.5rem; letter-spacing: 12px; padding: 12px; border: 1.5px solid var(--gold); background: var(--gold-soft); color: var(--emerald-deep); border-radius: 8px; margin-bottom: 16px; outline: none; font-family: monospace; }
 
-    .pin-input {
-      width: 100%; text-align: center; font-size: 1.5rem; letter-spacing: 12px;
-      padding: 12px; border: 1.5px solid var(--gold);
-      background: var(--gold-soft); color: var(--emerald-deep);
-      border-radius: 8px; margin-bottom: 16px; outline: none;
-      font-family: monospace;
-    }
-
-    /* HEADER BANNER ISTANBUL */
-    .istanbul-banner {
-      position: relative; overflow: hidden;
-      background: linear-gradient(135deg, var(--emerald-deep) 0%, var(--emerald) 60%, var(--emerald-light) 100%);
-      color: #fffdf7;
-      border: 2px solid var(--gold);
-      border-radius: var(--radius-card) var(--radius-card) 0 0;
-      padding: 22px 20px 60px;
-      margin-bottom: 14px;
-      box-shadow: 0 12px 28px rgba(4, 43, 36, 0.25);
-    }
-    
-    .istanbul-banner::after {
-      content: ""; position: absolute; top: 0; left: 0;
-      width: 45%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(232, 210, 162, 0.2), transparent);
-      animation: sheenSweep 6s ease-in-out infinite;
-      pointer-events: none;
-    }
-
+    .istanbul-banner { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--emerald-deep) 0%, var(--emerald) 60%, var(--emerald-light) 100%); color: #fffdf7; border: 2px solid var(--gold); border-radius: var(--radius-card) var(--radius-card) 0 0; padding: 22px 20px 60px; margin-bottom: 14px; box-shadow: 0 12px 28px rgba(4, 43, 36, 0.25); }
+    .istanbul-banner::after { content: ""; position: absolute; top: 0; left: 0; width: 45%; height: 100%; background: linear-gradient(90deg, transparent, rgba(232, 210, 162, 0.2), transparent); animation: sheenSweep 6s ease-in-out infinite; pointer-events: none; }
     .banner-top-row { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
-
-    .banner-kicker {
-      font-size: 0.72rem; font-weight: 800; letter-spacing: 1.2px;
-      text-transform: uppercase; color: var(--gold-light); margin-bottom: 4px;
-    }
-
-    .brand-title {
-      font-family: var(--font-display); font-size: 1.85rem; font-weight: 700; line-height: 1.05;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
-    }
-
+    .banner-kicker { font-size: 0.72rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 4px; }
+    .brand-title { font-family: var(--font-display); font-size: 1.85rem; font-weight: 700; line-height: 1.05; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
     .brand-date { font-size: 0.82rem; color: var(--gold-light); font-weight: 600; margin-top: 6px; }
-
     .top-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 
-    .mini-btn {
-      background: rgba(255, 253, 247, 0.1);
-      border: 1px solid rgba(232, 210, 162, 0.6);
-      color: #fffdf7; border-radius: 6px;
-      padding: 6px 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
-      transition: all 0.2s;
-    }
+    .mini-btn { background: rgba(255, 253, 247, 0.1); border: 1px solid rgba(232, 210, 162, 0.6); color: #fffdf7; border-radius: 6px; padding: 6px 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
     .mini-btn:hover { background: var(--gold); color: var(--emerald-deep); border-color: var(--gold); }
 
-    .istanbul-silhouette {
-      position: absolute; left: 0; right: 0; bottom: -2px;
-      width: 100%; height: 60px; z-index: 1; pointer-events: none; opacity: 0.35;
-    }
+    .istanbul-silhouette { position: absolute; left: 0; right: 0; bottom: -2px; width: 100%; height: 60px; z-index: 1; pointer-events: none; opacity: 0.35; }
 
-    /* KARTU-KARTU */
-    .mutiara-banner, .section-banner, .subpage-shell, .chart-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-card);
-      box-shadow: 0 4px 14px rgba(4, 43, 36, 0.06);
-      position: relative;
-    }
-
-    .mutiara-banner {
-      border-left: 5px solid var(--gold);
-      padding: 14px 16px; margin-bottom: 14px;
-    }
-    .mutiara-label {
-      font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;
-      color: var(--gold); margin-bottom: 4px;
-    }
-    .mutiara-text {
-      font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; font-style: italic;
-      color: var(--emerald-deep); line-height: 1.3;
-    }
-
+    .mutiara-banner, .section-banner, .subpage-shell, .chart-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: 0 4px 14px rgba(4, 43, 36, 0.06); position: relative; }
+    .mutiara-banner { border-left: 5px solid var(--gold); padding: 14px 16px; margin-bottom: 14px; }
+    .mutiara-label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); margin-bottom: 4px; }
+    .mutiara-text { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; font-style: italic; color: var(--emerald-deep); line-height: 1.3; }
     .section-banner { padding: 14px; margin-bottom: 12px; }
-    .section-banner-head {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 8px; padding-bottom: 10px; margin-bottom: 12px;
-      border-bottom: 1px dashed var(--border);
-    }
+    .section-banner-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px dashed var(--border); }
     .section-banner-title { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--emerald-deep); display: flex; align-items: center; gap: 8px; }
     .section-banner-tag { font-size: 0.68rem; font-weight: 800; padding: 3px 9px; border-radius: 4px; background: var(--gold-soft); border: 1px solid var(--gold-light); color: var(--emerald); }
 
     .two-menus { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 
-    /* TOMBOL MENU */
-    .main-menu-btn {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px 12px;
-      background: linear-gradient(155deg, var(--card) 0%, var(--gold-soft) 100%);
-      color: var(--emerald-deep);
-      cursor: pointer;
-      text-align: center;
-      display: flex; flex-direction: column; align-items: center; gap: 6px;
-      font-weight: 700;
-      box-shadow: 0 2px 8px rgba(4, 43, 36, 0.04);
-      transition: all 0.2s ease;
-      position: relative;
-      overflow: hidden;
-    }
-    .main-menu-btn::after {
-      content: ""; position: absolute; bottom: 0; left: 0; width: 100%; height: 3px;
-      background: var(--gold); opacity: 0; transition: opacity 0.2s;
-    }
-    .main-menu-btn:hover {
-      transform: translateY(-3px);
-      background: var(--emerald);
-      color: #fffdf7;
-      border-color: var(--emerald-deep);
-      box-shadow: 0 8px 20px rgba(4, 43, 36, 0.15);
-    }
+    .main-menu-btn { border: 1px solid var(--border); border-radius: 8px; padding: 14px 12px; background: linear-gradient(155deg, var(--card) 0%, var(--gold-soft) 100%); color: var(--emerald-deep); cursor: pointer; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; font-weight: 700; box-shadow: 0 2px 8px rgba(4, 43, 36, 0.04); transition: all 0.2s ease; position: relative; overflow: hidden; }
+    .main-menu-btn::after { content: ""; position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; background: var(--gold); opacity: 0; transition: opacity 0.2s; }
+    .main-menu-btn:hover { transform: translateY(-3px); background: var(--emerald); color: #fffdf7; border-color: var(--emerald-deep); box-shadow: 0 8px 20px rgba(4, 43, 36, 0.15); }
     .main-menu-btn:hover::after { opacity: 1; }
-
     .main-menu-icon { font-size: 1.4rem; line-height: 1.1; }
     .main-menu-name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; line-height: 1.15; }
 
-    /* HALAMAN SUB (Shell) */
     .subpage-shell { padding: 16px 14px; margin-bottom: 16px; }
-    .subpage-head {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 8px; flex-wrap: wrap; margin-bottom: 14px; padding-bottom: 10px;
-      border-bottom: 1px dashed var(--border);
-    }
+    .subpage-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
     .subpage-title { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--emerald-deep); }
 
-    .back-btn {
-      background: var(--gold-soft); border: 1px solid var(--gold);
-      color: var(--emerald-deep); border-radius: 6px;
-      padding: 7px 12px; font-size: 0.78rem; font-weight: 800; cursor: pointer;
-      transition: all 0.2s;
-    }
+    .back-btn { background: var(--gold-soft); border: 1px solid var(--gold); color: var(--emerald-deep); border-radius: 6px; padding: 7px 12px; font-size: 0.78rem; font-weight: 800; cursor: pointer; transition: all 0.2s; }
     .back-btn:hover { background: var(--emerald); color: #fffdf7; }
 
-    /* KARTU PILIHAN GRUP */
     .group-pick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
-    .group-pick-btn {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px 14px;
-      background: linear-gradient(150deg, var(--card), var(--gold-soft));
-      color: var(--emerald-deep);
-      text-align: left;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .group-pick-btn:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold);
-      background: linear-gradient(145deg, var(--emerald-deep), var(--emerald));
-      color: #fffdf7;
-    }
+    .group-pick-btn { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; background: linear-gradient(150deg, var(--card), var(--gold-soft)); color: var(--emerald-deep); text-align: left; cursor: pointer; transition: all 0.2s ease; }
+    .group-pick-btn:hover { transform: translateY(-2px); border-color: var(--gold); background: linear-gradient(145deg, var(--emerald-deep), var(--emerald)); color: #fffdf7; }
     .group-pick-top { display: flex; justify-content: space-between; align-items: center; font-size: 1.2rem; margin-bottom: 4px; }
     .group-pick-count { font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 4px; background: var(--card); color: var(--emerald-deep); }
     .group-pick-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; }
     .group-pick-hoca { font-size: 0.78rem; opacity: 0.88; font-weight: 600; margin-top: 3px; }
 
-    /* KONTROL & INPUT */
-    .controls-bar {
-      background: var(--gold-soft); border: 1px solid var(--border); border-radius: 8px;
-      padding: 10px 12px; margin-bottom: 12px;
-      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
-    }
+    .controls-bar { background: var(--gold-soft); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
     .date-box { display: flex; align-items: center; gap: 6px; font-size: 0.84rem; font-weight: 700; color: var(--emerald-deep); }
 
-    input[type="date"], input[type="number"], input[type="text"], input[type="tel"], input[type="month"], select, textarea {
-      border: 1px solid var(--border);
-      border-radius: 6px; padding: 8px 10px; font-size: 0.85rem;
-      color: var(--text); background: var(--card); font-weight: 600; outline: none;
-      transition: border-color 0.2s;
-    }
+    input[type="date"], input[type="number"], input[type="text"], input[type="tel"], input[type="month"], select, textarea { border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 0.85rem; color: var(--text); background: var(--card); font-weight: 600; outline: none; transition: border-color 0.2s; }
     input:focus, select:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold-soft); }
 
-    details.subtle-slip {
-      background: var(--gold-soft); border: 1px dashed var(--gold); border-radius: 8px;
-      padding: 10px 12px; margin-bottom: 12px; font-size: 0.82rem;
-    }
-    details.subtle-slip > summary {
-      cursor: pointer; font-weight: 800; color: var(--emerald);
-      list-style: none; display: flex; justify-content: space-between; align-items: center;
-    }
+    details.subtle-slip { background: var(--gold-soft); border: 1px dashed var(--gold); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.82rem; }
+    details.subtle-slip > summary { cursor: pointer; font-weight: 800; color: var(--emerald); list-style: none; display: flex; justify-content: space-between; align-items: center; }
 
-    /* KARTU SANTRI */
     .student-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
-    .student-card {
-      background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--gold);
-      border-radius: 8px; padding: 12px 14px;
-      display: flex; flex-direction: column; gap: 8px;
-      box-shadow: 0 2px 8px rgba(4, 43, 36, 0.04);
-    }
+    .student-card { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--gold); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 2px 8px rgba(4, 43, 36, 0.04); }
     .student-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
     .student-name { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--emerald-deep); }
 
-    .juz-tur-pill {
-      font-size: 0.72rem; font-weight: 700; background: var(--gold-soft);
-      border: 1px solid var(--gold-light); color: var(--emerald-deep);
-      padding: 3px 9px; border-radius: 4px;
-    }
+    .juz-tur-pill { font-size: 0.72rem; font-weight: 700; background: var(--gold-soft); border: 1px solid var(--gold-light); color: var(--emerald-deep); padding: 3px 9px; border-radius: 4px; }
 
-    /* TOMBOL STATUS ABSEN */
     .status-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .prayer-group { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 
-    .st-btn {
-      padding: 8px 6px; border-radius: 6px; border: 1px solid var(--border);
-      background: var(--gold-soft); color: var(--text); font-size: 0.78rem; font-weight: 700; cursor: pointer;
-      transition: all 0.15s;
-    }
+    .st-btn { padding: 8px 6px; border-radius: 6px; border: 1px solid var(--border); background: var(--gold-soft); color: var(--text); font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.15s; }
     .st-btn:hover { border-color: var(--gold); }
     .st-btn.active-setor, .st-btn.active-pray { background: var(--success-bg); color: var(--success-tx); border-color: #4ade80; }
     .st-btn.active-vermeyen { background: var(--danger-bg); color: var(--danger-tx); border-color: #f87171; }
     .st-btn.active-izin { background: var(--warn-bg); color: var(--warn-tx); border-color: #fbbf24; }
     .st-btn.active-hasta { background: var(--info-bg); color: var(--info-tx); border-color: #38bdf8; }
 
-    /* TOMBOL UTAMA */
     .action-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-    .btn {
-      border: none; border-radius: 8px; padding: 12px 16px;
-      font-weight: 700; font-size: 0.9rem; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      transition: all 0.15s ease;
-    }
+    .btn { border: none; border-radius: 8px; padding: 12px 16px; font-weight: 700; font-size: 0.9rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.15s ease; }
     .btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
     .btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-primary { background: linear-gradient(135deg, var(--emerald), var(--emerald-deep)); color: #fffdf7; border: 1px solid var(--gold); }
     .btn-wa { background: linear-gradient(135deg, var(--wa), var(--wa-dark)); color: #fff; }
     .btn-sm { padding: 8px 12px; font-size: 0.78rem; border-radius: 6px; }
 
-    /* LAIN-LAIN */
     .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .kpi-box { background: var(--gold-soft); border: 1px solid var(--gold-light); border-radius: 8px; padding: 12px; text-align: center; }
     .kpi-val { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--emerald-deep); }
@@ -441,54 +220,27 @@
     .bar-track { width: 100%; height: 14px; background: var(--border); border-radius: 999px; overflow: hidden; }
     .bar-fill { height: 100%; background: linear-gradient(90deg, var(--emerald), var(--gold)); border-radius: 999px; transition: width 0.4s ease; }
 
-    .rank-item {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 10px 12px; border-radius: 6px;
-      background: var(--gold-soft); border: 1px solid var(--border);
-      margin-bottom: 8px; font-size: 0.82rem; font-weight: 700; flex-wrap: wrap;
-    }
+    .rank-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 6px; background: var(--gold-soft); border: 1px solid var(--border); margin-bottom: 8px; font-size: 0.82rem; font-weight: 700; flex-wrap: wrap; }
 
-    .bengali-box {
-      font-family: var(--font-bn), var(--font-body);
-      background: var(--card); border: 1.5px dashed var(--gold); border-radius: 8px;
-      padding: 14px; font-size: 0.96rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word;
-    }
+    .bengali-box { font-family: var(--font-bn), var(--font-body); background: var(--card); border: 1.5px dashed var(--gold); border-radius: 8px; padding: 14px; font-size: 0.96rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
 
-    .setting-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding: 12px 0; border-bottom: 1px dashed var(--border); font-size: 0.88rem; font-weight: 700;
-    }
+    .setting-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px dashed var(--border); font-size: 0.88rem; font-weight: 700; }
     .setting-row:last-child { border-bottom: none; }
 
-    .toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      background: var(--emerald-deep); border: 1px solid var(--gold); color: #fffdf7;
-      padding: 10px 18px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; z-index: 999;
-      animation: pageEnter 0.2s ease-out both; box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-    }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--emerald-deep); border: 1px solid var(--gold); color: #fffdf7; padding: 10px 18px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; z-index: 999; animation: pageEnter 0.2s ease-out both; box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
 
-    .error-msg {
-      color: var(--danger-tx); background: var(--danger-bg); border: 1px solid #fca5a5;
-      border-radius: 6px; padding: 10px 12px; font-size: 0.82rem; margin-top: 12px; font-weight: 700;
-    }
+    .error-msg { color: var(--danger-tx); background: var(--danger-bg); border: 1px solid #fca5a5; border-radius: 6px; padding: 10px 12px; font-size: 0.82rem; margin-top: 12px; font-weight: 700; }
 
-    .missing-banner {
-      background: var(--warn-bg); color: var(--warn-tx); border: 1px solid #f59e0b;
-      border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; font-size: 0.82rem; font-weight: 700;
-    }
+    .missing-banner { background: var(--warn-bg); color: var(--warn-tx); border: 1px solid #f59e0b; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; font-size: 0.82rem; font-weight: 700; }
     .missing-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .missing-date-btn {
-      background: var(--card); color: var(--warn-tx); border: 1px solid #d97706;
-      border-radius: 6px; padding: 5px 9px; font-size: 0.76rem; font-weight: 800; cursor: pointer;
-    }
+    .missing-date-btn { background: var(--card); color: var(--warn-tx); border: 1px solid #d97706; border-radius: 6px; padding: 5px 9px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
 
     @media (max-width: 600px) {
       .group-pick-grid, .action-bar, .kpi-grid, .special-sched-row, .rapor-stats-row { grid-template-columns: 1fr; }
       .status-group { grid-template-columns: repeat(2, 1fr); }
       .prayer-group { grid-template-columns: repeat(3, 1fr); }
       .talebe-edit-row { grid-template-columns: 1fr 1fr; }
-      .talebe-edit-row > div:first-child,
-      .talebe-edit-row > div:nth-child(2) { grid-column: 1 / -1; }
+      .talebe-edit-row > div:first-child, .talebe-edit-row > div:nth-child(2) { grid-column: 1 / -1; }
       .rapor-actions-row { grid-template-columns: 1fr; }
     }
   </style>
@@ -530,20 +282,8 @@
         </div>
       </div>
 
-      <!-- Siluet Hagia Sophia & Masjid Biru yang Lebih Detail -->
       <svg class="istanbul-silhouette" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
-        <path fill="#fffdf7" d="
-          M0,120 L0,100 L10,100 L12,30 L14,15 L16,30 L18,100 
-          L50,100 Q60,60 80,55 Q100,60 110,100 
-          L150,100 Q170,40 210,40 Q250,40 270,100 
-          L320,100 L322,20 L324,10 L326,20 L328,100 
-          L380,100 Q400,65 425,65 Q450,65 470,100 
-          L520,100 Q550,25 600,25 Q650,25 680,100 
-          L730,100 Q760,50 790,50 Q820,50 850,100 
-          L900,100 L902,25 L904,12 L906,25 L908,100 
-          L960,100 Q980,55 1010,55 Q1040,55 1060,100 
-          L1120,100 L1122,30 L1124,15 L1126,30 L1128,100 
-          L1190,100 L1200,100 L1200,120 Z" />
+        <path fill="#fffdf7" d="M0,120 L0,100 L10,100 L12,30 L14,15 L16,30 L18,100 L50,100 Q60,60 80,55 Q100,60 110,100 L150,100 Q170,40 210,40 Q250,40 270,100 L320,100 L322,20 L324,10 L326,20 L328,100 L380,100 Q400,65 425,65 Q450,65 470,100 L520,100 Q550,25 600,25 Q650,25 680,100 L730,100 Q760,50 790,50 Q820,50 850,100 L900,100 L902,25 L904,12 L906,25 L908,100 L960,100 Q980,55 1010,55 Q1040,55 1060,100 L1120,100 L1122,30 L1124,15 L1126,30 L1128,100 L1190,100 L1200,100 L1200,120 Z" />
       </svg>
     </header>
 
@@ -563,17 +303,14 @@
             <span class="main-menu-icon anim-float">📖</span>
             <span class="main-menu-name">Günlük Ders Verme</span>
           </button>
-
           <button id="menuTalebeBtn" class="main-menu-btn" type="button">
             <span class="main-menu-icon anim-float" style="animation-delay:0.35s;">👥</span>
             <span class="main-menu-name">Talebe Verileri</span>
           </button>
-
           <button id="menuRaporBtn" class="main-menu-btn" type="button">
             <span class="main-menu-icon anim-float" style="animation-delay:0.7s;">📊</span>
             <span class="main-menu-name">Aylık Veli Raporu</span>
           </button>
-
           <button id="menuDashboardBtn" class="main-menu-btn" type="button">
             <span class="main-menu-icon anim-float" style="animation-delay:1.05s;">🏆</span>
             <span class="main-menu-name">Grup Grafik & Sıralama</span>
@@ -634,9 +371,7 @@
         <span id="gunlukDetailTitle" class="subpage-title">📖 Grup Ders Girişi</span>
         <button id="backFromGunlukDetailBtn" class="back-btn" type="button">← Gruplar</button>
       </div>
-
       <div id="missingDatesBox" class="missing-banner hidden"></div>
-
       <div class="controls-bar">
         <div class="date-box">
           <label for="datePicker">📅 Tarih:</label>
@@ -644,7 +379,6 @@
         </div>
         <div id="gunlukHocaBadge" class="juz-tur-pill">Hoca: -</div>
       </div>
-
       <details class="subtle-slip">
         <summary>
           <span>📝 Sınav Notu / Muafiyet (İsteğe Bağlı)</span>
@@ -655,14 +389,11 @@
           <button id="applySinavNoteBtn" class="st-btn" type="button">Kaydet</button>
         </div>
       </details>
-
       <div id="gunlukStudentList" class="student-list"></div>
-
       <div class="action-bar">
         <button id="saveGunlukBtn" class="btn btn-primary" type="button">💾 Kaydet</button>
         <button id="waGunlukBtn" class="btn btn-wa" type="button">📲 WhatsApp'a Gönder</button>
       </div>
-
       <div class="student-card">
         <div id="waPreviewTitle" class="chart-title" style="margin-bottom:4px;">📜 WhatsApp Mesaj Önizlemesi</div>
         <pre id="waPreview" style="white-space:pre-wrap; font-size:0.84rem; line-height:1.5;"></pre>
@@ -682,19 +413,15 @@
         <span id="talebeDetailTitle" class="subpage-title">👥 Grup Talebeleri</span>
         <button id="backFromTalebeDetailBtn" class="back-btn" type="button">← Gruplar</button>
       </div>
-
       <div class="student-card" style="margin-bottom:10px;">
         <span class="field-lbl">Grup Hocası</span>
         <input type="text" id="talebeHocaInput" placeholder="Hoca adı" />
       </div>
-
       <div class="controls-bar">
         <span id="talebeGroupLabel" class="date-box">Talebe Listesi</span>
         <button id="addTalebeBtn" class="st-btn" type="button">+ Talebe Ekle</button>
       </div>
-
       <div id="talebeList" class="student-list"></div>
-
       <div class="action-bar" style="grid-template-columns:1fr; margin-bottom:0;">
         <button id="saveTalebeBtn" class="btn btn-primary" type="button">💾 Kaydet</button>
       </div>
@@ -705,7 +432,6 @@
         <span class="subpage-title">📊 Aylık Veli Raporu • Ay ve Grup</span>
         <button id="backFromRaporGroupsBtn" class="back-btn" type="button">← Ana Sayfa</button>
       </div>
-
       <div class="controls-bar">
         <div class="date-box">
           <label for="raporMonthInput">🗓️ Ay:</label>
@@ -713,7 +439,6 @@
         </div>
         <span class="juz-tur-pill">Pazar Günleri Boş</span>
       </div>
-
       <div id="raporGroupsGrid" class="group-pick-grid"></div>
     </section>
 
@@ -730,16 +455,13 @@
         <span id="raporDetailTitle" class="subpage-title">📊 Veli Raporu</span>
         <button id="backFromRaporDetailBtn" class="back-btn" type="button">← Talebeler</button>
       </div>
-
       <div class="controls-bar">
         <div class="date-box" style="flex:1;">
           <label for="raporWaPhoneInput">📱 Veli WA No:</label>
           <input type="tel" id="raporWaPhoneInput" placeholder="Örn: 88017xxxxxxxx" style="flex:1; min-width:140px;" />
         </div>
       </div>
-
       <div id="bengaliReportPreview" class="bengali-box" style="margin-bottom:12px;"></div>
-
       <div class="action-bar" style="grid-template-columns:1fr; margin-bottom:0;">
         <button id="waBengaliBtn" class="btn btn-wa" type="button">📲 WhatsApp'a Gönder</button>
       </div>
@@ -750,7 +472,6 @@
         <span class="subpage-title">🏆 Grup Grafik & Sıralama</span>
         <button id="backFromDashboardBtn" class="back-btn" type="button">← Ana Sayfa</button>
       </div>
-
       <div class="controls-bar">
         <div class="date-box">
           <label for="dashMonthInput">🗓️ Ay:</label>
@@ -760,7 +481,6 @@
           <option value="ALL">Tüm Gruplar</option>
         </select>
       </div>
-
       <div class="kpi-grid">
         <div class="kpi-box">
           <div id="kpiSetorVal" class="kpi-val">0</div>
@@ -775,12 +495,10 @@
           <div class="kpi-lbl">Verdi Oranı</div>
         </div>
       </div>
-
       <div class="chart-card">
         <div class="chart-title">📈 Grup Gelişim Grafiği (Verdi Oranı & Geçmiş Aylar)</div>
         <div id="groupChartBars"></div>
       </div>
-
       <div class="chart-card" style="margin-bottom:0;">
         <div class="chart-title">🥇 En İstiqomah & Full Talebe Sıralaması</div>
         <div id="rankListBox"></div>
@@ -809,16 +527,15 @@
           <button id="backFromHadisBtn" class="back-btn" type="button">← Ana Sayfa</button>
         </div>
       </div>
-
       <div id="hadisUrlWarning" class="missing-banner hidden">
         ⚠️ <strong>HADIS_SCRIPT_URL</strong> belum diisi pada variabel <code>HADIS_SCRIPT_URL</code>.
       </div>
-
       <div style="border:1.5px solid var(--gold); border-radius:14px; overflow:hidden; background:#fff;">
         <iframe
           id="hadisIframe"
           title="Haftalık Hadis Ezber Takibi"
           src="about:blank"
+          loading="lazy"
           style="width:100%; height:760px; border:0; display:block;"
         ></iframe>
       </div>
@@ -829,7 +546,6 @@
         <span class="subpage-title">🕰️ 5 Vakit Namaz Yoklaması</span>
         <button id="backFromNamazBtn" class="back-btn" type="button">← Ana Sayfa</button>
       </div>
-
       <div class="controls-bar">
         <div class="date-box">
           <label for="namazDateInput">📅 Tarih:</label>
@@ -837,9 +553,7 @@
         </div>
         <span class="juz-tur-pill">Sabah • Öğle • İkindi • Akşam • Yatsı</span>
       </div>
-
       <div id="namazStudentList" class="student-list"></div>
-
       <div class="action-bar" style="grid-template-columns:1fr; margin-bottom:0;">
         <button id="saveNamazBtn" class="btn btn-primary" type="button">💾 Namaz Yoklamasını Kaydet</button>
       </div>
@@ -850,7 +564,6 @@
         <span class="subpage-title">🛡️ Yönetici Girişi</span>
         <button id="backFromYoneticiAuthBtn" class="back-btn" type="button">← Ana Sayfa</button>
       </div>
-
       <span class="field-lbl">Yönetici PIN Kodu</span>
       <div style="display:flex; gap:8px;">
         <input type="password" id="yoneticiPinInput" maxlength="6" inputmode="numeric" placeholder="••••" style="flex:1; text-align:center; letter-spacing:6px;" />
@@ -863,12 +576,10 @@
         <span class="subpage-title">🛡️ Yönetici Paneli</span>
         <button id="backFromYoneticiPanelBtn" class="back-btn" type="button">← Ana Sayfa</button>
       </div>
-
       <div class="student-card" style="margin-bottom:10px;">
         <span class="field-lbl">✨ Günün Sözü (Ana Sayfa)</span>
         <textarea id="mutiaraEditInput" rows="2" placeholder="Günün sözünü yazın..."></textarea>
       </div>
-
       <div class="student-card" style="margin-bottom:10px;">
         <span class="field-lbl">➕ Yeni Grup Ekle</span>
         <div class="talebe-edit-row" style="grid-template-columns: 1fr 1fr 78px;">
@@ -896,7 +607,6 @@
         </div>
         <button id="addGroupActionBtn" class="st-btn" style="margin-top:6px;" type="button">+ Grubu Listeye Ekle</button>
       </div>
-
       <div class="student-card" style="margin-bottom:10px;">
         <span class="field-lbl">🏖️ Tatil Planı & 3 Aylık Kontrolü (3 Aylık Kontrolü = İzin)</span>
         <div class="special-sched-row">
@@ -927,7 +637,6 @@
         <button id="addHolidayBtn" class="st-btn" style="margin-top:6px;" type="button">+ Plana Ekle</button>
         <div id="holidayListBox" style="margin-top:8px;"></div>
       </div>
-
       <div class="action-bar" style="grid-template-columns:1fr; margin-bottom:0;">
         <button id="saveYoneticiBtn" class="btn btn-primary" type="button">💾 Kaydet</button>
       </div>
@@ -938,7 +647,6 @@
         <span class="subpage-title">⚙️ Ayarlar</span>
         <button id="backFromSettingsBtn" class="back-btn" type="button">← Ana Sayfa</button>
       </div>
-
       <div class="setting-row">
         <span>Renk Teması</span>
         <select id="setThemeSelect">
@@ -947,7 +655,6 @@
           <option value="gul">Gül Bahçesi</option>
         </select>
       </div>
-
       <div class="setting-row">
         <span>Kart Köşe Stili</span>
         <select id="setCornerSelect">
@@ -956,7 +663,6 @@
           <option value="keskin">Keskin (Osmanlı)</option>
         </select>
       </div>
-
       <div class="setting-row">
         <span>Mobil Animasyon</span>
         <select id="setAnimSelect">
@@ -1007,14 +713,8 @@
     ];
 
     const DAYS_TR = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
-    const MONTHS_TR = [
-      "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
-      "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
-    ];
-    const MONTHS_BN = [
-      "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
-      "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
-    ];
+    const MONTHS_TR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+    const MONTHS_BN = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
 
     const STATUS_OPTIONS = [
       { key: "Setor", label: `${EMOJI.setor} Verdi`, icon: EMOJI.setor, cls: "active-setor" },
@@ -1027,7 +727,7 @@
 
     let currentPin = "";
     let currentDate = getTodayISO();
-    let groups = JSON.parse(JSON.stringify(DEFAULT_GROUPS));
+    let groups = DEFAULT_GROUPS.map(g => ({ ...g }));
     let students = [];
     let holidays = [];
     let allLogs = [];
@@ -1043,6 +743,11 @@
     let selectedRaporStudentId = "";
     let yoneticiUnlocked = false;
     let hasFetchedInitialData = false;
+    let historyLoaded = false;
+
+    // === CACHE STATISTIK (memoization) ===
+    const _statsCache = new Map();
+    const _missingCache = new Map();
 
     const blessingOverlay = document.getElementById("blessingOverlay");
     const pinScreen = document.getElementById("pinScreen");
@@ -1116,9 +821,7 @@
       return `${MONTHS_BN[(m || 1) - 1]} ${toBengaliDigits(y || new Date().getFullYear())}`;
     }
 
-    // === KAMUS NAMA UMUM (Bengali/Muslim/Turki) ===
     const BENGALI_NAME_DICT = {
-      // Nabi & sahabat
       'muhammad': 'মুহাম্মদ', 'mohammad': 'মোহাম্মদ', 'mohammed': 'মোহাম্মদ',
       'muhammod': 'মুহাম্মদ', 'mohammod': 'মোহাম্মদ',
       'ahmad': 'আহমদ', 'ahmed': 'আহমেদ',
@@ -1145,86 +848,47 @@
       'akhtar': 'আখতার', 'akter': 'আক্তার', 'jahan': 'জাহান',
       'nur': 'নূর', 'noor': 'নূর', 'nurul': 'নুরুল',
       'hafiz': 'হাফিজ', 'hafez': 'হাফেজ',
-      // Turki
       'ahmet': 'আহমেত', 'mehmet': 'মেহমেত', 'mustafa': 'মুস্তফা',
       'ayse': 'আয়শে', 'emine': 'এমিনে', 'huseyin': 'হুসেইন',
       'hussein': 'হুসেইন'
     };
 
-    // === KONVERTER LATIN → BENGALI (algorithmic fallback) ===
     function transliterateLatinToBengali(input) {
       if (!input || typeof input !== "string") return "";
-
-      // Kalau sudah ada aksara Bengali → biarkan apa adanya
       if (/[\u0980-\u09FF]/.test(input)) return input;
 
       const digitMap = { '0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯' };
 
-      const C = {
-        'kh':'খ','gh':'ঘ','chh':'ছ','ch':'চ','jh':'ঝ',
-        'th':'থ','dh':'ধ','ph':'ফ','bh':'ভ',
-        'sh':'শ','ss':'ষ','ng':'ঙ','ny':'ঞ',
-        'k':'ক','g':'গ','j':'জ','z':'জ',
-        't':'ত','d':'দ','n':'ন',
-        'p':'প','f':'ফ','b':'ব','v':'ভ','m':'ম',
-        'y':'য','r':'র','l':'ল','s':'স','h':'হ',
-        'q':'ক','x':'ক্স','w':'ও'
-      };
-      const VI = {
-        'aa':'আ','a':'আ','ee':'ঈ','ii':'ঈ','i':'ই',
-        'oo':'ঊ','uu':'ঊ','u':'উ','ai':'ঐ','e':'এ',
-        'au':'ঔ','ou':'ঔ','o':'ও'
-      };
-      const VK = {
-        'aa':'া','a':'','ee':'ী','ii':'ী','i':'ি',
-        'oo':'ূ','uu':'ূ','u':'ু','ai':'ৈ','e':'ে',
-        'au':'ৌ','ou':'ৌ','o':'ো'
-      };
+      const C = { 'kh':'খ','gh':'ঘ','chh':'ছ','ch':'চ','jh':'ঝ','th':'থ','dh':'ধ','ph':'ফ','bh':'ভ','sh':'শ','ss':'ষ','ng':'ঙ','ny':'ঞ','k':'ক','g':'গ','j':'জ','z':'জ','t':'ত','d':'দ','n':'ন','p':'প','f':'ফ','b':'ব','v':'ভ','m':'ম','y':'য','r':'র','l':'ল','s':'স','h':'হ','q':'ক','x':'ক্স','w':'ও' };
+      const VI = { 'aa':'আ','a':'আ','ee':'ঈ','ii':'ঈ','i':'ই','oo':'ঊ','uu':'ঊ','u':'উ','ai':'ঐ','e':'এ','au':'ঔ','ou':'ঔ','o':'ও' };
+      const VK = { 'aa':'া','a':'','ee':'ী','ii':'ী','i':'ি','oo':'ূ','uu':'ূ','u':'ু','ai':'ৈ','e':'ে','au':'ৌ','ou':'ৌ','o':'ো' };
 
       function translitWord(w) {
         const lower = w.toLowerCase();
         if (BENGALI_NAME_DICT[lower]) return BENGALI_NAME_DICT[lower];
-
         let out = "";
         let i = 0;
         while (i < lower.length) {
           let matched = false;
-
-          // Coba konsonan (panjang 3 → 1)
           for (let len = 3; len >= 1; len--) {
             const s = lower.substr(i, len);
             if (C[s]) {
               out += C[s];
               i += len;
               matched = true;
-
-              // Vokal sesudahnya → kar
               for (let vlen = 2; vlen >= 1; vlen--) {
                 const vs = lower.substr(i, vlen);
-                if (VK[vs] !== undefined) {
-                  out += VK[vs];
-                  i += vlen;
-                  break;
-                }
+                if (VK[vs] !== undefined) { out += VK[vs]; i += vlen; break; }
               }
               break;
             }
           }
-
-          // Vokal independen
           if (!matched) {
             for (let vlen = 2; vlen >= 1; vlen--) {
               const vs = lower.substr(i, vlen);
-              if (VI[vs]) {
-                out += VI[vs];
-                i += vlen;
-                matched = true;
-                break;
-              }
+              if (VI[vs]) { out += VI[vs]; i += vlen; matched = true; break; }
             }
           }
-
-          // Fallback
           if (!matched) { out += w[i]; i++; }
         }
         return out;
@@ -1268,6 +932,43 @@
       }, 1600);
     }
 
+    // === LOADING OVERLAY ===
+    function showLoadingOverlay(message = "Sunucuya bağlanılıyor...") {
+      let overlay = document.getElementById("globalLoadingOverlay");
+      if (!overlay) {
+        overlay = document.createElement("div");
+        overlay.id = "globalLoadingOverlay";
+        overlay.style.cssText = `position: fixed; inset: 0; z-index: 2000; background: rgba(4, 43, 36, 0.75); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 18px;`;
+        overlay.innerHTML = `
+          <div style="background: var(--card); border: 2px solid var(--gold); border-radius: 12px; padding: 26px 22px; text-align: center; max-width: 320px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,0.4);">
+            <div style="font-size:2rem; margin-bottom:10px; animation: prayBounce 1.1s ease-in-out infinite;">⏳</div>
+            <div id="loadingOverlayMsg" style="font-family: var(--font-display); font-size:1.1rem; font-weight:700; color:var(--emerald-deep);">${message}</div>
+            <div id="loadingOverlaySub" style="font-size:0.78rem; color:var(--muted); margin-top:8px;">Lütfen bekleyin...</div>
+          </div>
+        `;
+        document.body.appendChild(overlay);
+      }
+      overlay.classList.remove("hidden");
+      const msgEl = document.getElementById("loadingOverlayMsg");
+      if (msgEl) msgEl.textContent = message;
+
+      let sec = 0;
+      clearInterval(showLoadingOverlay._timer);
+      showLoadingOverlay._timer = setInterval(() => {
+        sec++;
+        const sub = document.getElementById("loadingOverlaySub");
+        if (sub) {
+          sub.textContent = sec < 3 ? "Lütfen bekleyin..." : sec < 6 ? `Hâlâ yükleniyor... (${sec}s)` : `Sunucu yavaş yanıt veriyor... (${sec}s)`;
+        }
+      }, 1000);
+    }
+
+    function hideLoadingOverlay() {
+      clearInterval(showLoadingOverlay._timer);
+      const overlay = document.getElementById("globalLoadingOverlay");
+      if (overlay) overlay.remove();
+    }
+
     function loadMutiaraAndDesign() {
       const savedMutiara = localStorage.getItem(STORAGE_KEYS.mutiara);
       const text = savedMutiara || "Kur'an kalbin nurudur; her gün bir yaprak bile olsa onunla diril.";
@@ -1301,9 +1002,7 @@
       document.body.setAttribute("data-corner", cfg.corner);
       if (cfg.anim === "kapali") document.body.classList.add("no-anim");
       else document.body.classList.remove("no-anim");
-      try {
-        localStorage.setItem(STORAGE_KEYS.design, JSON.stringify(cfg));
-      } catch (_) {}
+      try { localStorage.setItem(STORAGE_KEYS.design, JSON.stringify(cfg)); } catch (_) {}
     }
 
     ["setThemeSelect", "setCornerSelect", "setAnimSelect"].forEach((id) => {
@@ -1317,20 +1016,15 @@
       });
     });
 
-    // === FETCH DENGAN TIMEOUT + CEK STATUS HTTP ===
     async function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
         const res = await fetch(url, { ...options, signal: controller.signal });
-        if (!res.ok) {
-          throw new Error(`Sunucu hatası (HTTP ${res.status}). Lütfen tekrar deneyin.`);
-        }
+        if (!res.ok) throw new Error(`Sunucu hatası (HTTP ${res.status}). Lütfen tekrar deneyin.`);
         return res;
       } catch (err) {
-        if (err.name === "AbortError") {
-          throw new Error("Sunucu yanıt vermedi (zaman aşımı). İnternet bağlantınızı kontrol edin.");
-        }
+        if (err.name === "AbortError") throw new Error("Sunucu yanıt vermedi (zaman aşımı). İnternet bağlantınızı kontrol edin.");
         throw err;
       } finally {
         clearTimeout(timer);
@@ -1349,7 +1043,6 @@
     function getScheduleMatchForStudentOnDate(student, isoStr) {
       const dt = parseISO(isoStr);
       if (dt.getDay() === 0) return { type: "PAZAR", note: "Pazar" };
-
       for (let i = 0; i < holidays.length; i++) {
         const h = holidays[i];
         if (!h.start) continue;
@@ -1366,13 +1059,11 @@
 
     function isHolidayISO(isoStr) {
       if (parseISO(isoStr).getDay() === 0) return true;
-      return holidays.some(
-        (h) => h.start && isoStr >= h.start && isoStr <= (h.end || h.start) && (h.groupId || "ALL") === "ALL"
-      );
+      return holidays.some(h => h.start && isoStr >= h.start && isoStr <= (h.end || h.start) && (h.groupId || "ALL") === "ALL");
     }
 
     function syncGroups() {
-      if (!groups.length) groups = JSON.parse(JSON.stringify(DEFAULT_GROUPS));
+      if (!groups.length) groups = DEFAULT_GROUPS.map(g => ({ ...g }));
       const ids = new Set(groups.map((g) => g.id));
       students.forEach((st, i) => {
         const gid = String(st.group || groups[0].id).trim();
@@ -1417,7 +1108,8 @@
     }
     function getStudentsByGroup(gid) { return students.filter((s) => (s.group || groups[0].id) === gid); }
 
-    function applyServerPayload(data, targetDate) {
+    // === APPLY SERVER PAYLOAD (login / getInitialData) ===
+    function applyServerPayload(data, targetDate, opts = {}) {
       if (Array.isArray(data.groups) && data.groups.length) {
         groups = data.groups.map((g, idx) => ({
           id: String(g.id || `Grup ${idx + 1}`).trim(),
@@ -1432,15 +1124,66 @@
         group: String(st.group || groups[0].id).trim(),
         waPhone: String(st.waPhone || st.phone || st.veliPhone || "").trim()
       }));
-      holidays = Array.isArray(data.holidays) ? data.holidays : holidays;
+      if (Array.isArray(data.holidays)) holidays = data.holidays;
       if (Array.isArray(data.logs)) allLogs = data.logs;
-      monthlyHistory = Array.isArray(data.monthlyHistory) ? data.monthlyHistory : monthlyHistory;
-      manualMonthlyStats = Array.isArray(data.manualMonthlyStats) ? data.manualMonthlyStats : manualMonthlyStats;
+      if (Array.isArray(data.monthlyHistory)) monthlyHistory = data.monthlyHistory;
+      if (Array.isArray(data.manualMonthlyStats)) manualMonthlyStats = data.manualMonthlyStats;
 
       syncGroups();
-      buildDailyEntriesForDate(targetDate, data.dailyStatus || null);
-      renderGroupSelectionPages();
-      renderHolidayList();
+
+      if (!opts.skipDailyRebuild) {
+        buildDailyEntriesForDate(targetDate, data.dailyStatus || null);
+      }
+
+      // Invalidate cache statistik karena data bisa berubah
+      _statsCache.clear();
+      _missingCache.clear();
+      historyLoaded = false;
+
+      // ❌ TIDAK render apa-apa — lazy render saat halaman dibuka
+    }
+
+    // === APPLY SAVE PAYLOAD (save attendance / save students) ===
+    function applySavePayload(data, dateStr, records, groupId) {
+      if (Array.isArray(data.groups) && data.groups.length) {
+        groups = data.groups.map((g, idx) => ({
+          id: String(g.id || `Grup ${idx + 1}`).trim(),
+          title: String(g.title || g.id || `Grup ${idx + 1}`).trim(),
+          leader: String(g.leader || `Hoca ${idx + 1}`).trim(),
+          flower: String(g.flower || EMOJI.flowers[idx % EMOJI.flowers.length]).trim()
+        }));
+      }
+      if (Array.isArray(data.students)) {
+        students = data.students.map((st) => ({
+          ...st,
+          group: String(st.group || groups[0].id).trim(),
+          waPhone: String(st.waPhone || st.phone || st.veliPhone || "").trim()
+        }));
+      }
+      if (Array.isArray(data.holidays)) holidays = data.holidays;
+
+      syncGroups();
+
+      // Update allLogs lokal dari records yang baru disimpan
+      if (records && records.length && dateStr) {
+        const ids = new Set(records.map(r => String(r.id)));
+        allLogs = allLogs.filter(l => !(l.date === dateStr && ids.has(String(l.studentId))));
+        records.forEach(r => {
+          allLogs.push({
+            date: dateStr,
+            group: groupId,
+            studentId: String(r.id),
+            studentName: r.name,
+            status: r.status,
+            juz: r.juz,
+            tur: r.tur
+          });
+        });
+      }
+
+      _statsCache.clear();
+      _missingCache.clear();
+      historyLoaded = false;
     }
 
     function buildDailyEntriesForDate(dateStr, serverDailyStatus) {
@@ -1467,20 +1210,22 @@
 
     async function loadData(dateStr, forceServer = false) {
       const cleanUrl = (SCRIPT_URL || "").trim();
-      if (!cleanUrl || cleanUrl.startsWith("BURAYA_")) {
-        throw new Error("SCRIPT_URL belum diisi pada index.html.");
-      }
+      if (!cleanUrl || cleanUrl.startsWith("BURAYA_")) throw new Error("Sunucu adresi ayarlanmamış.");
+
       currentDate = dateStr;
       datePicker.value = currentDate;
       turkishDateDisplay.textContent = formatTurkishDate(currentDate);
 
       if (hasFetchedInitialData && !forceServer) {
-        buildDailyEntriesForDate(currentDate, null);
-        return;
+        const hasLogs = allLogs.some(l => l.date === currentDate);
+        if (hasLogs || historyLoaded) {
+          buildDailyEntriesForDate(currentDate, null);
+          return;
+        }
       }
 
-      const url = `${cleanUrl}?action=getInitialData&pin=${encodeURIComponent(currentPin)}&date=${encodeURIComponent(currentDate)}`;
-      const res = await fetchWithTimeout(url);
+      const url = `${cleanUrl}?action=getLoginData&pin=${encodeURIComponent(currentPin)}&date=${encodeURIComponent(currentDate)}`;
+      const res = await fetchWithTimeout(url, {}, 10000);
       const data = await parseSafeJson(res);
       if (!data.ok) throw new Error(data.error || "Hatalı PIN kodu!");
 
@@ -1488,7 +1233,33 @@
       applyServerPayload(data, currentDate);
     }
 
+    // === LAZY LOAD HISTORY (dipanggil saat buka Rapor/Dashboard) ===
+    async function loadHistoryIfNeeded() {
+      if (historyLoaded) return true;
+      const cleanUrl = (SCRIPT_URL || "").trim();
+      if (!cleanUrl) return false;
+      try {
+        const url = `${cleanUrl}?action=getHistory&pin=${encodeURIComponent(currentPin)}`;
+        const res = await fetchWithTimeout(url, {}, 12000);
+        const data = await parseSafeJson(res);
+        if (!data.ok) throw new Error(data.error || "Geçmiş veri yüklenemedi");
+        if (Array.isArray(data.logs)) allLogs = data.logs;
+        if (Array.isArray(data.monthlyHistory)) monthlyHistory = data.monthlyHistory;
+        if (Array.isArray(data.manualMonthlyStats)) manualMonthlyStats = data.manualMonthlyStats;
+        _statsCache.clear();
+        _missingCache.clear();
+        historyLoaded = true;
+        return true;
+      } catch (err) {
+        showToast("Geçmiş veri hatası: " + err.message);
+        return false;
+      }
+    }
+
     function getMissingDatesForGroup(groupId, ym) {
+      const cacheKey = `${groupId}__${ym}__${allLogs.length}__${holidays.length}`;
+      if (_missingCache.has(cacheKey)) return _missingCache.get(cacheKey);
+
       const [y, m] = ym.split("-").map(Number);
       const lastDayOfMonth = new Date(y, m, 0).getDate();
       const todayISO = getTodayISO();
@@ -1496,17 +1267,15 @@
 
       let maxDay = lastDayOfMonth;
       if (ym === currentYM) maxDay = Math.min(lastDayOfMonth, Number(todayISO.slice(8, 10)));
-      else if (ym > currentYM) return [];
+      else if (ym > currentYM) { _missingCache.set(cacheKey, []); return []; }
 
       const grpStudents = getStudentsByGroup(groupId);
-      if (!grpStudents.length) return [];
+      if (!grpStudents.length) { _missingCache.set(cacheKey, []); return []; }
 
       const idSet = new Set(grpStudents.map((s) => String(s.id)));
       const loggedByDate = new Set();
       for (let i = 0; i < allLogs.length; i++) {
-        if (idSet.has(String(allLogs[i].studentId))) {
-          loggedByDate.add(allLogs[i].date);
-        }
+        if (idSet.has(String(allLogs[i].studentId))) loggedByDate.add(allLogs[i].date);
       }
 
       const missing = [];
@@ -1515,6 +1284,7 @@
         if (isHolidayISO(iso)) continue;
         if (!loggedByDate.has(iso)) missing.push(iso);
       }
+      _missingCache.set(cacheKey, missing);
       return missing;
     }
 
@@ -1596,11 +1366,9 @@
           btn.textContent = `📅 ${formatTurkishDate(mISO)} Doldur`;
           btn.addEventListener("click", async () => {
             try {
-              await loadData(mISO, false);
+              await loadData(mISO, true);
               renderGunlukDetailPage();
-            } catch (err) {
-              showToast(err.message);
-            }
+            } catch (err) { showToast(err.message); }
           });
           wrap.appendChild(btn);
         });
@@ -1624,15 +1392,11 @@
 
           const card = document.createElement("div");
           card.className = "student-card";
-          card.dataset.studentId = st.id;
 
           const top = document.createElement("div");
           top.className = "student-top";
           const tagExtra = isControl ? " • 3 Aylık Kontrolü (İzin)" : (sched ? ` • ${sched.note || "Tatil"}` : "");
-          top.innerHTML = `
-            <span class="student-name">${idx + 1}. ${st.name}</span>
-            <span class="juz-tur-pill">Cüz ${st.juz || 1} • Tur ${st.tur || 1}${tagExtra}</span>
-          `;
+          top.innerHTML = `<span class="student-name">${idx + 1}. ${st.name}</span><span class="juz-tur-pill">Cüz ${st.juz || 1} • Tur ${st.tur || 1}${tagExtra}</span>`;
 
           const grpRow = document.createElement("div");
           grpRow.className = "status-group";
@@ -1645,6 +1409,7 @@
             btn.className = "st-btn" + (isActive ? ` ${opt.cls}` : "");
             btn.textContent = opt.label;
             btn.addEventListener("click", () => {
+              if (!dailyEntries[st.id]) dailyEntries[st.id] = { status: "Setor", juz: st.juz || 1, tur: st.tur || 1 };
               dailyEntries[st.id].status = opt.key;
               if (!isHolidayISO(currentDate)) {
                 btnRefs.forEach((b) => {
@@ -1698,7 +1463,7 @@
       hocaInp.value = grp.leader || "";
       hocaInp.oninput = () => {
         grp.leader = hocaInp.value;
-        renderGroupSelectionPages();
+        _statsCache.clear();
       };
 
       const list = getStudentsByGroup(selectedTalebeGroupId);
@@ -1733,7 +1498,7 @@
             </div>
           </div>
         `;
-        card.querySelector(".t-name").addEventListener("input", (e) => { st.name = e.target.value; });
+        card.querySelector(".t-name").addEventListener("input", (e) => { st.name = e.target.value; _statsCache.clear(); });
         card.querySelector(".t-wa").addEventListener("input", (e) => { st.waPhone = e.target.value; });
         card.querySelector(".t-juz").addEventListener("input", (e) => { st.juz = Math.max(1, Number(e.target.value) || 1); });
         card.querySelector(".t-tur").addEventListener("input", (e) => { st.tur = Math.max(1, Number(e.target.value) || 1); });
@@ -1757,14 +1522,20 @@
       }) || null;
     }
 
+    // === CACHE: computeMonthlyStatsForStudent ===
     function computeMonthlyStatsForStudent(student, ym) {
+      const cacheKey = `${student.id}__${ym}__${student.group}__${allLogs.length}__${holidays.length}__${manualMonthlyStats.length}`;
+      if (_statsCache.has(cacheKey)) return _statsCache.get(cacheKey);
+
       const manual = findManualStatForStudent(student, ym);
       if (manual) {
         const verdi = Number(manual.verdi ?? manual.setor ?? 0) || 0;
         const vermedi = Number(manual.vermedi ?? manual.vermeyen ?? 0) || 0;
         const hususi = Number(manual.hususi ?? manual.hususiDurum ?? manual.izinHasta ?? 0) || 0;
         const totalWorkDays = Number(manual.toplamDersGunu ?? manual.totalDays ?? (verdi + vermedi + hususi)) || (verdi + vermedi + hususi);
-        return { verdi, vermedi, hususi, totalWorkDays };
+        const result = { verdi, vermedi, hususi, totalWorkDays };
+        _statsCache.set(cacheKey, result);
+        return result;
       }
 
       let verdi = 0, vermedi = 0, hususi = 0;
@@ -1772,31 +1543,24 @@
         const l = allLogs[i];
         if (String(l.studentId) !== String(student.id) || l.date.slice(0, 7) !== ym) continue;
         if (parseISO(l.date).getDay() === 0) continue;
-
         const sched = getScheduleMatchForStudentOnDate(student, l.date);
-        if (sched && sched.type === "KONTROL_3AY") {
-          hususi++;
-          continue;
-        }
+        if (sched && sched.type === "KONTROL_3AY") { hususi++; continue; }
         if (sched && sched.type === "TATIL") continue;
-
         if (l.status === "Setor" || l.status === "Verdi") verdi++;
         else if (l.status === "Tidak Setor" || l.status === "Vermedi") vermedi++;
         else if (l.status === "Izin" || l.status === "Sakit" || l.status === "Hususi") hususi++;
       }
 
-      return { verdi, vermedi, hususi, totalWorkDays: verdi + vermedi + hususi };
+      const result = { verdi, vermedi, hususi, totalWorkDays: verdi + vermedi + hususi };
+      _statsCache.set(cacheKey, result);
+      return result;
     }
 
     function buildBengaliParentReport(student, ym) {
       const grp = getGroupObj(student.group);
       const stats = computeMonthlyStatsForStudent(student, ym);
       const monthBn = formatBengaliMonthYear(ym);
-
-      // Transliterasi nama santri ke Bengali
       const studentNameBn = transliterateLatinToBengali(student.name || "");
-
-      // Nama hoca TETAP Latin (sesuai permintaan)
       const hocaName = grp && grp.leader ? grp.leader : "Hoca";
 
       return [
@@ -1864,18 +1628,15 @@
             <button type="button" class="btn btn-wa btn-sm send-wa-direct-btn">📲 WA Gönder</button>
           </div>
         `;
-
         card.querySelector(".open-rapor-btn").addEventListener("click", () => {
           selectedRaporStudentId = st.id;
           renderRaporDetailPage();
           navigateTo(pageRaporDetail);
         });
-
         card.querySelector(".send-wa-direct-btn").addEventListener("click", () => {
           const msg = buildBengaliParentReport(st, selectedRaporMonth);
           openWhatsAppWithMessage(msg, st.waPhone);
         });
-
         rList.appendChild(card);
       });
     }
@@ -1973,7 +1734,6 @@
       const warn = document.getElementById("hadisUrlWarning");
       const tabLink = document.getElementById("openHadisTabLink");
       const cleanHadis = (HADIS_SCRIPT_URL || "").trim();
-
       const validUrl = cleanHadis && !cleanHadis.startsWith("BURAYA_");
       if (!validUrl) {
         warn.classList.remove("hidden");
@@ -1981,12 +1741,9 @@
         iframe.src = "about:blank";
         return;
       }
-
       warn.classList.add("hidden");
       tabLink.href = cleanHadis;
-      if (iframe.getAttribute("src") !== cleanHadis) {
-        iframe.src = cleanHadis;
-      }
+      if (iframe.getAttribute("src") !== cleanHadis) iframe.src = cleanHadis;
     }
 
     function renderNamazPage() {
@@ -2051,16 +1808,33 @@
         `;
         div.querySelector("button").addEventListener("click", () => {
           holidays.splice(i, 1);
+          _missingCache.clear();
+          _statsCache.clear();
           renderHolidayList();
         });
         hBox.appendChild(div);
       });
     }
 
-    document.getElementById("menuGunlukBtn").addEventListener("click", () => { renderGroupSelectionPages(); navigateTo(pageGunlukGroups); });
-    document.getElementById("menuTalebeBtn").addEventListener("click", () => { renderGroupSelectionPages(); navigateTo(pageTalebeGroups); });
-    document.getElementById("menuRaporBtn").addEventListener("click", () => { renderGroupSelectionPages(); navigateTo(pageRaporGroups); });
-    document.getElementById("menuDashboardBtn").addEventListener("click", () => { renderDashboardPage(); navigateTo(pageDashboard); });
+    // === MENU LISTENERS (LAZY RENDER) ===
+    document.getElementById("menuGunlukBtn").addEventListener("click", () => {
+      renderGroupSelectionPages();
+      navigateTo(pageGunlukGroups);
+    });
+    document.getElementById("menuTalebeBtn").addEventListener("click", () => {
+      renderGroupSelectionPages();
+      navigateTo(pageTalebeGroups);
+    });
+    document.getElementById("menuRaporBtn").addEventListener("click", async () => {
+      await loadHistoryIfNeeded();
+      renderGroupSelectionPages();
+      navigateTo(pageRaporGroups);
+    });
+    document.getElementById("menuDashboardBtn").addEventListener("click", async () => {
+      await loadHistoryIfNeeded();
+      renderDashboardPage();
+      navigateTo(pageDashboard);
+    });
     document.getElementById("menuHazirlikBtn").addEventListener("click", () => navigateTo(pageHazirlik));
     document.getElementById("menuHadisBtn").addEventListener("click", () => { renderHadisPage(); navigateTo(pageHadis); });
     document.getElementById("menuNamazBtn").addEventListener("click", () => { renderNamazPage(); navigateTo(pageNamaz); });
@@ -2069,9 +1843,7 @@
       if (!selectedGunlukGroupId) return;
       const key = `${selectedGunlukGroupId}__${currentDate}`;
       sinavNotes[key] = document.getElementById("sinavNoteInput").value.trim();
-      try {
-        localStorage.setItem(STORAGE_KEYS.sinavNotes, JSON.stringify(sinavNotes));
-      } catch (_) {}
+      try { localStorage.setItem(STORAGE_KEYS.sinavNotes, JSON.stringify(sinavNotes)); } catch (_) {}
       showToast("Sınav notu kaydedildi");
     });
 
@@ -2097,7 +1869,7 @@
     document.getElementById("backFromTalebeGroupsBtn").addEventListener("click", () => navigateTo(pageHome));
     document.getElementById("backFromTalebeDetailBtn").addEventListener("click", () => { renderGroupSelectionPages(); navigateTo(pageTalebeGroups); });
     document.getElementById("backFromRaporGroupsBtn").addEventListener("click", () => navigateTo(pageHome));
-    document.getElementById("backFromRaporStudentsBtn").addEventListener("click", () => navigateTo(pageRaporGroups));
+    document.getElementById("backFromRaporStudentsBtn").addEventListener("click", () => { renderGroupSelectionPages(); navigateTo(pageRaporGroups); });
     document.getElementById("backFromRaporDetailBtn").addEventListener("click", () => { renderRaporStudentsPage(); navigateTo(pageRaporStudents); });
     document.getElementById("backFromDashboardBtn").addEventListener("click", () => navigateTo(pageHome));
     document.getElementById("backFromHazirlikBtn").addEventListener("click", () => navigateTo(pageHome));
@@ -2109,9 +1881,7 @@
 
     raporMonthInput.addEventListener("change", () => {
       selectedRaporMonth = raporMonthInput.value || getTodayISO().slice(0, 7);
-      if (selectedRaporGroupId && !pageRaporStudents.classList.contains("hidden")) {
-        renderRaporStudentsPage();
-      }
+      if (selectedRaporGroupId && !pageRaporStudents.classList.contains("hidden")) renderRaporStudentsPage();
     });
 
     document.getElementById("raporWaPhoneInput").addEventListener("input", (e) => {
@@ -2123,7 +1893,6 @@
     dashGroupFilter.addEventListener("change", renderDashboardPage);
     namazDateInput.addEventListener("change", renderNamazPage);
 
-    // === SAVE NAMAZ dengan error handling ===
     document.getElementById("saveNamazBtn").addEventListener("click", () => {
       try {
         localStorage.setItem(STORAGE_KEYS.namaz, JSON.stringify(namazEntries));
@@ -2169,7 +1938,6 @@
       tInp.value = "";
       lInp.value = "";
       syncGroups();
-      renderGroupSelectionPages();
       showToast(`${flower} ${title} eklendi`);
     });
 
@@ -2187,17 +1955,12 @@
       const note = nInp.value.trim() || (type === "KONTROL_3AY" ? "3 Aylık Kontrolü" : "Tatil");
 
       if (!start) { showToast("Başlangıç tarihi seçin"); return; }
-      holidays.push({
-        id: "H" + Date.now(),
-        groupId,
-        type,
-        start,
-        end: end < start ? start : end,
-        note
-      });
+      holidays.push({ id: "H" + Date.now(), groupId, type, start, end: end < start ? start : end, note });
       sInp.value = "";
       eInp.value = "";
       nInp.value = "";
+      _missingCache.clear();
+      _statsCache.clear();
       renderHolidayList();
       showToast("Plan eklendi");
     });
@@ -2234,7 +1997,7 @@
       const data = await parseSafeJson(res);
       if (!data.ok) throw new Error(data.error || "Kaydedilemedi.");
 
-      applyServerPayload(data, currentDate);
+      applyServerPayload(data, currentDate, { skipDailyRebuild: true });
     }
 
     document.getElementById("saveYoneticiBtn").addEventListener("click", async () => {
@@ -2242,9 +2005,7 @@
       btn.disabled = true;
       try {
         const soz = mutiaraEditInput.value.trim() || "Kur'an kalbin nurudur; her gün bir yaprak bile olsa onunla diril.";
-        try {
-          localStorage.setItem(STORAGE_KEYS.mutiara, soz);
-        } catch (_) {}
+        try { localStorage.setItem(STORAGE_KEYS.mutiara, soz); } catch (_) {}
         mutiaraDisplay.textContent = `"${soz}"`;
         await saveAllConfigAndStudents();
         playAllahRaziOlsun();
@@ -2261,7 +2022,6 @@
       students.push({ id: newId, name: "", waPhone: "", group: selectedTalebeGroupId, juz: 1, tur: 1 });
       dailyEntries[newId] = { status: "Setor", juz: 1, tur: 1 };
       renderTalebeDetailPage();
-      renderGroupSelectionPages();
     });
 
     document.getElementById("saveTalebeBtn").addEventListener("click", async () => {
@@ -2319,7 +2079,7 @@
         const data = await parseSafeJson(res);
         if (!data.ok) throw new Error(data.error || "Kaydedilemedi.");
 
-        applyServerPayload(data, currentDate);
+        applySavePayload(data, currentDate, records, selectedGunlukGroupId);
         renderGunlukDetailPage();
         playAllahRaziOlsun();
       } catch (err) {
@@ -2334,6 +2094,7 @@
       openWhatsAppWithMessage(buildWhatsAppMessage(), "");
     });
 
+    // === LOGIN DENGAN LOADING OVERLAY + ENDPOINT BARU ===
     pinSubmitBtn.addEventListener("click", async () => {
       const entered = pinInput.value.trim();
       pinError.classList.add("hidden");
@@ -2348,17 +2109,38 @@
 
       pinSubmitBtn.disabled = true;
       pinSubmitBtn.innerHTML = `<span class="spinner"></span> Giriş...`;
+      showLoadingOverlay("Sunucuya bağlanılıyor...");
+
       try {
         currentPin = entered;
         hasFetchedInitialData = false;
-        await loadData(getTodayISO(), true);
+        historyLoaded = false;
+
+        const cleanUrl = (SCRIPT_URL || "").trim();
+        if (!cleanUrl || cleanUrl.startsWith("BURAYA_")) throw new Error("Sunucu adresi ayarlanmamış.");
+
+        const url = `${cleanUrl}?action=getLoginData&pin=${encodeURIComponent(currentPin)}&date=${encodeURIComponent(getTodayISO())}`;
+        const res = await fetchWithTimeout(url, {}, 8000);
+        const data = await parseSafeJson(res);
+        if (!data.ok) throw new Error(data.error || "Hatalı PIN kodu!");
+
         try {
           sessionStorage.setItem("farukiye_pin", currentPin);
+          sessionStorage.setItem("farukiye_pin_ts", String(Date.now()));
         } catch (_) {}
+
+        hasFetchedInitialData = true;
+        currentDate = getTodayISO();
+        datePicker.value = currentDate;
+        turkishDateDisplay.textContent = formatTurkishDate(currentDate);
+        applyServerPayload(data, currentDate);
+
+        hideLoadingOverlay();
         pinScreen.classList.add("hidden");
         appScreen.classList.remove("hidden");
         navigateTo(pageHome);
       } catch (err) {
+        hideLoadingOverlay();
         pinError.textContent = err.message || "Hatalı PIN kodu!";
         pinError.classList.remove("hidden");
         pinCard.classList.remove("anim-shake");
@@ -2378,28 +2160,69 @@
       currentPin = "";
       yoneticiUnlocked = false;
       hasFetchedInitialData = false;
-      try { sessionStorage.removeItem("farukiye_pin"); } catch (_) {}
+      historyLoaded = false;
+      _statsCache.clear();
+      _missingCache.clear();
+      try {
+        sessionStorage.removeItem("farukiye_pin");
+        sessionStorage.removeItem("farukiye_pin_ts");
+      } catch (_) {}
       pinInput.value = "";
       appScreen.classList.add("hidden");
       pinScreen.classList.remove("hidden");
     });
 
+    // === AUTO-LOGIN DENGAN CACHE TTL 30 MENIT ===
     window.addEventListener("DOMContentLoaded", async () => {
       loadMutiaraAndDesign();
+
       let savedPin = null;
-      try { savedPin = sessionStorage.getItem("farukiye_pin"); } catch (_) {}
+      let savedTs = 0;
+      try {
+        savedPin = sessionStorage.getItem("farukiye_pin");
+        savedTs = Number(sessionStorage.getItem("farukiye_pin_ts")) || 0;
+      } catch (_) {}
+
       const cleanUrl = (SCRIPT_URL || "").trim();
-      if (savedPin && cleanUrl && !cleanUrl.startsWith("BURAYA_")) {
-        currentPin = savedPin;
+      const isValidUrl = cleanUrl && !cleanUrl.startsWith("BURAYA_");
+      const CACHE_TTL = 30 * 60 * 1000;
+
+      if (!savedPin || !isValidUrl) return;
+
+      const cacheValid = savedTs && (Date.now() - savedTs) < CACHE_TTL;
+      if (!cacheValid) {
         try {
-          hasFetchedInitialData = false;
-          await loadData(getTodayISO(), true);
-          pinScreen.classList.add("hidden");
-          appScreen.classList.remove("hidden");
-          navigateTo(pageHome);
-        } catch (_) {
-          try { sessionStorage.removeItem("farukiye_pin"); } catch (_e) {}
-        }
+          sessionStorage.removeItem("farukiye_pin");
+          sessionStorage.removeItem("farukiye_pin_ts");
+        } catch (_) {}
+        return;
+      }
+
+      currentPin = savedPin;
+      try {
+        showLoadingOverlay("Veriler yükleniyor...");
+        const url = `${cleanUrl}?action=getLoginData&pin=${encodeURIComponent(currentPin)}&date=${encodeURIComponent(getTodayISO())}`;
+        const res = await fetchWithTimeout(url, {}, 8000);
+        const data = await parseSafeJson(res);
+        if (!data.ok) throw new Error(data.error || "PIN tidak valid");
+
+        hasFetchedInitialData = true;
+        currentDate = getTodayISO();
+        datePicker.value = currentDate;
+        turkishDateDisplay.textContent = formatTurkishDate(currentDate);
+        applyServerPayload(data, currentDate);
+        try { sessionStorage.setItem("farukiye_pin_ts", String(Date.now())); } catch (_) {}
+
+        hideLoadingOverlay();
+        pinScreen.classList.add("hidden");
+        appScreen.classList.remove("hidden");
+        navigateTo(pageHome);
+      } catch (err) {
+        hideLoadingOverlay();
+        try {
+          sessionStorage.removeItem("farukiye_pin");
+          sessionStorage.removeItem("farukiye_pin_ts");
+        } catch (_) {}
       }
     });
   </script>
