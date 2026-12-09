@@ -6,7 +6,6 @@
   <title>Jhenaidah Farukiye</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Menambahkan font Amiri untuk teks Arab yang indah -->
   <link rel="preload" as="style"
         href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Hind+Siliguri:wght@400;600&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
   <link rel="stylesheet"
@@ -42,7 +41,7 @@
       --font-display: "Cormorant Garamond", Georgia, serif;
       --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       --font-bn: "Hind Siliguri", sans-serif;
-      --font-ar: "Amiri", serif; /* Font Arab */
+      --font-ar: "Amiri", serif;
     }
 
     body[data-theme="gece"] {
@@ -112,7 +111,6 @@
 
     .spinner { width: 16px; height: 16px; border: 2.5px solid rgba(255, 253, 247, 0.35); border-top-color: #fffdf7; border-radius: 50%; display: inline-block; animation: spinLoader 0.7s linear infinite; }
 
-    /* OVERLAY DOA */
     .blessing-overlay { position: fixed; inset: 0; background: rgba(4, 43, 36, 0.75); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 18px; z-index: 1200; }
     .blessing-card { background: var(--card); border: 2px solid var(--gold); border-radius: var(--radius-card); padding: 32px 24px; max-width: 340px; width: 100%; text-align: center; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), inset 0 0 0 2px var(--gold-soft); position: relative; animation: pageEnter 0.24s ease both; }
     .blessing-card::before, .blessing-card::after { content: "۞"; position: absolute; color: var(--gold); font-size: 1.5rem; opacity: 0.5; }
@@ -123,7 +121,6 @@
     .blessing-title { font-family: var(--font-display); font-size: 2.1rem; font-weight: 700; color: var(--emerald-deep); line-height: 1.1; }
     .blessing-sub { font-size: 0.85rem; color: var(--muted); font-weight: 600; margin-top: 6px; }
 
-    /* LAYAR PIN */
     .pin-screen { min-height: 88vh; display: flex; align-items: center; justify-content: center; padding: 12px; }
     .pin-card { background: var(--card); border: 2px solid var(--gold); border-radius: var(--radius-card); padding: 36px 26px 30px; width: 100%; max-width: 390px; text-align: center; box-shadow: 0 18px 40px rgba(4, 43, 36, 0.2), inset 0 0 0 4px var(--gold-soft); position: relative; animation: pageEnter 0.3s ease both; }
     .pin-card::before { content: "☪"; position: absolute; top: -16px; left: 50%; transform: translateX(-50%); background: var(--card); color: var(--gold); font-size: 1.5rem; padding: 0 10px; border-radius: 50%; }
@@ -134,34 +131,39 @@
     /* HEADER BANNER ISTANBUL */
     .istanbul-banner { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--emerald-deep) 0%, var(--emerald) 60%, var(--emerald-light) 100%); color: #fffdf7; border: 2px solid var(--gold); border-radius: var(--radius-card) var(--radius-card) 0 0; padding: 30px 20px 50px; margin-bottom: 20px; box-shadow: 0 12px 28px rgba(4, 43, 36, 0.25); text-align: center; }
     .istanbul-banner::after { content: ""; position: absolute; top: 0; left: 0; width: 45%; height: 100%; background: linear-gradient(90deg, transparent, rgba(232, 210, 162, 0.2), transparent); animation: sheenSweep 6s ease-in-out infinite; pointer-events: none; }
-    .banner-kicker { font-size: 0.72rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 6px; }
     .brand-title { font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; line-height: 1.05; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
     .brand-date { font-size: 0.9rem; color: var(--gold-light); font-weight: 600; margin-top: 8px; }
     .istanbul-silhouette { position: absolute; left: 0; right: 0; bottom: -2px; width: 100%; height: 60px; z-index: 1; pointer-events: none; opacity: 0.35; }
 
-    /* KARTU-KARTU UMUM */
+    /* KARTU UMUM */
     .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: 0 4px 14px rgba(4, 43, 36, 0.06); position: relative; padding: 16px; margin-bottom: 16px; }
 
-    /* DESAIN HALAMAN UTAMA BARU */
+    /* HALAMAN UTAMA BARU */
     .hadith-box { background: linear-gradient(145deg, var(--gold-soft) 0%, var(--card) 100%); border: 2px dashed var(--gold); border-radius: var(--radius-card); padding: 24px 16px; text-align: center; margin-bottom: 24px; box-shadow: inset 0 0 15px rgba(198, 156, 63, 0.1); }
-    .hadith-label { font-size: 0.75rem; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+    .hadith-label { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: var(--gold); margin-bottom: 12px; letter-spacing: 0.5px; }
     .hadith-arabic { font-family: var(--font-ar); font-size: 2.2rem; line-height: 1.6; color: var(--emerald-deep); direction: rtl; text-shadow: 0 1px 0 rgba(255,255,255,0.5); }
 
-    .huge-action-btn { background: linear-gradient(135deg, var(--emerald), var(--emerald-deep)); color: #fffdf7; border: 2px solid var(--gold); border-radius: var(--radius-card); padding: 24px 20px; width: 100%; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 8px 24px rgba(4, 43, 36, 0.2); transition: transform 0.2s, box-shadow 0.2s; margin-bottom: 20px; }
+    .huge-action-btn { background: linear-gradient(135deg, var(--emerald), var(--emerald-deep)); color: #fffdf7; border: 2px solid var(--gold); border-radius: var(--radius-card); padding: 24px 20px; width: 100%; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 8px 24px rgba(4, 43, 36, 0.2); transition: transform 0.2s, box-shadow 0.2s; margin-bottom: 12px; }
     .huge-action-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(4, 43, 36, 0.3); }
     .huge-btn-text { display: flex; flex-direction: column; gap: 4px; }
     .huge-btn-title { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; line-height: 1.1; }
     .huge-btn-sub { font-size: 0.85rem; color: var(--gold-light); font-weight: 600; }
     .huge-btn-icon { font-size: 2.5rem; }
 
-    .missing-students-box { background: var(--danger-bg); border: 1px solid #fca5a5; border-radius: 12px; padding: 16px; margin-top: -10px; margin-bottom: 24px; animation: pageEnter 0.3s ease; }
+    /* FILTER BARU */
+    .filter-bar { display: flex; gap: 8px; margin-bottom: 16px; }
+    .filter-btn { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-weight: 700; cursor: pointer; transition: all 0.2s; font-size: 0.9rem; }
+    .filter-btn.active { background: var(--gold-soft); border-color: var(--gold); color: var(--emerald-deep); box-shadow: 0 2px 8px rgba(198,156,63,0.2); }
+
+    .missing-students-box { background: var(--danger-bg); border: 1px solid #fca5a5; border-radius: 12px; padding: 16px; margin-bottom: 24px; animation: pageEnter 0.3s ease; }
     .missing-title { color: var(--danger-tx); font-weight: 800; font-size: 0.9rem; display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
     .missing-list { display: flex; flex-wrap: wrap; gap: 8px; }
-    .missing-chip { background: #fff; border: 1px solid #f87171; color: var(--danger-tx); padding: 6px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; }
-    .missing-success { background: var(--success-bg); border: 1px solid #4ade80; border-radius: 12px; padding: 16px; margin-top: -10px; margin-bottom: 24px; text-align: center; color: var(--success-tx); font-weight: 700; font-size: 0.95rem; }
+    .missing-chip { background: #fff; border: 1px solid #f87171; color: var(--danger-tx); padding: 6px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; display: flex; gap: 6px; align-items: center; }
+    .missing-chip .count-badge { background: var(--danger-tx); color: #fff; border-radius: 4px; padding: 2px 6px; font-size: 0.7rem; }
+    .missing-success { background: var(--success-bg); border: 1px solid #4ade80; border-radius: 12px; padding: 16px; margin-bottom: 24px; text-align: center; color: var(--success-tx); font-weight: 700; font-size: 0.95rem; }
 
     .section-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); margin-bottom: 16px; overflow: hidden; }
-    .section-btn { background: none; border: none; padding: 18px 20px; width: 100%; text-align: left; display: flex; align-items: center; justify-content: space-between; font-size: 1.2rem; font-weight: 700; color: var(--emerald-deep); cursor: pointer; font-family: var(--font-display); }
+    .section-btn { background: none; border: none; padding: 18px 20px; width: 100%; text-align: left; display: flex; align-items: center; justify-content: space-between; font-size: 1.3rem; font-weight: 700; color: var(--emerald-deep); cursor: pointer; font-family: var(--font-display); }
     .section-btn:hover { background: var(--gold-soft); }
     .section-icon { font-size: 1.5rem; }
 
@@ -177,7 +179,7 @@
 
     /* FOOTER ACTIONS */
     .footer-actions { display: flex; justify-content: center; gap: 10px; margin-top: 40px; margin-bottom: 20px; flex-wrap: wrap; }
-    .footer-btn { background: transparent; border: 1px solid var(--muted); color: var(--muted); border-radius: 99px; padding: 8px 16px; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
+    .footer-btn { background: transparent; border: 1px solid var(--muted); color: var(--muted); border-radius: 99px; padding: 8px 16px; font-family: var(--font-display); font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
     .footer-btn:hover { background: var(--muted); color: var(--bg-cream); }
 
     /* HALAMAN SUB (Shell) & LAINNYA */
@@ -288,9 +290,8 @@
   </div>
 
   <div id="appScreen" class="container hidden">
-    <!-- HEADER MINIMALIS -->
+    <!-- HEADER BERSIH (Tulisan Hafızlık Kuran Kursu dihapus) -->
     <header class="istanbul-banner">
-      <div class="banner-kicker">۞ Hafızlık Kuran Kursu ۞</div>
       <div class="brand-title">Jhenaidah Farukiye</div>
       <div id="turkishDateDisplay" class="brand-date">...</div>
       <svg class="istanbul-silhouette" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
@@ -316,7 +317,11 @@
         <div class="huge-btn-icon">📖</div>
       </button>
 
-      <!-- LIST VERMEYEN COCUKLAR -->
+      <!-- FILTER & LIST VERMEYEN COCUKLAR -->
+      <div class="filter-bar">
+        <button id="filterBtnBugun" class="filter-btn active" type="button">Bugün</button>
+        <button id="filterBtnHafta" class="filter-btn" type="button">Bu Hafta</button>
+      </div>
       <div id="missingStudentsBox"></div>
 
       <!-- TOMBOL NAMAZ -->
@@ -330,7 +335,7 @@
       <!-- MENU HAFIZLIK (ACCORDION) -->
       <details class="hafizlik-accordion">
         <summary>
-          <span>📚 Hafızlık İşlemleri</span>
+          <span>📚 Hafızlık</span>
           <span style="font-size: 1rem; color: var(--muted);">▼</span>
         </summary>
         <div class="accordion-content">
@@ -752,6 +757,7 @@
     let yoneticiUnlocked = false;
     let hasFetchedInitialData = false;
     let historyLoaded = false;
+    let homeFilterMode = 'bugun'; // 'bugun' atau 'hafta'
 
     const _statsCache = new Map();
     const _missingCache = new Map();
@@ -895,7 +901,6 @@
       targetPage.classList.add("page-transition");
       window.scrollTo({ top: 0, behavior: "auto" });
       
-      // Tampilkan "Vermeyen Çocuklar" jika di halaman Home
       if (targetPage === pageHome) {
         renderMissingStudentsHome();
       }
@@ -1255,54 +1260,92 @@
       return missing;
     }
 
-    // === FITUR BARU: DETEKSI SISWA YANG BELUM SETOR DI HALAMAN UTAMA ===
+    // === FITUR BARU: FILTER BUGÜN & BU HAFTA ===
     function renderMissingStudentsHome() {
       const box = document.getElementById("missingStudentsBox");
       if (!box) return;
       
       const todayStr = getTodayISO();
-      const missing = [];
       
+      // Tentukan rentang tanggal
+      let checkDates = [];
+      if (homeFilterMode === 'bugun') {
+        checkDates = [todayStr];
+      } else if (homeFilterMode === 'hafta') {
+        // Cari hari Senin di minggu ini
+        const d = new Date(todayStr);
+        const day = d.getDay();
+        const diff = d.getDate() - day + (day === 0 ? -6 : 1); // Jika minggu, mundur ke senin
+        const monday = new Date(d.setDate(diff));
+        
+        for (let i = 0; i < 6; i++) { // Senin (0) sampai Sabtu (5)
+          const nextDate = new Date(monday);
+          nextDate.setDate(monday.getDate() + i);
+          const iso = `${nextDate.getFullYear()}-${String(nextDate.getMonth() + 1).padStart(2, "0")}-${String(nextDate.getDate()).padStart(2, "0")}`;
+          if (iso <= todayStr) {
+            checkDates.push(iso);
+          }
+        }
+      }
+
+      const missingMap = {}; // { studentId: count }
+
       // Loop semua siswa
       students.forEach(st => {
-        // Cari log hari ini
-        const log = allLogs.find(l => l.date === todayStr && String(l.studentId) === String(st.id));
-        
-        // Jika tidak ada log (belum diabsen) ATAU statusnya "Tidak Setor" (Vermedi)
-        if (!log || log.status === "Tidak Setor") {
-          // Cek apakah hari ini hari libur (minggu/tanggal merah) untuk grup ini
-          const sched = getScheduleMatchForStudentOnDate(st, todayStr);
-          if (!sched || sched.type === "PAZAR") {
-            // Jika hari minggu, abaikan
-            return;
+        let missCount = 0;
+        checkDates.forEach(dateStr => {
+          const sched = getScheduleMatchForStudentOnDate(st, dateStr);
+          // Abaikan jika hari minggu atau libur
+          if (sched && (sched.type === "PAZAR" || sched.type === "TATIL")) return;
+
+          const log = allLogs.find(l => l.date === dateStr && String(l.studentId) === String(st.id));
+          
+          // Jika belum diabsen atau statusnya "Tidak Setor" (Vermedi)
+          if (!log || log.status === "Tidak Setor") {
+            missCount++;
           }
-          if (sched.type === "TATIL") {
-            // Jika hari libur, abaikan
-            return;
-          }
-          // Masukkan ke list
-          missing.push({ name: st.name, group: st.group });
+        });
+
+        if (missCount > 0) {
+          missingMap[st.id] = { count: missCount, name: st.name, group: st.group };
         }
       });
 
-      if (missing.length > 0) {
-        let html = `<div class="missing-title">⚠️ Bugün dersini vermeyenler (${missing.length}):</div>`;
+      const missingList = Object.values(missingMap).sort((a, b) => b.count - a.count);
+
+      if (missingList.length > 0) {
+        const titleText = homeFilterMode === 'bugun' ? "Bugün dersini vermeyenler" : "Bu hafta dersini vermeyenler";
+        let html = `<div class="missing-title">⚠️ ${titleText} (${missingList.length} Talebe):</div>`;
         html += `<div class="missing-list">`;
-        missing.forEach(m => {
-          html += `<div class="missing-chip">${m.name} <small style="opacity:0.7">(${m.group})</small></div>`;
+        missingList.forEach(m => {
+          html += `<div class="missing-chip">${m.name} <small style="opacity:0.7">(${m.group})</small> ${homeFilterMode==='hafta' ? `<span class="count-badge">${m.count}x</span>` : ''}</div>`;
         });
         html += `</div>`;
         
         box.innerHTML = `<div class="missing-students-box">${html}</div>`;
       } else {
-        // Jika tidak ada yang bolos, tampilkan pesan sukses
         box.innerHTML = `
           <div class="missing-success">
-            🌟 Harika! Bugün tüm talebeler dersini verdi (veya izinli).
+            🌟 Harika! ${homeFilterMode==='bugun' ? 'Bugün' : 'Bu hafta'} tüm talebeler dersini verdi (veya izinli).
           </div>
         `;
       }
     }
+
+    // Event Listener untuk tombol filter
+    document.getElementById("filterBtnBugun").addEventListener("click", () => {
+      homeFilterMode = 'bugun';
+      document.getElementById("filterBtnBugun").classList.add("active");
+      document.getElementById("filterBtnHafta").classList.remove("active");
+      renderMissingStudentsHome();
+    });
+
+    document.getElementById("filterBtnHafta").addEventListener("click", () => {
+      homeFilterMode = 'hafta';
+      document.getElementById("filterBtnHafta").classList.add("active");
+      document.getElementById("filterBtnBugun").classList.remove("active");
+      renderMissingStudentsHome();
+    });
 
     function renderGroupSelectionPages() {
       const gGrid = document.getElementById("gunlukGroupsGrid");
@@ -2104,7 +2147,6 @@
           const sched = getScheduleMatchForStudentOnDate(st, currentDate);
           const finalStatus = (sched && sched.type === "KONTROL_3AY") ? "Izin" : entry.status;
           
-          // CARI STATUS SEBELUMNYA DARI LOG YANG ADA DI MEMORI
           const prevLog = allLogs.find(l => l.date === currentDate && String(l.studentId) === String(st.id));
           const prevStatus = prevLog ? prevLog.status : "";
 
@@ -2112,7 +2154,7 @@
             id: st.id,
             name: st.name,
             status: finalStatus,
-            prevStatus: prevStatus, // <--- Kirim status lama ke Backend
+            prevStatus: prevStatus,
             juz: Math.max(1, Number(entry.juz) || 1),
             tur: Math.max(1, Number(entry.tur) || 1)
           };
