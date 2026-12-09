@@ -1235,58 +1235,64 @@
 
     // === LAZY LOAD HISTORY (dipanggil saat buka Rapor/Dashboard) ===
     async function loadHistoryIfNeeded() {
-      if (historyLoaded) return true;
-      const cleanUrl = (SCRIPT_URL || "").trim();
-      if (!cleanUrl) return false;
-      try {
-        const url = `${cleanUrl}?action=getHistory&pin=${encodeURIComponent(currentPin)}`;
-        const res = await fetchWithTimeout(url, {}, 12000);
-        const data = await parseSafeJson(res);
-        if (!data.ok) throw new Error(data.error || "Geçmiş veri yüklenemedi");
-        if (Array.isArray(data.logs)) allLogs = data.logs;
-        if (Array.isArray(data.monthlyHistory)) monthlyHistory = data.monthlyHistory;
-        if (Array.isArray(data.manualMonthlyStats)) manualMonthlyStats = data.manualMonthlyStats;
-        _statsCache.clear();
-        _missingCache.clear();
-        historyLoaded = true;
-        return true;
-      } catch (err) {
-        showToast("Geçmiş veri hatası: " + err.message);
-        return false;
-      }
-    }
+  if (historyLoaded) return true;
+  const cleanUrl = (SCRIPT_URL || "").trim();
+  if (!cleanUrl) return false;
+  try {
+    showLoadingOverlay("Geçmiş veri yükleniyor...");
+    const url = `${cleanUrl}?action=getHistory&pin=${encodeURIComponent(currentPin)}`;
+    const res = await fetchWithTimeout(url, {}, 12000);
+    const data = await parseSafeJson(res);
+    if (!data.ok) throw new Error(data.error || "Geçmiş veri yüklenemedi");
+    if (Array.isArray(data.logs)) allLogs = data.logs;
+    if (Array.isArray(data.monthlyHistory)) monthlyHistory = data.monthlyHistory;
+    if (Array.isArray(data.manualMonthlyStats)) manualMonthlyStats = data.manualMonthlyStats;
+    _statsCache.clear();
+    _missingCache.clear();
+    historyLoaded = true;
+    hideLoadingOverlay();
+    return true;
+  } catch (err) {
+    hideLoadingOverlay();
+    showToast("Geçmiş veri hatası: " + err.message);
+    return false;
+  }
+}
 
     function getMissingDatesForGroup(groupId, ym) {
-      const cacheKey = `${groupId}__${ym}__${allLogs.length}__${holidays.length}`;
-      if (_missingCache.has(cacheKey)) return _missingCache.get(cacheKey);
+  const cacheKey = `${groupId}__${ym}__${allLogs.length}__${holidays.length}`;
+  if (_missingCache.has(cacheKey)) return _missingCache.get(cacheKey);
 
-      const [y, m] = ym.split("-").map(Number);
-      const lastDayOfMonth = new Date(y, m, 0).getDate();
-      const todayISO = getTodayISO();
-      const currentYM = todayISO.slice(0, 7);
+  // Hanya bisa cek bulan berjalan (log yang dikirim server cuma 1 bulan)
+  const todayMonth = getTodayISO().slice(0, 7);
+  if (ym !== todayMonth) {
+    _missingCache.set(cacheKey, []);
+    return [];
+  }
 
-      let maxDay = lastDayOfMonth;
-      if (ym === currentYM) maxDay = Math.min(lastDayOfMonth, Number(todayISO.slice(8, 10)));
-      else if (ym > currentYM) { _missingCache.set(cacheKey, []); return []; }
+  const [y, m] = ym.split("-").map(Number);
+  const lastDayOfMonth = new Date(y, m, 0).getDate();
+  const todayISO = getTodayISO();
+  let maxDay = Math.min(lastDayOfMonth, Number(todayISO.slice(8, 10)));
 
-      const grpStudents = getStudentsByGroup(groupId);
-      if (!grpStudents.length) { _missingCache.set(cacheKey, []); return []; }
+  const grpStudents = getStudentsByGroup(groupId);
+  if (!grpStudents.length) { _missingCache.set(cacheKey, []); return []; }
 
-      const idSet = new Set(grpStudents.map((s) => String(s.id)));
-      const loggedByDate = new Set();
-      for (let i = 0; i < allLogs.length; i++) {
-        if (idSet.has(String(allLogs[i].studentId))) loggedByDate.add(allLogs[i].date);
-      }
+  const idSet = new Set(grpStudents.map((s) => String(s.id)));
+  const loggedByDate = new Set();
+  for (let i = 0; i < allLogs.length; i++) {
+    if (idSet.has(String(allLogs[i].studentId))) loggedByDate.add(allLogs[i].date);
+  }
 
-      const missing = [];
-      for (let d = 1; d <= maxDay; d++) {
-        const iso = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-        if (isHolidayISO(iso)) continue;
-        if (!loggedByDate.has(iso)) missing.push(iso);
-      }
-      _missingCache.set(cacheKey, missing);
-      return missing;
-    }
+  const missing = [];
+  for (let d = 1; d <= maxDay; d++) {
+    const iso = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    if (isHolidayISO(iso)) continue;
+    if (!loggedByDate.has(iso)) missing.push(iso);
+  }
+  _missingCache.set(cacheKey, missing);
+  return missing;
+}
 
     function renderGroupSelectionPages() {
       const gGrid = document.getElementById("gunlukGroupsGrid");
@@ -1524,38 +1530,59 @@
 
     // === CACHE: computeMonthlyStatsForStudent ===
     function computeMonthlyStatsForStudent(student, ym) {
-      const cacheKey = `${student.id}__${ym}__${student.group}__${allLogs.length}__${holidays.length}__${manualMonthlyStats.length}`;
-      if (_statsCache.has(cacheKey)) return _statsCache.get(cacheKey);
+  const cacheKey = `${student.id}__${ym}__${student.group}__${allLogs.length}__${holidays.length}__${manualMonthlyStats.length}__${monthlyHistory.length}`;
+  if (_statsCache.has(cacheKey)) return _statsCache.get(cacheKey);
 
-      const manual = findManualStatForStudent(student, ym);
-      if (manual) {
-        const verdi = Number(manual.verdi ?? manual.setor ?? 0) || 0;
-        const vermedi = Number(manual.vermedi ?? manual.vermeyen ?? 0) || 0;
-        const hususi = Number(manual.hususi ?? manual.hususiDurum ?? manual.izinHasta ?? 0) || 0;
-        const totalWorkDays = Number(manual.toplamDersGunu ?? manual.totalDays ?? (verdi + vermedi + hususi)) || (verdi + vermedi + hususi);
-        const result = { verdi, vermedi, hususi, totalWorkDays };
-        _statsCache.set(cacheKey, result);
-        return result;
-      }
+  const manual = findManualStatForStudent(student, ym);
+  if (manual) {
+    const verdi = Number(manual.verdi ?? manual.setor ?? 0) || 0;
+    const vermedi = Number(manual.vermedi ?? manual.vermeyen ?? 0) || 0;
+    const hususi = Number(manual.hususi ?? manual.hususiDurum ?? manual.izinHasta ?? 0) || 0;
+    const totalWorkDays = Number(manual.toplamDersGunu ?? manual.totalDays ?? (verdi + vermedi + hususi)) || (verdi + vermedi + hususi);
+    const result = { verdi, vermedi, hususi, totalWorkDays };
+    _statsCache.set(cacheKey, result);
+    return result;
+  }
 
-      let verdi = 0, vermedi = 0, hususi = 0;
-      for (let i = 0; i < allLogs.length; i++) {
-        const l = allLogs[i];
-        if (String(l.studentId) !== String(student.id) || l.date.slice(0, 7) !== ym) continue;
-        if (parseISO(l.date).getDay() === 0) continue;
-        const sched = getScheduleMatchForStudentOnDate(student, l.date);
-        if (sched && sched.type === "KONTROL_3AY") { hususi++; continue; }
-        if (sched && sched.type === "TATIL") continue;
-        if (l.status === "Setor" || l.status === "Verdi") verdi++;
-        else if (l.status === "Tidak Setor" || l.status === "Vermedi") vermedi++;
-        else if (l.status === "Izin" || l.status === "Sakit" || l.status === "Hususi") hususi++;
-      }
+  // Coba dari allLogs (bulan ini)
+  let hasLogsForMonth = false;
+  let verdi = 0, vermedi = 0, hususi = 0;
+  for (let i = 0; i < allLogs.length; i++) {
+    const l = allLogs[i];
+    if (String(l.studentId) !== String(student.id) || l.date.slice(0, 7) !== ym) continue;
+    hasLogsForMonth = true;
+    if (parseISO(l.date).getDay() === 0) continue;
+    const sched = getScheduleMatchForStudentOnDate(student, l.date);
+    if (sched && sched.type === "KONTROL_3AY") { hususi++; continue; }
+    if (sched && sched.type === "TATIL") continue;
+    if (l.status === "Setor" || l.status === "Verdi") verdi++;
+    else if (l.status === "Tidak Setor" || l.status === "Vermedi") vermedi++;
+    else if (l.status === "Izin" || l.status === "Sakit" || l.status === "Hususi") hususi++;
+  }
 
-      const result = { verdi, vermedi, hususi, totalWorkDays: verdi + vermedi + hususi };
-      _statsCache.set(cacheKey, result);
-      return result;
-    }
+  if (hasLogsForMonth) {
+    const result = { verdi, vermedi, hususi, totalWorkDays: verdi + vermedi + hususi };
+    _statsCache.set(cacheKey, result);
+    return result;
+  }
 
+  // Fallback ke monthlyHistory (bulan lalu)
+  const mh = monthlyHistory.find(m => String(m.studentId) === String(student.id) && m.month === ym);
+  if (mh) {
+    const result = {
+      verdi: Number(mh.verdi) || 0,
+      vermedi: Number(mh.vermedi) || 0,
+      hususi: Number(mh.hususi) || 0,
+      totalWorkDays: (Number(mh.verdi) || 0) + (Number(mh.vermedi) || 0) + (Number(mh.hususi) || 0)
+    };
+    _statsCache.set(cacheKey, result);
+    return result;
+  }
+
+  const result = { verdi: 0, vermedi: 0, hususi: 0, totalWorkDays: 0 };
+  _statsCache.set(cacheKey, result);
+  return result;
+}
     function buildBengaliParentReport(student, ym) {
       const grp = getGroupObj(student.group);
       const stats = computeMonthlyStatsForStudent(student, ym);
