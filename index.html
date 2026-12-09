@@ -2068,46 +2068,61 @@
     });
 
     document.getElementById("saveGunlukBtn").addEventListener("click", async () => {
-      if (!selectedGunlukGroupId) return;
-      const btn = document.getElementById("saveGunlukBtn");
-      btn.disabled = true;
-      try {
-        const list = getStudentsByGroup(selectedGunlukGroupId);
-        const records = list.map((st) => {
-          const entry = dailyEntries[st.id] || { status: "Setor" };
-          const sched = getScheduleMatchForStudentOnDate(st, currentDate);
-          const finalStatus = (sched && sched.type === "KONTROL_3AY") ? "Izin" : entry.status;
-          return {
-            id: st.id,
-            name: st.name,
-            status: finalStatus,
-            juz: Math.max(1, Number(st.juz) || 1),
-            tur: Math.max(1, Number(st.tur) || 1)
-          };
-        });
+  if (!selectedGunlukGroupId) return;
+  
+  const list = getStudentsByGroup(selectedGunlukGroupId);
+  
+  // --- VALIDASI: Cek apakah ada yang belum diisi ---
+  const missingStatus = list.some(st => !dailyEntries[st.id] || !dailyEntries[st.id].status);
+  if (missingStatus) {
+    showToast("⚠️ Lütfen tüm talebeler için durum seçin! (Setor/Vermedi/İzin/Hasta)");
+    return;
+  }
+  // -------------------------------------------------
 
-        const res = await fetchWithTimeout((SCRIPT_URL || "").trim(), {
-          method: "POST",
-          body: JSON.stringify({
-            action: "saveAttendance",
-            pin: currentPin,
-            date: currentDate,
-            groupId: selectedGunlukGroupId,
-            records
-          })
-        });
-        const data = await parseSafeJson(res);
-        if (!data.ok) throw new Error(data.error || "Kaydedilemedi.");
-
-        applySavePayload(data, currentDate, records, selectedGunlukGroupId);
-        renderGunlukDetailPage();
-        playAllahRaziOlsun();
-      } catch (err) {
-        showToast("Hata: " + err.message);
-      } finally {
-        btn.disabled = false;
-      }
+  const btn = document.getElementById("saveGunlukBtn");
+  btn.disabled = true;
+  try {
+    const records = list.map((st) => {
+      const entry = dailyEntries[st.id];
+      const sched = getScheduleMatchForStudentOnDate(st, currentDate);
+      const finalStatus = (sched && sched.type === "KONTROL_3AY") ? "Izin" : entry.status;
+      return {
+        id: st.id,
+        name: st.name,
+        status: finalStatus,
+        juz: Math.max(1, Number(entry.juz) || 1),
+        tur: Math.max(1, Number(entry.tur) || 1)
+      };
     });
+
+    const res = await fetchWithTimeout((SCRIPT_URL || "").trim(), {
+      method: "POST",
+      body: JSON.stringify({
+        action: "saveAttendance",
+        pin: currentPin,
+        date: currentDate,
+        groupId: selectedGunlukGroupId,
+        records
+      })
+    });
+    const data = await parseSafeJson(res);
+    if (!data.ok) throw new Error(data.error || "Kaydedilemedi.");
+
+    applySavePayload(data, currentDate, records, selectedGunlukGroupId);
+    
+    // Panggil ulang loadData agar Juz terbaru dari server ter-load
+    hasFetchedInitialData = false; 
+    await loadData(currentDate, true); 
+    
+    renderGunlukDetailPage();
+    playAllahRaziOlsun();
+  } catch (err) {
+    showToast("Hata: " + err.message);
+  } finally {
+    btn.disabled = false;
+  }
+});
 
     document.getElementById("waGunlukBtn").addEventListener("click", () => {
       if (!selectedGunlukGroupId) return;
