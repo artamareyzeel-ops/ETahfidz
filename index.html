@@ -2072,13 +2072,12 @@
   
   const list = getStudentsByGroup(selectedGunlukGroupId);
   
-  // --- VALIDASI: Cek apakah ada yang belum diisi ---
+  // --- VALIDASI KOSONG ---
   const missingStatus = list.some(st => !dailyEntries[st.id] || !dailyEntries[st.id].status);
   if (missingStatus) {
     showToast("⚠️ Lütfen tüm talebeler için durum seçin! (Setor/Vermedi/İzin/Hasta)");
     return;
   }
-  // -------------------------------------------------
 
   const btn = document.getElementById("saveGunlukBtn");
   btn.disabled = true;
@@ -2087,10 +2086,16 @@
       const entry = dailyEntries[st.id];
       const sched = getScheduleMatchForStudentOnDate(st, currentDate);
       const finalStatus = (sched && sched.type === "KONTROL_3AY") ? "Izin" : entry.status;
+      
+      // CARI STATUS SEBELUMNYA DARI LOG YANG ADA DI MEMORI
+      const prevLog = allLogs.find(l => l.date === currentDate && String(l.studentId) === String(st.id));
+      const prevStatus = prevLog ? prevLog.status : "";
+
       return {
         id: st.id,
         name: st.name,
         status: finalStatus,
+        prevStatus: prevStatus, // <--- Kirim status lama ke Backend
         juz: Math.max(1, Number(entry.juz) || 1),
         tur: Math.max(1, Number(entry.tur) || 1)
       };
@@ -2111,7 +2116,6 @@
 
     applySavePayload(data, currentDate, records, selectedGunlukGroupId);
     
-    // Panggil ulang loadData agar Juz terbaru dari server ter-load
     hasFetchedInitialData = false; 
     await loadData(currentDate, true); 
     
@@ -2123,7 +2127,7 @@
     btn.disabled = false;
   }
 });
-
+    
     document.getElementById("waGunlukBtn").addEventListener("click", () => {
       if (!selectedGunlukGroupId) return;
       openWhatsAppWithMessage(buildWhatsAppMessage(), "");
