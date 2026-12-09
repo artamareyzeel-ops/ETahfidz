@@ -1180,26 +1180,28 @@
     }
 
     function buildDailyEntriesForDate(dateStr, serverDailyStatus) {
-      const next = {};
-      students.forEach((st) => {
-        const srv = serverDailyStatus && serverDailyStatus[st.id];
-        next[st.id] = {
-          status: srv ? (srv.status || "Setor") : "Setor",
-          juz: Number(st.juz) || 1,
-          tur: Number(st.tur) || 1
-        };
-      });
+  const next = {};
+  students.forEach((st) => {
+    // Cari apakah di tanggal ini sudah ada log sebelumnya
+    const existingLog = allLogs.find(l => l.date === dateStr && String(l.studentId) === String(st.id));
+    
+    // Jika ada log, pakai data log. Jika tidak, status KOSONG ("")
+    const srv = serverDailyStatus && serverDailyStatus[st.id];
+    let finalStatus = "";
+    
+    if (existingLog) finalStatus = existingLog.status;
+    else if (srv && srv.status) finalStatus = srv.status;
 
-      if (!serverDailyStatus && allLogs.length) {
-        for (let i = 0; i < allLogs.length; i++) {
-          const l = allLogs[i];
-          if (l.date === dateStr && next[l.studentId]) {
-            next[l.studentId].status = l.status || "Setor";
-          }
-        }
-      }
-      dailyEntries = next;
-    }
+    next[st.id] = {
+      status: finalStatus, 
+      // Jika ada log, pakai Juz saat itu. Jika tidak, pakai Juz terbaru dari Master Data siswa
+      juz: existingLog ? existingLog.juz : (Number(st.juz) || 1),
+      tur: existingLog ? existingLog.tur : (Number(st.tur) || 1)
+    };
+  });
+
+  dailyEntries = next;
+}
 
    async function loadData(dateStr, forceServer = false) {
   const cleanUrl = (SCRIPT_URL || "").trim();
