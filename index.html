@@ -595,10 +595,6 @@
         <button id="backFromYoneticiPanelBtn" class="back-btn" type="button">← Ana Sayfa</button>
       </div>
       <div class="student-card" style="margin-bottom:10px;">
-        <span class="field-lbl">✨ Günün Sözü (Ana Sayfa)</span>
-        <textarea id="mutiaraEditInput" rows="2" placeholder="Günün sözünü yazın..."></textarea>
-      </div>
-      <div class="student-card" style="margin-bottom:10px;">
         <span class="field-lbl">➕ Yeni Grup Ekle</span>
         <div class="talebe-edit-row" style="grid-template-columns: 1fr 1fr 78px;">
           <div>
@@ -2070,13 +2066,18 @@
       applyServerPayload(data, currentDate, { skipDailyRebuild: true });
     }
 
-    document.getElementById("saveYoneticiBtn").addEventListener("click", async () => {
+        document.getElementById("saveYoneticiBtn").addEventListener("click", async () => {
       const btn = document.getElementById("saveYoneticiBtn");
       btn.disabled = true;
       try {
         const soz = mutiaraEditInput.value.trim() || "Kur'an kalbin nurudur; her gün bir yaprak bile olsa onunla diril.";
         try { localStorage.setItem(STORAGE_KEYS.mutiara, soz); } catch (_) {}
-        mutiaraDisplay.textContent = `"${soz}"`;
+        
+        // TAMBAHKAN PENGAMAN INI (if mutiaraDisplay)
+        if (mutiaraDisplay) {
+          mutiaraDisplay.textContent = `"${soz}"`;
+        }
+        
         await saveAllConfigAndStudents();
         playAllahRaziOlsun();
       } catch (err) {
