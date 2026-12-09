@@ -694,14 +694,10 @@
       izin: String.fromCodePoint(0x1F4CC),
       hasta: String.fromCodePoint(0x1F912),
       flowers: [
-        String.fromCodePoint(0x1FAB7),
-        String.fromCodePoint(0x1F339),
-        String.fromCodePoint(0x1F337),
-        String.fromCodePoint(0x1F33A),
-        String.fromCodePoint(0x1F338),
-        String.fromCodePoint(0x1F33C),
-        String.fromCodePoint(0x1F33B),
-        String.fromCodePoint(0x1F490)
+        String.fromCodePoint(0x1FAB7), String.fromCodePoint(0x1F339),
+        String.fromCodePoint(0x1F337), String.fromCodePoint(0x1F33A),
+        String.fromCodePoint(0x1F338), String.fromCodePoint(0x1F33C),
+        String.fromCodePoint(0x1F33B), String.fromCodePoint(0x1F490)
       ]
     };
 
@@ -745,7 +741,6 @@
     let hasFetchedInitialData = false;
     let historyLoaded = false;
 
-    // === CACHE STATISTIK (memoization) ===
     const _statsCache = new Map();
     const _missingCache = new Map();
 
@@ -822,43 +817,25 @@
     }
 
     const BENGALI_NAME_DICT = {
-      'muhammad': 'মুহাম্মদ', 'mohammad': 'মোহাম্মদ', 'mohammed': 'মোহাম্মদ',
-      'muhammod': 'মুহাম্মদ', 'mohammod': 'মোহাম্মদ',
-      'ahmad': 'আহমদ', 'ahmed': 'আহমেদ',
-      'abdullah': 'আব্দুল্লাহ', 'abdul': 'আব্দুল', 'abdur': 'আব্দুর', 'abdus': 'আব্দুস',
-      'rahman': 'রহমান', 'rahim': 'রহিম', 'karim': 'করিম', 'kareem': 'করিম',
-      'rahima': 'রহিমা', 'karima': 'করিমা',
-      'fatima': 'ফাতিমা', 'fatema': 'ফাতেমা', 'fatma': 'ফাতমা',
-      'ayesha': 'আয়েশা', 'aisha': 'আয়েশা', 'aysha': 'আয়েশা',
-      'khadija': 'খাদিজা', 'khadijah': 'খাদিজা',
-      'hasan': 'হাসান', 'hassan': 'হাসান',
-      'hossain': 'হোসেন', 'hussain': 'হুসাইন', 'husain': 'হুসাইন', 'hosen': 'হোসেন',
-      'ali': 'আলী', 'omar': 'ওমর', 'umar': 'ওমর',
-      'usman': 'উসমান', 'othman': 'ওসমান', 'osman': 'ওসমান',
-      'ibrahim': 'ইব্রাহিম', 'ismail': 'ইসমাইল',
-      'yusuf': 'ইউসুফ', 'musa': 'মুসা', 'isa': 'ঈসা', 'essa': 'ঈসা',
-      'sulaiman': 'সুলাইমান', 'suleiman': 'সুলাইমান', 'solaiman': 'সোলাইমান',
-      'dawud': 'দাউদ', 'daud': 'দাউদ',
-      'zakaria': 'জাকারিয়া', 'zakariya': 'জাকারিয়া', 'yahya': 'ইয়াহিয়া',
-      'amin': 'আমিন', 'ameen': 'আমিন', 'aminul': 'আমিনুল',
-      'islam': 'ইসলাম', 'islamul': 'ইসলামুল',
-      'haque': 'হক', 'haq': 'হক', 'huq': 'হক',
-      'khan': 'খান', 'khatun': 'খাতুন', 'begum': 'বেগম',
-      'siddique': 'সিদ্দিক', 'siddiq': 'সিদ্দিক', 'siddiqui': 'সিদ্দিকী',
-      'akhtar': 'আখতার', 'akter': 'আক্তার', 'jahan': 'জাহান',
-      'nur': 'নূর', 'noor': 'নূর', 'nurul': 'নুরুল',
-      'hafiz': 'হাফিজ', 'hafez': 'হাফেজ',
-      'ahmet': 'আহমেত', 'mehmet': 'মেহমেত', 'mustafa': 'মুস্তফা',
-      'ayse': 'আয়শে', 'emine': 'এমিনে', 'huseyin': 'হুসেইন',
-      'hussein': 'হুসেইন'
+      'muhammad': 'মুহাম্মদ', 'mohammad': 'মোহাম্মদ', 'mohammed': 'মোহাম্মদ', 'muhammod': 'মুহাম্মদ', 'mohammod': 'মোহাম্মদ',
+      'ahmad': 'আহমদ', 'ahmed': 'আহমেদ', 'abdullah': 'আব্দুল্লাহ', 'abdul': 'আব্দুল', 'abdur': 'আব্দুর', 'abdus': 'আব্দুস',
+      'rahman': 'রহমান', 'rahim': 'রহিম', 'karim': 'করিম', 'kareem': 'করিম', 'rahima': 'রহিমা', 'karima': 'করিমা',
+      'fatima': 'ফাতিমা', 'fatema': 'ফাতেমা', 'fatma': 'ফাতমা', 'ayesha': 'আয়েশা', 'aisha': 'আয়েশা', 'aysha': 'আয়েশা',
+      'khadija': 'খাদিজা', 'khadijah': 'খাদিজা', 'hasan': 'হাসান', 'hassan': 'হাসান', 'hossain': 'হোসেন', 'hussain': 'হুসাইন',
+      'husain': 'হুসাইন', 'hosen': 'হোসেন', 'ali': 'আলী', 'omar': 'ওমর', 'umar': 'ওমর', 'usman': 'উসমান', 'othman': 'ওসমান',
+      'osman': 'ওসমান', 'ibrahim': 'ইব্রাহিম', 'ismail': 'ইসমাইল', 'yusuf': 'ইউসুফ', 'musa': 'মুসা', 'isa': 'ঈসা', 'essa': 'ঈসা',
+      'sulaiman': 'সুলাইমান', 'suleiman': 'সুলাইমান', 'solaiman': 'সোলাইমান', 'dawud': 'দাউদ', 'daud': 'দাউদ',
+      'zakaria': 'জাকারিয়া', 'zakariya': 'জাকারিয়া', 'yahya': 'ইয়াহিয়া', 'amin': 'আমিন', 'ameen': 'আমিন', 'aminul': 'আমিনুল',
+      'islam': 'ইসলাম', 'islamul': 'ইসলামুল', 'haque': 'হক', 'haq': 'হক', 'huq': 'হক', 'khan': 'খান', 'khatun': 'খাতুন',
+      'begum': 'বেগম', 'siddique': 'সিদ্দিক', 'siddiq': 'সিদ্দিক', 'siddiqui': 'সিদ্দিকী', 'akhtar': 'আখতার', 'akter': 'আক্তার',
+      'jahan': 'জাহান', 'nur': 'নূর', 'noor': 'নূর', 'nurul': 'নুরুল', 'hafiz': 'হাফিজ', 'hafez': 'হাফেজ',
+      'ahmet': 'আহমেত', 'mehmet': 'মেহমেত', 'mustafa': 'মুস্তফা', 'ayse': 'আয়শে', 'emine': 'এমিনে', 'huseyin': 'হুসেইন', 'hussein': 'হুসেইন'
     };
 
     function transliterateLatinToBengali(input) {
       if (!input || typeof input !== "string") return "";
       if (/[\u0980-\u09FF]/.test(input)) return input;
-
       const digitMap = { '0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯' };
-
       const C = { 'kh':'খ','gh':'ঘ','chh':'ছ','ch':'চ','jh':'ঝ','th':'থ','dh':'ধ','ph':'ফ','bh':'ভ','sh':'শ','ss':'ষ','ng':'ঙ','ny':'ঞ','k':'ক','g':'গ','j':'জ','z':'জ','t':'ত','d':'দ','n':'ন','p':'প','f':'ফ','b':'ব','v':'ভ','m':'ম','y':'য','r':'র','l':'ল','s':'স','h':'হ','q':'ক','x':'ক্স','w':'ও' };
       const VI = { 'aa':'আ','a':'আ','ee':'ঈ','ii':'ঈ','i':'ই','oo':'ঊ','uu':'ঊ','u':'উ','ai':'ঐ','e':'এ','au':'ঔ','ou':'ঔ','o':'ও' };
       const VK = { 'aa':'া','a':'','ee':'ী','ii':'ী','i':'ি','oo':'ূ','uu':'ূ','u':'ু','ai':'ৈ','e':'ে','au':'ৌ','ou':'ৌ','o':'ো' };
@@ -866,16 +843,13 @@
       function translitWord(w) {
         const lower = w.toLowerCase();
         if (BENGALI_NAME_DICT[lower]) return BENGALI_NAME_DICT[lower];
-        let out = "";
-        let i = 0;
+        let out = "", i = 0;
         while (i < lower.length) {
           let matched = false;
           for (let len = 3; len >= 1; len--) {
             const s = lower.substr(i, len);
             if (C[s]) {
-              out += C[s];
-              i += len;
-              matched = true;
+              out += C[s]; i += len; matched = true;
               for (let vlen = 2; vlen >= 1; vlen--) {
                 const vs = lower.substr(i, vlen);
                 if (VK[vs] !== undefined) { out += VK[vs]; i += vlen; break; }
@@ -893,7 +867,6 @@
         }
         return out;
       }
-
       return input.split(/(\s+)/).map(part => {
         if (/^\s+$/.test(part)) return part;
         if (/[a-zA-Z]/.test(part)) return translitWord(part);
@@ -901,15 +874,10 @@
       }).join("");
     }
 
-    function normName(s) {
-      return String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
-    }
+    function normName(s) { return String(s || "").trim().toLowerCase().replace(/\s+/g, " "); }
 
     function navigateTo(targetPage) {
-      ALL_PAGES.forEach((p) => {
-        p.classList.add("hidden");
-        p.classList.remove("page-transition");
-      });
+      ALL_PAGES.forEach((p) => { p.classList.add("hidden"); p.classList.remove("page-transition"); });
       targetPage.classList.remove("hidden");
       void targetPage.offsetWidth;
       targetPage.classList.add("page-transition");
@@ -927,12 +895,9 @@
     function playAllahRaziOlsun() {
       blessingOverlay.classList.remove("hidden");
       clearTimeout(playAllahRaziOlsun._timer);
-      playAllahRaziOlsun._timer = setTimeout(() => {
-        blessingOverlay.classList.add("hidden");
-      }, 1600);
+      playAllahRaziOlsun._timer = setTimeout(() => { blessingOverlay.classList.add("hidden"); }, 1600);
     }
 
-    // === LOADING OVERLAY ===
     function showLoadingOverlay(message = "Sunucuya bağlanılıyor...") {
       let overlay = document.getElementById("globalLoadingOverlay");
       if (!overlay) {
@@ -957,9 +922,7 @@
       showLoadingOverlay._timer = setInterval(() => {
         sec++;
         const sub = document.getElementById("loadingOverlaySub");
-        if (sub) {
-          sub.textContent = sec < 3 ? "Lütfen bekleyin..." : sec < 6 ? `Hâlâ yükleniyor... (${sec}s)` : `Sunucu yavaş yanıt veriyor... (${sec}s)`;
-        }
+        if (sub) sub.textContent = sec < 3 ? "Lütfen bekleyin..." : sec < 6 ? `Hâlâ yükleniyor... (${sec}s)` : `Sunucu yavaş yanıt veriyor... (${sec}s)`;
       }, 1000);
     }
 
@@ -1033,11 +996,8 @@
 
     async function parseSafeJson(response) {
       const rawText = await response.text();
-      try {
-        return JSON.parse(rawText);
-      } catch (_) {
-        throw new Error("Sunucu yanıtı okunamadı. Apps Script URL bağlantısını kontrol edin.");
-      }
+      try { return JSON.parse(rawText); }
+      catch (_) { throw new Error("Sunucu yanıtı okunamadı. Apps Script URL bağlantısını kontrol edin."); }
     }
 
     function getScheduleMatchForStudentOnDate(student, isoStr) {
@@ -1108,35 +1068,34 @@
     }
     function getStudentsByGroup(gid) { return students.filter((s) => (s.group || groups[0].id) === gid); }
 
-    // === APPLY SERVER PAYLOAD (login / getInitialData) ===
     function applyServerPayload(data, targetDate, opts = {}) {
-  if (Array.isArray(data.groups) && data.groups.length) {
-    groups = data.groups.map((g, idx) => ({
-      id: String(g.id || `Grup ${idx + 1}`).trim(),
-      title: String(g.title || g.id || `Grup ${idx + 1}`).trim(),
-      leader: String(g.leader || `Hoca ${idx + 1}`).trim(),
-      flower: String(g.flower || EMOJI.flowers[idx % EMOJI.flowers.length]).trim()
-    }));
-  }
+      if (Array.isArray(data.groups) && data.groups.length) {
+        groups = data.groups.map((g, idx) => ({
+          id: String(g.id || `Grup ${idx + 1}`).trim(),
+          title: String(g.title || g.id || `Grup ${idx + 1}`).trim(),
+          leader: String(g.leader || `Hoca ${idx + 1}`).trim(),
+          flower: String(g.flower || EMOJI.flowers[idx % EMOJI.flowers.length]).trim()
+        }));
+      }
 
-  students = (data.students || []).map((st) => ({
-    ...st,
-    group: String(st.group || groups[0].id).trim(),
-    waPhone: String(st.waPhone || st.phone || st.veliPhone || "").trim()
-  }));
-  if (Array.isArray(data.holidays)) holidays = data.holidays;
-  if (Array.isArray(data.logs)) allLogs = data.logs; // <--- Terima log dari login
-  if (Array.isArray(data.monthlyHistory)) monthlyHistory = data.monthlyHistory;
-  if (Array.isArray(data.manualMonthlyStats)) manualMonthlyStats = data.manualMonthlyStats;
+      students = (data.students || []).map((st) => ({
+        ...st,
+        group: String(st.group || groups[0].id).trim(),
+        waPhone: String(st.waPhone || st.phone || st.veliPhone || "").trim()
+      }));
+      if (Array.isArray(data.holidays)) holidays = data.holidays;
+      if (Array.isArray(data.logs)) allLogs = data.logs;
+      if (Array.isArray(data.monthlyHistory)) monthlyHistory = data.monthlyHistory;
+      if (Array.isArray(data.manualMonthlyStats)) manualMonthlyStats = data.manualMonthlyStats;
 
-  syncGroups();
-  if (!opts.skipDailyRebuild) buildDailyEntriesForDate(targetDate, data.dailyStatus || null);
+      syncGroups();
+      if (!opts.skipDailyRebuild) buildDailyEntriesForDate(targetDate, data.dailyStatus || null);
 
-  _statsCache.clear();
-  _missingCache.clear();
-  historyLoaded = false;
-}
-    // === APPLY SAVE PAYLOAD (save attendance / save students) ===
+      _statsCache.clear();
+      _missingCache.clear();
+      historyLoaded = false;
+    }
+
     function applySavePayload(data, dateStr, records, groupId) {
       if (Array.isArray(data.groups) && data.groups.length) {
         groups = data.groups.map((g, idx) => ({
@@ -1157,7 +1116,6 @@
 
       syncGroups();
 
-      // Update allLogs lokal dari records yang baru disimpan
       if (records && records.length && dateStr) {
         const ids = new Set(records.map(r => String(r.id)));
         allLogs = allLogs.filter(l => !(l.date === dateStr && ids.has(String(l.studentId))));
@@ -1180,152 +1138,105 @@
     }
 
     function buildDailyEntriesForDate(dateStr, serverDailyStatus) {
-  const next = {};
-  
-  // Urutkan allLogs
-  const sortedLogs = [...allLogs].sort((a,b) => a.date.localeCompare(b.date));
-
-  students.forEach((st) => {
-    // Cari log pada tanggal ini
-    const existingLog = allLogs.find(l => l.date === dateStr && String(l.studentId) === String(st.id));
-    
-    let finalStatus = "";
-    let finalJuz = st.juz;
-    let finalTur = st.tur;
-
-    if (existingLog) {
-      finalStatus = existingLog.status;
-      finalJuz = existingLog.juz;
-      finalTur = existingLog.tur;
-    } else {
-      // Jika tidak ada log di tanggal ini, tebak Juz-nya!
-      // Cari log pertama SETELAH tanggal ini
-      const nextLog = sortedLogs.find(l => l.date > dateStr && String(l.studentId) === String(st.id));
-      
-      if (nextLog) {
-        // Karena kita punya log setelahnya (misal tgl 9 Juz 7 Setor),
-        // maka tgl 8 (jika setor) Juz 6.
-        // Mundur 1 Juz untuk setiap log SETOR di depannya? 
-        // Lebih aman: tgl 9 Juz 7, maka tgl 8 Juz 6.
-        let guessJuz = nextLog.juz;
-        if (nextLog.status === "Setor") guessJuz -= 1; // Jika besoknya Setor, hari ini Juz 1 lebih rendah
-        // Jika nextLog bukan Setor, Juz tgl 8 sama dengan tgl 9.
+      const next = {};
+      students.forEach((st) => {
+        const existingLog = allLogs.find(l => l.date === dateStr && String(l.studentId) === String(st.id));
+        const srv = serverDailyStatus && serverDailyStatus[st.id];
+        let finalStatus = "";
         
-        // Tapi ini belum tentu benar jika jaraknya beberapa hari. 
-        // Cara paling akurat: Cari log terakhir SEBELUM tanggal ini.
-        const prevLog = [...sortedLogs].reverse().find(l => l.date < dateStr && String(l.studentId) === String(st.id));
-        if (prevLog) {
-           let guessFromPrev = prevLog.juz;
-           if (prevLog.status === "Setor") guessFromPrev += 1; // Jika kmrn setor, hari ini naik 1
-           finalJuz = guessFromPrev;
-        } else {
-           finalJuz = Math.max(1, guessJuz);
-        }
-      } else {
-        // Jika tidak ada log setelahnya, cari log sebelum nya
-        const prevLog = [...sortedLogs].reverse().find(l => l.date < dateStr && String(l.studentId) === String(st.id));
-        if (prevLog) {
-           finalJuz = prevLog.juz;
-           if (prevLog.status === "Setor") finalJuz += 1;
-        } else {
-           finalJuz = st.juz; // Default master
-        }
+        if (existingLog) finalStatus = existingLog.status;
+        else if (srv && srv.status) finalStatus = srv.status;
+
+        next[st.id] = {
+          status: finalStatus, 
+          juz: existingLog ? existingLog.juz : (Number(st.juz) || 1),
+          tur: existingLog ? existingLog.tur : (Number(st.tur) || 1)
+        };
+      });
+      dailyEntries = next;
+    }
+
+    async function loadData(dateStr, forceServer = false) {
+      const cleanUrl = (SCRIPT_URL || "").trim();
+      if (!cleanUrl || cleanUrl.startsWith("BURAYA_")) throw new Error("Sunucu adresi ayarlanmamış.");
+
+      currentDate = dateStr;
+      datePicker.value = currentDate;
+      turkishDateDisplay.textContent = formatTurkishDate(currentDate);
+
+      const todayMonth = getTodayISO().slice(0, 7);
+      if (!forceServer && hasFetchedInitialData && currentDate.slice(0, 7) === todayMonth) {
+        buildDailyEntriesForDate(currentDate, null);
+        return;
+      }
+
+      const url = `${cleanUrl}?action=getLoginData&pin=${encodeURIComponent(currentPin)}&date=${encodeURIComponent(currentDate)}`;
+      const res = await fetchWithTimeout(url, {}, 10000);
+      const data = await parseSafeJson(res);
+      if (!data.ok) throw new Error(data.error || "Hatalı PIN kodu!");
+
+      hasFetchedInitialData = true;
+      applyServerPayload(data, currentDate);
+    }
+
+    async function loadHistoryIfNeeded() {
+      if (historyLoaded) return true;
+      const cleanUrl = (SCRIPT_URL || "").trim();
+      if (!cleanUrl) return false;
+      try {
+        showLoadingOverlay("Geçmiş veri yükleniyor...");
+        const url = `${cleanUrl}?action=getHistory&pin=${encodeURIComponent(currentPin)}`;
+        const res = await fetchWithTimeout(url, {}, 12000);
+        const data = await parseSafeJson(res);
+        if (!data.ok) throw new Error(data.error || "Geçmiş veri yüklenemedi");
+        if (Array.isArray(data.logs)) allLogs = data.logs;
+        if (Array.isArray(data.monthlyHistory)) monthlyHistory = data.monthlyHistory;
+        if (Array.isArray(data.manualMonthlyStats)) manualMonthlyStats = data.manualMonthlyStats;
+        _statsCache.clear();
+        _missingCache.clear();
+        historyLoaded = true;
+        hideLoadingOverlay();
+        return true;
+      } catch (err) {
+        hideLoadingOverlay();
+        showToast("Geçmiş veri hatası: " + err.message);
+        return false;
       }
     }
 
-    next[st.id] = {
-      status: finalStatus, 
-      juz: finalJuz,
-      tur: finalTur
-    };
-  });
+    function getMissingDatesForGroup(groupId, ym) {
+      const cacheKey = `${groupId}__${ym}__${allLogs.length}__${holidays.length}`;
+      if (_missingCache.has(cacheKey)) return _missingCache.get(cacheKey);
 
-  dailyEntries = next;
-}
+      const todayMonth = getTodayISO().slice(0, 7);
+      if (ym !== todayMonth) {
+        _missingCache.set(cacheKey, []);
+        return [];
+      }
 
-   async function loadData(dateStr, forceServer = false) {
-  const cleanUrl = (SCRIPT_URL || "").trim();
-  if (!cleanUrl || cleanUrl.startsWith("BURAYA_")) throw new Error("Sunucu adresi ayarlanmamış.");
+      const [y, m] = ym.split("-").map(Number);
+      const lastDayOfMonth = new Date(y, m, 0).getDate();
+      const todayISO = getTodayISO();
+      let maxDay = Math.min(lastDayOfMonth, Number(todayISO.slice(8, 10)));
 
-  currentDate = dateStr;
-  datePicker.value = currentDate;
-  turkishDateDisplay.textContent = formatTurkishDate(currentDate);
+      const grpStudents = getStudentsByGroup(groupId);
+      if (!grpStudents.length) { _missingCache.set(cacheKey, []); return []; }
 
-  // KUNCI: Jika masih di bulan yang sama, TIDAK PERLU ke server!
-  const todayMonth = getTodayISO().slice(0, 7);
-  if (!forceServer && hasFetchedInitialData && currentDate.slice(0, 7) === todayMonth) {
-    buildDailyEntriesForDate(currentDate, null);
-    return;
-  }
+      const idSet = new Set(grpStudents.map((s) => String(s.id)));
+      const loggedByDate = new Set();
+      for (let i = 0; i < allLogs.length; i++) {
+        if (idSet.has(String(allLogs[i].studentId))) loggedByDate.add(allLogs[i].date);
+      }
 
-  const url = `${cleanUrl}?action=getLoginData&pin=${encodeURIComponent(currentPin)}&date=${encodeURIComponent(currentDate)}`;
-  const res = await fetchWithTimeout(url, {}, 10000);
-  const data = await parseSafeJson(res);
-  if (!data.ok) throw new Error(data.error || "Hatalı PIN kodu!");
-
-  hasFetchedInitialData = true;
-  applyServerPayload(data, currentDate);
-}
-
-    // === LAZY LOAD HISTORY (dipanggil saat buka Rapor/Dashboard) ===
-    async function loadHistoryIfNeeded() {
-  if (historyLoaded) return true;
-  const cleanUrl = (SCRIPT_URL || "").trim();
-  if (!cleanUrl) return false;
-  try {
-    showLoadingOverlay("Geçmiş veri yükleniyor...");
-    const url = `${cleanUrl}?action=getHistory&pin=${encodeURIComponent(currentPin)}`;
-    const res = await fetchWithTimeout(url, {}, 12000);
-    const data = await parseSafeJson(res);
-    if (!data.ok) throw new Error(data.error || "Geçmiş veri yüklenemedi");
-    if (Array.isArray(data.logs)) allLogs = data.logs;
-    if (Array.isArray(data.monthlyHistory)) monthlyHistory = data.monthlyHistory;
-    if (Array.isArray(data.manualMonthlyStats)) manualMonthlyStats = data.manualMonthlyStats;
-    _statsCache.clear();
-    _missingCache.clear();
-    historyLoaded = true;
-    hideLoadingOverlay();
-    return true;
-  } catch (err) {
-    hideLoadingOverlay();
-    showToast("Geçmiş veri hatası: " + err.message);
-    return false;
-  }
-}
-
-  function getMissingDatesForGroup(groupId, ym) {
-  const cacheKey = `${groupId}__${ym}__${allLogs.length}__${holidays.length}`;
-  if (_missingCache.has(cacheKey)) return _missingCache.get(cacheKey);
-
-  const todayMonth = getTodayISO().slice(0, 7);
-  if (ym !== todayMonth) {
-    _missingCache.set(cacheKey, []);
-    return [];
-  }
-
-  const [y, m] = ym.split("-").map(Number);
-  const lastDayOfMonth = new Date(y, m, 0).getDate();
-  const todayISO = getTodayISO();
-  let maxDay = Math.min(lastDayOfMonth, Number(todayISO.slice(8, 10)));
-
-  const grpStudents = getStudentsByGroup(groupId);
-  if (!grpStudents.length) { _missingCache.set(cacheKey, []); return []; }
-
-  const idSet = new Set(grpStudents.map((s) => String(s.id)));
-  const loggedByDate = new Set();
-  for (let i = 0; i < allLogs.length; i++) {
-    if (idSet.has(String(allLogs[i].studentId))) loggedByDate.add(allLogs[i].date);
-  }
-
-  const missing = [];
-  for (let d = 1; d <= maxDay; d++) {
-    const iso = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-    if (isHolidayISO(iso)) continue;
-    if (!loggedByDate.has(iso)) missing.push(iso);
-  }
-  _missingCache.set(cacheKey, missing);
-  return missing;
-}
+      const missing = [];
+      for (let d = 1; d <= maxDay; d++) {
+        const iso = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        if (isHolidayISO(iso)) continue;
+        if (!loggedByDate.has(iso)) missing.push(iso);
+      }
+      _missingCache.set(cacheKey, missing);
+      return missing;
+    }
 
     function renderGroupSelectionPages() {
       const gGrid = document.getElementById("gunlukGroupsGrid");
@@ -1424,7 +1335,7 @@
       } else {
         const holidayToday = isHolidayISO(currentDate);
         list.forEach((st, idx) => {
-          const entry = dailyEntries[st.id] || { status: "Setor" };
+          const entry = dailyEntries[st.id] || { status: "", juz: st.juz || 1, tur: st.tur || 1 };
           const sched = getScheduleMatchForStudentOnDate(st, currentDate);
           const isControl = sched && sched.type === "KONTROL_3AY";
           const activeStatus = isControl ? "Izin" : entry.status;
@@ -1435,7 +1346,7 @@
           const top = document.createElement("div");
           top.className = "student-top";
           const tagExtra = isControl ? " • 3 Aylık Kontrolü (İzin)" : (sched ? ` • ${sched.note || "Tatil"}` : "");
-          const entry = dailyEntries[st.id] || { juz: st.juz, tur: st.tur }; top.innerHTML = `<span class="student-name">${idx + 1}. ${st.name}</span><span class="juz-tur-pill">Cüz ${entry.juz} • Tur ${entry.tur}${tagExtra}</span>`;
+          top.innerHTML = `<span class="student-name">${idx + 1}. ${st.name}</span><span class="juz-tur-pill">Cüz ${entry.juz} • Tur ${entry.tur}${tagExtra}</span>`;
 
           const grpRow = document.createElement("div");
           grpRow.className = "status-group";
@@ -1448,7 +1359,7 @@
             btn.className = "st-btn" + (isActive ? ` ${opt.cls}` : "");
             btn.textContent = opt.label;
             btn.addEventListener("click", () => {
-              if (!dailyEntries[st.id]) dailyEntries[st.id] = { status: "Setor", juz: st.juz || 1, tur: st.tur || 1 };
+              if (!dailyEntries[st.id]) dailyEntries[st.id] = { status: "", juz: entry.juz, tur: entry.tur };
               dailyEntries[st.id].status = opt.key;
               if (!isHolidayISO(currentDate)) {
                 btnRefs.forEach((b) => {
@@ -1482,11 +1393,19 @@
         `ders veren :`
       ];
       list.forEach((st, idx) => {
-        const entry = dailyEntries[st.id] || { status: "Setor" };
+        const entry = dailyEntries[st.id] || { status: "" };
         const sched = getScheduleMatchForStudentOnDate(st, currentDate);
         const effKey = (sched && sched.type === "KONTROL_3AY") ? "Izin" : entry.status;
-        const found = STATUS_OPTIONS.find((o) => o.key === effKey) || STATUS_OPTIONS[0];
-        lines.push(`${idx + 1}. ${st.name}${found.icon}`);
+        const found = STATUS_OPTIONS.find((o) => o.key === effKey);
+        
+        let statusStr = "";
+        if (effKey === "Setor") statusStr = EMOJI.setor;
+        else if (effKey === "Tidak Setor") statusStr = EMOJI.vermeyen;
+        else if (effKey === "Izin") statusStr = EMOJI.izin;
+        else if (effKey === "Sakit") statusStr = EMOJI.hasta;
+        else statusStr = "⏳"; // Belum diisi
+
+        lines.push(`${idx + 1}. ${st.name}${statusStr}`);
       });
       return lines.join("\n");
     }
@@ -1500,10 +1419,7 @@
       document.getElementById("talebeGroupLabel").textContent = `${flower} ${grp.title} Talebe Listesi`;
       const hocaInp = document.getElementById("talebeHocaInput");
       hocaInp.value = grp.leader || "";
-      hocaInp.oninput = () => {
-        grp.leader = hocaInp.value;
-        _statsCache.clear();
-      };
+      hocaInp.oninput = () => { grp.leader = hocaInp.value; _statsCache.clear(); };
 
       const list = getStudentsByGroup(selectedTalebeGroupId);
       const tList = document.getElementById("talebeList");
@@ -1561,61 +1477,59 @@
       }) || null;
     }
 
-    // === CACHE: computeMonthlyStatsForStudent ===
     function computeMonthlyStatsForStudent(student, ym) {
-  const cacheKey = `${student.id}__${ym}__${student.group}__${allLogs.length}__${holidays.length}__${manualMonthlyStats.length}__${monthlyHistory.length}`;
-  if (_statsCache.has(cacheKey)) return _statsCache.get(cacheKey);
+      const cacheKey = `${student.id}__${ym}__${student.group}__${allLogs.length}__${holidays.length}__${manualMonthlyStats.length}__${monthlyHistory.length}`;
+      if (_statsCache.has(cacheKey)) return _statsCache.get(cacheKey);
 
-  const manual = findManualStatForStudent(student, ym);
-  if (manual) {
-    const verdi = Number(manual.verdi ?? manual.setor ?? 0) || 0;
-    const vermedi = Number(manual.vermedi ?? manual.vermeyen ?? 0) || 0;
-    const hususi = Number(manual.hususi ?? manual.hususiDurum ?? manual.izinHasta ?? 0) || 0;
-    const totalWorkDays = Number(manual.toplamDersGunu ?? manual.totalDays ?? (verdi + vermedi + hususi)) || (verdi + vermedi + hususi);
-    const result = { verdi, vermedi, hususi, totalWorkDays };
-    _statsCache.set(cacheKey, result);
-    return result;
-  }
+      const manual = findManualStatForStudent(student, ym);
+      if (manual) {
+        const verdi = Number(manual.verdi ?? manual.setor ?? 0) || 0;
+        const vermedi = Number(manual.vermedi ?? manual.vermeyen ?? 0) || 0;
+        const hususi = Number(manual.hususi ?? manual.hususiDurum ?? manual.izinHasta ?? 0) || 0;
+        const totalWorkDays = Number(manual.toplamDersGunu ?? manual.totalDays ?? (verdi + vermedi + hususi)) || (verdi + vermedi + hususi);
+        const result = { verdi, vermedi, hususi, totalWorkDays };
+        _statsCache.set(cacheKey, result);
+        return result;
+      }
 
-  // Coba dari allLogs (bulan ini)
-  let hasLogsForMonth = false;
-  let verdi = 0, vermedi = 0, hususi = 0;
-  for (let i = 0; i < allLogs.length; i++) {
-    const l = allLogs[i];
-    if (String(l.studentId) !== String(student.id) || l.date.slice(0, 7) !== ym) continue;
-    hasLogsForMonth = true;
-    if (parseISO(l.date).getDay() === 0) continue;
-    const sched = getScheduleMatchForStudentOnDate(student, l.date);
-    if (sched && sched.type === "KONTROL_3AY") { hususi++; continue; }
-    if (sched && sched.type === "TATIL") continue;
-    if (l.status === "Setor" || l.status === "Verdi") verdi++;
-    else if (l.status === "Tidak Setor" || l.status === "Vermedi") vermedi++;
-    else if (l.status === "Izin" || l.status === "Sakit" || l.status === "Hususi") hususi++;
-  }
+      let hasLogsForMonth = false;
+      let verdi = 0, vermedi = 0, hususi = 0;
+      for (let i = 0; i < allLogs.length; i++) {
+        const l = allLogs[i];
+        if (String(l.studentId) !== String(student.id) || l.date.slice(0, 7) !== ym) continue;
+        hasLogsForMonth = true;
+        if (parseISO(l.date).getDay() === 0) continue;
+        const sched = getScheduleMatchForStudentOnDate(student, l.date);
+        if (sched && sched.type === "KONTROL_3AY") { hususi++; continue; }
+        if (sched && sched.type === "TATIL") continue;
+        if (l.status === "Setor" || l.status === "Verdi") verdi++;
+        else if (l.status === "Tidak Setor" || l.status === "Vermedi") vermedi++;
+        else if (l.status === "Izin" || l.status === "Sakit" || l.status === "Hususi") hususi++;
+      }
 
-  if (hasLogsForMonth) {
-    const result = { verdi, vermedi, hususi, totalWorkDays: verdi + vermedi + hususi };
-    _statsCache.set(cacheKey, result);
-    return result;
-  }
+      if (hasLogsForMonth) {
+        const result = { verdi, vermedi, hususi, totalWorkDays: verdi + vermedi + hususi };
+        _statsCache.set(cacheKey, result);
+        return result;
+      }
 
-  // Fallback ke monthlyHistory (bulan lalu)
-  const mh = monthlyHistory.find(m => String(m.studentId) === String(student.id) && m.month === ym);
-  if (mh) {
-    const result = {
-      verdi: Number(mh.verdi) || 0,
-      vermedi: Number(mh.vermedi) || 0,
-      hususi: Number(mh.hususi) || 0,
-      totalWorkDays: (Number(mh.verdi) || 0) + (Number(mh.vermedi) || 0) + (Number(mh.hususi) || 0)
-    };
-    _statsCache.set(cacheKey, result);
-    return result;
-  }
+      const mh = monthlyHistory.find(m => String(m.studentId) === String(student.id) && m.month === ym);
+      if (mh) {
+        const result = {
+          verdi: Number(mh.verdi) || 0,
+          vermedi: Number(mh.vermedi) || 0,
+          hususi: Number(mh.hususi) || 0,
+          totalWorkDays: (Number(mh.verdi) || 0) + (Number(mh.vermedi) || 0) + (Number(mh.hususi) || 0)
+        };
+        _statsCache.set(cacheKey, result);
+        return result;
+      }
 
-  const result = { verdi: 0, vermedi: 0, hususi: 0, totalWorkDays: 0 };
-  _statsCache.set(cacheKey, result);
-  return result;
-}
+      const result = { verdi: 0, vermedi: 0, hususi: 0, totalWorkDays: 0 };
+      _statsCache.set(cacheKey, result);
+      return result;
+    }
+
     function buildBengaliParentReport(student, ym) {
       const grp = getGroupObj(student.group);
       const stats = computeMonthlyStatsForStudent(student, ym);
@@ -1644,9 +1558,7 @@
 
     function openWhatsAppWithMessage(msg, rawPhone) {
       if (!msg || !msg.trim()) return;
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg);
-      } catch (_) {}
+      try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg); } catch (_) {}
       const cleanPhone = String(rawPhone || "").replace(/[^\d]/g, "");
       const url = cleanPhone
         ? `https://api.whatsapp.com/send?phone=${encodeURIComponent(cleanPhone)}&text=${encodeURIComponent(msg)}`
@@ -1876,7 +1788,6 @@
       });
     }
 
-    // === MENU LISTENERS (LAZY RENDER) ===
     document.getElementById("menuGunlukBtn").addEventListener("click", () => {
       renderGroupSelectionPages();
       navigateTo(pageGunlukGroups);
@@ -2080,7 +1991,7 @@
       if (!selectedTalebeGroupId) return;
       const newId = String(Date.now());
       students.push({ id: newId, name: "", waPhone: "", group: selectedTalebeGroupId, juz: 1, tur: 1 });
-      dailyEntries[newId] = { status: "Setor", juz: 1, tur: 1 };
+      dailyEntries[newId] = { status: "", juz: 1, tur: 1 };
       renderTalebeDetailPage();
     });
 
@@ -2108,72 +2019,71 @@
     });
 
     document.getElementById("saveGunlukBtn").addEventListener("click", async () => {
-  if (!selectedGunlukGroupId) return;
-  
-  const list = getStudentsByGroup(selectedGunlukGroupId);
-  
-  // --- VALIDASI KOSONG ---
-  const missingStatus = list.some(st => !dailyEntries[st.id] || !dailyEntries[st.id].status);
-  if (missingStatus) {
-    showToast("⚠️ Lütfen tüm talebeler için durum seçin! (Setor/Vermedi/İzin/Hasta)");
-    return;
-  }
-
-  const btn = document.getElementById("saveGunlukBtn");
-  btn.disabled = true;
-  try {
-    const records = list.map((st) => {
-      const entry = dailyEntries[st.id];
-      const sched = getScheduleMatchForStudentOnDate(st, currentDate);
-      const finalStatus = (sched && sched.type === "KONTROL_3AY") ? "Izin" : entry.status;
+      if (!selectedGunlukGroupId) return;
       
-      // CARI STATUS SEBELUMNYA DARI LOG YANG ADA DI MEMORI
-      const prevLog = allLogs.find(l => l.date === currentDate && String(l.studentId) === String(st.id));
-      const prevStatus = prevLog ? prevLog.status : "";
+      const list = getStudentsByGroup(selectedGunlukGroupId);
+      
+      // VALIDASI: Wajib isi semua status
+      const missingStatus = list.some(st => !dailyEntries[st.id] || !dailyEntries[st.id].status);
+      if (missingStatus) {
+        showToast("⚠️ Lütfen tüm talebeler için durum seçin! (Setor/Vermedi/İzin/Hasta)");
+        return;
+      }
 
-      return {
-        id: st.id,
-        name: st.name,
-        status: finalStatus,
-        prevStatus: prevStatus, // <--- Kirim status lama ke Backend
-        juz: Math.max(1, Number(entry.juz) || 1),
-        tur: Math.max(1, Number(entry.tur) || 1)
-      };
+      const btn = document.getElementById("saveGunlukBtn");
+      btn.disabled = true;
+      try {
+        const records = list.map((st) => {
+          const entry = dailyEntries[st.id];
+          const sched = getScheduleMatchForStudentOnDate(st, currentDate);
+          const finalStatus = (sched && sched.type === "KONTROL_3AY") ? "Izin" : entry.status;
+          
+          // CARI STATUS SEBELUMNYA DARI LOG YANG ADA DI MEMORI
+          const prevLog = allLogs.find(l => l.date === currentDate && String(l.studentId) === String(st.id));
+          const prevStatus = prevLog ? prevLog.status : "";
+
+          return {
+            id: st.id,
+            name: st.name,
+            status: finalStatus,
+            prevStatus: prevStatus, // <--- Kirim status lama ke Backend
+            juz: Math.max(1, Number(entry.juz) || 1),
+            tur: Math.max(1, Number(entry.tur) || 1)
+          };
+        });
+
+        const res = await fetchWithTimeout((SCRIPT_URL || "").trim(), {
+          method: "POST",
+          body: JSON.stringify({
+            action: "saveAttendance",
+            pin: currentPin,
+            date: currentDate,
+            groupId: selectedGunlukGroupId,
+            records
+          })
+        });
+        const data = await parseSafeJson(res);
+        if (!data.ok) throw new Error(data.error || "Kaydedilemedi.");
+
+        applySavePayload(data, currentDate, records, selectedGunlukGroupId);
+        
+        hasFetchedInitialData = false; 
+        await loadData(currentDate, true); 
+        
+        renderGunlukDetailPage();
+        playAllahRaziOlsun();
+      } catch (err) {
+        showToast("Hata: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
     });
 
-    const res = await fetchWithTimeout((SCRIPT_URL || "").trim(), {
-      method: "POST",
-      body: JSON.stringify({
-        action: "saveAttendance",
-        pin: currentPin,
-        date: currentDate,
-        groupId: selectedGunlukGroupId,
-        records
-      })
-    });
-    const data = await parseSafeJson(res);
-    if (!data.ok) throw new Error(data.error || "Kaydedilemedi.");
-
-    applySavePayload(data, currentDate, records, selectedGunlukGroupId);
-    
-    hasFetchedInitialData = false; 
-    await loadData(currentDate, true); 
-    
-    renderGunlukDetailPage();
-    playAllahRaziOlsun();
-  } catch (err) {
-    showToast("Hata: " + err.message);
-  } finally {
-    btn.disabled = false;
-  }
-});
-    
     document.getElementById("waGunlukBtn").addEventListener("click", () => {
       if (!selectedGunlukGroupId) return;
       openWhatsAppWithMessage(buildWhatsAppMessage(), "");
     });
 
-    // === LOGIN DENGAN LOADING OVERLAY + ENDPOINT BARU ===
     pinSubmitBtn.addEventListener("click", async () => {
       const entered = pinInput.value.trim();
       pinError.classList.add("hidden");
@@ -2251,7 +2161,6 @@
       pinScreen.classList.remove("hidden");
     });
 
-    // === AUTO-LOGIN DENGAN CACHE TTL 30 MENIT ===
     window.addEventListener("DOMContentLoaded", async () => {
       loadMutiaraAndDesign();
 
