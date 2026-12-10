@@ -242,6 +242,163 @@
     .missing-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .missing-date-btn { background: var(--card); color: var(--warn-tx); border: 1px solid #d97706; border-radius: 6px; padding: 5px 9px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
 
+
+    /* Özel Haşlama & Yeni Tur Seçimi Kart Stilleri */
+    .student-card.card-haslama {
+      background: linear-gradient(145deg, #fff8f1 0%, #ffedd5 100%);
+      border: 1.5px solid #ea580c;
+      border-left: 6px solid #c2410c;
+      box-shadow: 0 4px 14px rgba(194, 65, 12, 0.12);
+    }
+    .haslama-badge {
+      background: linear-gradient(135deg, #ea580c, #9a3412);
+      color: #fff7ed;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 4px;
+      letter-spacing: 0.4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 5px rgba(154, 52, 18, 0.2);
+    }
+    .juz-tur-pill.pill-haslama {
+      background: #ffedd5;
+      border-color: #fb923c;
+      color: #7c2d12;
+    }
+    .student-card.card-tur-choice {
+      background: linear-gradient(145deg, #f0fdf4 0%, var(--gold-soft) 100%);
+      border: 2px solid var(--emerald);
+      border-left: 6px solid var(--emerald);
+      box-shadow: 0 6px 18px rgba(10, 74, 63, 0.12);
+    }
+    .tur-choice-box {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1.5px dashed var(--emerald);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tur-choice-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--emerald-deep);
+    }
+    .tur-choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .tur-choice-btn {
+      padding: 10px 8px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--emerald-deep);
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.12s;
+    }
+    .tur-choice-btn small {
+      font-size: 0.72rem;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+    .tur-choice-btn.btn-pick-haslama {
+      background: linear-gradient(135deg, #fff7ed, #ffedd5);
+      border-color: #ea580c;
+      color: #9a3412;
+    }
+    .tur-choice-btn.btn-pick-haslama:hover {
+      background: #ea580c;
+      color: #fff;
+    }
+    .tur-choice-btn.btn-pick-yeni {
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      border-color: #16a34a;
+      color: #14532d;
+    }
+    .tur-choice-btn.btn-pick-yeni:hover {
+      background: var(--emerald);
+      color: #fffdf7;
+    }
+    .tur-postpone-wrap {
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+      margin-top: 2px;
+    }
+    .tur-postpone-lbl {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .tur-postpone-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .tur-change-mini-btn {
+      background: var(--card);
+      border: 1px solid var(--gold);
+      color: var(--emerald-deep);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .tur-change-mini-btn:hover {
+      background: var(--emerald);
+      color: #fffdf7;
+    }
+    .talebe-mode-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 8px;
+      margin-top: 4px;
+      border-top: 1px dashed var(--border);
+    }
+    .talebe-mode-btns {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .mode-toggle-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .mode-toggle-btn.active-mode-yeni {
+      background: var(--success-bg);
+      color: var(--success-tx);
+      border-color: #4ade80;
+    }
+    .mode-toggle-btn.active-mode-haslama {
+      background: linear-gradient(135deg, #ea580c, #9a3412);
+      color: #fff7ed;
+      border-color: #9a3412;
+    }
+
     @media (max-width: 640px) {
       .group-pick-grid, .action-bar, .kpi-grid, .special-sched-row, .rapor-stats-row { grid-template-columns: 1fr; }
       .status-group { grid-template-columns: repeat(2, 1fr); }
@@ -733,7 +890,7 @@
       design: "farukiye_design_v1",
       namaz: "farukiye_namaz_v1",
       sinavNotes: "farukiye_sinav_notes_v1",
-      bootSnapshot: "farukiye_sb_boot_snap_v3"
+      bootSnapshot: "farukiye_sb_boot_snap_v4"
     };
 
     const EMOJI = {
@@ -809,6 +966,7 @@
 
     let _logByDateSid = new Map();
     let _loggedDatesByStudent = new Map();
+    let _maxLogDateByStudent = new Map();
     let _studentsByGroup = new Map();
     let _groupById = new Map();
     const _statsCache = new Map();
@@ -1038,7 +1196,8 @@
       if (!force && loadedMonthsSet.has(ym)) return;
       if (!isSupabaseConfigured()) return;
       const range = getMonthRange(ym);
-      const logRows = await sbFetch(`/attendance_logs?log_date=gte.${range.start}&log_date=lte.${range.end}&select=log_date,group_id,student_id,student_name,status,juz,tur&order=id.asc&limit=5000`);
+      const logRows = await sbFetch(`/attendance_logs?log_date=gte.${range.start}&log_date=lte.${range.end}&select=log_date,group_id,student_id,student_name,status,juz,tur,ders_mode,tur_choice_action&order=id.asc&limit=5000`)
+        .catch(() => sbFetch(`/attendance_logs?log_date=gte.${range.start}&log_date=lte.${range.end}&select=log_date,group_id,student_id,student_name,status,juz,tur&order=id.asc&limit=5000`));
       const mappedLogs = (logRows || []).map((l) => ({
         date: String(l.log_date || "").trim().slice(0, 10),
         group: String(l.group_id || "").trim(),
@@ -1046,7 +1205,9 @@
         studentName: String(l.student_name || "").trim(),
         status: String(l.status || "").trim(),
         juz: Math.max(1, Number(l.juz) || 1),
-        tur: Math.max(1, Number(l.tur) || 1)
+        tur: Math.max(1, Number(l.tur) || 1),
+        dersMode: String(l.ders_mode || l.dersMode || "").trim().toUpperCase() === "HASLAMA" ? "HASLAMA" : "YENI_SAYFA",
+        turChoiceAction: String(l.tur_choice_action || l.turChoiceAction || "").trim()
       }));
       mergeLogsForMonth(ym, mappedLogs);
     }
@@ -1071,9 +1232,11 @@
         sbFetch("/app_settings?id=eq.main&select=hadith_text,app_pin,yonetici_pin")
           .catch(() => sbFetch("/app_settings?id=eq.main&select=hadith_text").catch(() => [])),
         sbFetch("/groups?select=id,title,leader,flower&order=sort_order.asc,id.asc"),
-        sbFetch("/students?select=id,name,group_id,wa_phone,juz,tur&order=id.asc"),
+        sbFetch("/students?select=id,name,group_id,wa_phone,juz,tur,ders_mode,awaiting_tur_choice&order=id.asc")
+          .catch(() => sbFetch("/students?select=id,name,group_id,wa_phone,juz,tur&order=id.asc")),
         sbFetch("/holidays?select=id,group_id,type,start_date,end_date,note&order=start_date.asc").catch(() => []),
-        sbFetch(`/attendance_logs?log_date=gte.${range.start}&log_date=lte.${range.end}&select=log_date,group_id,student_id,student_name,status,juz,tur&order=id.asc&limit=5000`),
+        sbFetch(`/attendance_logs?log_date=gte.${range.start}&log_date=lte.${range.end}&select=log_date,group_id,student_id,student_name,status,juz,tur,ders_mode,tur_choice_action&order=id.asc&limit=5000`)
+          .catch(() => sbFetch(`/attendance_logs?log_date=gte.${range.start}&log_date=lte.${range.end}&select=log_date,group_id,student_id,student_name,status,juz,tur&order=id.asc&limit=5000`)),
         sbFetch("/hazirlik_students?select=id,name,wa_phone,level,page_note&order=id.asc").catch(() => [])
       ]);
 
@@ -1099,7 +1262,9 @@
           group: String(s.group_id || (mappedGroups[0] && mappedGroups[0].id) || "Agus He").trim(),
           waPhone: String(s.wa_phone || "").trim(),
           juz: Math.max(1, Number(s.juz) || 1),
-          tur: Math.max(1, Number(s.tur) || 1)
+          tur: Math.max(1, Number(s.tur) || 1),
+          dersMode: String(s.ders_mode || s.dersMode || "YENI_SAYFA").trim().toUpperCase() === "HASLAMA" ? "HASLAMA" : "YENI_SAYFA",
+          awaitingTurChoice: Boolean(s.awaiting_tur_choice ?? s.awaitingTurChoice ?? false)
         }))
         .sort((a, b) => {
           const na = /^\d+$/.test(a.id) ? Number(a.id) : Number.MAX_SAFE_INTEGER;
@@ -1123,7 +1288,9 @@
         studentName: String(l.student_name || "").trim(),
         status: String(l.status || "").trim(),
         juz: Math.max(1, Number(l.juz) || 1),
-        tur: Math.max(1, Number(l.tur) || 1)
+        tur: Math.max(1, Number(l.tur) || 1),
+        dersMode: String(l.ders_mode || l.dersMode || "").trim().toUpperCase() === "HASLAMA" ? "HASLAMA" : "YENI_SAYFA",
+        turChoiceAction: String(l.tur_choice_action || l.turChoiceAction || "").trim()
       }));
 
       const mappedHazirlik = (hazirlikRows || []).map((hs) => ({
@@ -1163,6 +1330,7 @@
 
       _logByDateSid = new Map();
       _loggedDatesByStudent = new Map();
+      _maxLogDateByStudent = new Map();
       for (let i = 0; i < allLogs.length; i++) {
         const l = allLogs[i];
         const sid = String(l.studentId || "").trim();
@@ -1171,6 +1339,8 @@
         _logByDateSid.set(`${dt}__${sid}`, l);
         if (!_loggedDatesByStudent.has(sid)) _loggedDatesByStudent.set(sid, new Set());
         _loggedDatesByStudent.get(sid).add(dt);
+        const prevMax = _maxLogDateByStudent.get(sid);
+        if (!prevMax || dt > prevMax) _maxLogDateByStudent.set(sid, dt);
       }
 
       _statsCache.clear();
@@ -1429,7 +1599,9 @@
             group: String(st.group || groups[0].id).trim(),
             waPhone: String(st.waPhone || st.phone || st.veliPhone || "").trim(),
             juz: Math.max(1, Number(st.juz) || 1),
-            tur: Math.max(1, Number(st.tur) || 1)
+            tur: Math.max(1, Number(st.tur) || 1),
+            dersMode: String(st.dersMode || st.ders_mode || "YENI_SAYFA").trim().toUpperCase() === "HASLAMA" ? "HASLAMA" : "YENI_SAYFA",
+            awaitingTurChoice: Boolean(st.awaitingTurChoice ?? st.awaiting_tur_choice ?? false)
           }))
           .sort((a, b) => {
             const na = /^\d+$/.test(a.id) ? Number(a.id) : Number.MAX_SAFE_INTEGER;
@@ -1497,7 +1669,9 @@
               group: String(st.group || groups[0].id).trim(),
               waPhone: String(st.waPhone || st.phone || st.veliPhone || "").trim(),
               juz: Math.max(1, Number(st.juz) || 1),
-              tur: Math.max(1, Number(st.tur) || 1)
+              tur: Math.max(1, Number(st.tur) || 1),
+              dersMode: String(st.dersMode || st.ders_mode || "YENI_SAYFA").trim().toUpperCase() === "HASLAMA" ? "HASLAMA" : "YENI_SAYFA",
+              awaitingTurChoice: Boolean(st.awaitingTurChoice ?? st.awaiting_tur_choice ?? false)
             };
             latestStudentMap.set(String(cleanSt.id), cleanSt);
             return cleanSt;
@@ -1522,8 +1696,10 @@
             studentId: sid,
             studentName: stLatest ? stLatest.name : r.name,
             status: r.status,
-            juz: stLatest ? stLatest.juz : r.juz,
-            tur: stLatest ? stLatest.tur : r.tur
+            juz: Math.min(30, Math.max(1, Number(r.juz) || 1)),
+            tur: Math.max(1, Number(r.tur) || 1),
+            dersMode: r.dersMode === "HASLAMA" ? "HASLAMA" : "YENI_SAYFA",
+            turChoiceAction: r.turChoice || ""
           });
         });
 
@@ -1558,16 +1734,55 @@
       }
     }
 
+    function parseTurChoiceTag(tag, fallbackTur) {
+      const raw = String(tag || "").trim();
+      if (!raw) return { kind: "", baseTur: fallbackTur };
+      const parts = raw.split(":");
+      const kind = parts[0] || "";
+      const parsedBase = Number(parts[1]);
+      return {
+        kind,
+        baseTur: parsedBase >= 1 ? parsedBase : fallbackTur
+      };
+    }
+
     function buildDailyEntriesForDate(dateStr) {
       const next = {};
       students.forEach((st) => {
         const sid = String(st.id).trim();
+        const stMode = st.dersMode === "HASLAMA" ? "HASLAMA" : "YENI_SAYFA";
+        const stJuz = Math.min(30, Math.max(1, Number(st.juz) || 1));
+        const stTur = Math.max(1, Number(st.tur) || 1);
         const existingLog = _logByDateSid.get(`${dateStr}__${sid}`);
-        next[sid] = {
-          status: existingLog ? existingLog.status : "",
-          juz: Math.max(1, Number(st.juz) || 1),
-          tur: Math.max(1, Number(st.tur) || 1)
-        };
+
+        if (existingLog) {
+          const logTur = Math.max(1, Number(existingLog.tur) || stTur);
+          const parsed = parseTurChoiceTag(existingLog.turChoiceAction, logTur);
+          const hasChoiceOnLog = Boolean(parsed.kind);
+          next[sid] = {
+            status: existingLog.status || "",
+            juz: Math.min(30, Math.max(1, Number(existingLog.juz) || stJuz)),
+            tur: logTur,
+            dersMode: existingLog.dersMode === "HASLAMA" ? "HASLAMA" : (existingLog.dersMode === "YENI_SAYFA" ? "YENI_SAYFA" : stMode),
+            needsTurChoice: hasChoiceOnLog,
+            baseTur: parsed.baseTur,
+            turChoice: existingLog.turChoiceAction || "",
+            showYeniSubmenu: false
+          };
+        } else {
+          const maxLogDt = _maxLogDateByStudent.get(sid) || "";
+          const shouldPromptChoice = Boolean(st.awaitingTurChoice) && (!maxLogDt || dateStr > maxLogDt);
+          next[sid] = {
+            status: "",
+            juz: shouldPromptChoice ? 30 : stJuz,
+            tur: stTur,
+            dersMode: stMode,
+            needsTurChoice: shouldPromptChoice,
+            baseTur: stTur,
+            turChoice: "",
+            showYeniSubmenu: false
+          };
+        }
       });
       dailyEntries = next;
     }
@@ -1884,22 +2099,196 @@
         const holidayToday = isHolidayISO(currentDate);
         list.forEach((st, idx) => {
           const sid = String(st.id).trim();
-          const entry = dailyEntries[sid] || { status: "", juz: st.juz || 1, tur: st.tur || 1 };
+          if (!dailyEntries[sid]) {
+            dailyEntries[sid] = {
+              status: "",
+              juz: st.juz || 1,
+              tur: st.tur || 1,
+              dersMode: st.dersMode || "YENI_SAYFA",
+              needsTurChoice: false,
+              baseTur: st.tur || 1,
+              turChoice: "",
+              showYeniSubmenu: false
+            };
+          }
+          const entry = dailyEntries[sid];
           const sched = getScheduleMatchForStudentOnDate(st, currentDate);
           const isControl = sched && sched.type === "KONTROL_3AY";
+
           if (isControl && !entry.status) {
             entry.status = "Izin";
-            dailyEntries[sid] = entry;
+            if (entry.needsTurChoice && !entry.turChoice) {
+              entry.turChoice = `POSTPONE:${entry.baseTur || entry.tur || 1}`;
+            }
           }
-          const activeStatus = isControl ? "Izin" : entry.status;
+
+          const isAwaitingSelectionScreen = entry.needsTurChoice && (!entry.turChoice || entry.turChoice.startsWith("POSTPONE"));
+          const isHaslamaCard = !isAwaitingSelectionScreen && entry.dersMode === "HASLAMA";
 
           const card = document.createElement("div");
-          card.className = "student-card";
+          card.className = "student-card" + (isAwaitingSelectionScreen ? " card-tur-choice" : (isHaslamaCard ? " card-haslama" : ""));
+
+          if (isAwaitingSelectionScreen) {
+            // Tampilan Pilihan Haşlama vs Yeni Sayfa (Sebelum menampilkan Verdi / Vermedi / dll)
+            const baseTurVal = Math.max(1, Number(entry.baseTur) || Number(st.tur) || 1);
+            const top = document.createElement("div");
+            top.className = "student-top";
+            top.innerHTML = `
+              <span class="student-name">${idx + 1}. ${st.name}</span>
+              <span class="juz-tur-pill" style="background:#dcfce7; border-color:#4ade80; color:#14532d;">🎉 Tur ${baseTurVal} (Cüz 30) Tamamlandı!</span>
+            `;
+            card.appendChild(top);
+
+            const choiceBox = document.createElement("div");
+            choiceBox.className = "tur-choice-box";
+
+            if (!entry.showYeniSubmenu) {
+              choiceBox.innerHTML = `
+                <div class="tur-choice-title">📌 Yeni tur için program seçin:</div>
+                <div class="tur-choice-grid">
+                  <button type="button" class="tur-choice-btn btn-pick-haslama" data-act="haslama">
+                    <span>♨️ Haşlama</span>
+                    <small>Cüz 1 • Tur ${baseTurVal}</small>
+                  </button>
+                  <button type="button" class="tur-choice-btn btn-pick-yeni" data-act="open-yeni">
+                    <span>📖 Yeni Sayfa</span>
+                    <small>1 veya 2 Yeni Sayfa</small>
+                  </button>
+                </div>
+              `;
+              choiceBox.querySelector('[data-act="haslama"]').addEventListener("click", () => {
+                entry.turChoice = `HASLAMA:${baseTurVal}`;
+                entry.dersMode = "HASLAMA";
+                entry.juz = 1;
+                entry.tur = baseTurVal;
+                entry.status = isControl ? "Izin" : "";
+                entry.showYeniSubmenu = false;
+                renderGunlukDetailPage();
+              });
+              choiceBox.querySelector('[data-act="open-yeni"]').addEventListener("click", () => {
+                entry.showYeniSubmenu = true;
+                renderGunlukDetailPage();
+              });
+            } else {
+              choiceBox.innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="tur-choice-title">📖 Kaç yeni sayfa eklenecek?</span>
+                  <button type="button" class="tur-change-mini-btn" data-act="back-choice">← Geri</button>
+                </div>
+                <div class="tur-choice-grid">
+                  <button type="button" class="tur-choice-btn btn-pick-yeni" data-act="yeni-1">
+                    <span>1 Yeni Sayfa</span>
+                    <small>Cüz 1 • Tur ${baseTurVal + 1}</small>
+                  </button>
+                  <button type="button" class="tur-choice-btn btn-pick-yeni" data-act="yeni-2">
+                    <span>2 Yeni Sayfa</span>
+                    <small>Cüz 1 • Tur ${baseTurVal + 2}</small>
+                  </button>
+                </div>
+              `;
+              choiceBox.querySelector('[data-act="back-choice"]').addEventListener("click", () => {
+                entry.showYeniSubmenu = false;
+                renderGunlukDetailPage();
+              });
+              choiceBox.querySelector('[data-act="yeni-1"]').addEventListener("click", () => {
+                entry.turChoice = `YENI_1:${baseTurVal}`;
+                entry.dersMode = "YENI_SAYFA";
+                entry.juz = 1;
+                entry.tur = baseTurVal + 1;
+                entry.status = isControl ? "Izin" : "";
+                entry.showYeniSubmenu = false;
+                renderGunlukDetailPage();
+              });
+              choiceBox.querySelector('[data-act="yeni-2"]').addEventListener("click", () => {
+                entry.turChoice = `YENI_2:${baseTurVal}`;
+                entry.dersMode = "YENI_SAYFA";
+                entry.juz = 1;
+                entry.tur = baseTurVal + 2;
+                entry.status = isControl ? "Izin" : "";
+                entry.showYeniSubmenu = false;
+                renderGunlukDetailPage();
+              });
+            }
+
+            // Opsi jika hari ini santri tidak setor / izin / sakit sebelum memulai tur baru
+            const postponeWrap = document.createElement("div");
+            postponeWrap.className = "tur-postpone-wrap";
+            postponeWrap.innerHTML = `<span class="tur-postpone-lbl">Bugün ders vermediyse (seçimi yarına bırak):</span>`;
+            const pGrid = document.createElement("div");
+            pGrid.className = "tur-postpone-grid";
+
+            STATUS_OPTIONS.filter(o => o.key !== "Setor").forEach((opt) => {
+              const pBtn = document.createElement("button");
+              pBtn.type = "button";
+              const isPostponeActive = !holidayToday && entry.turChoice.startsWith("POSTPONE") && entry.status === opt.key;
+              pBtn.className = "st-btn" + (isPostponeActive ? ` ${opt.cls}` : "");
+              pBtn.textContent = opt.label;
+              pBtn.addEventListener("click", () => {
+                entry.turChoice = `POSTPONE:${baseTurVal}`;
+                entry.status = opt.key;
+                entry.juz = 30;
+                entry.tur = baseTurVal;
+                renderGunlukDetailPage();
+              });
+              pGrid.appendChild(pBtn);
+            });
+
+            postponeWrap.appendChild(pGrid);
+            choiceBox.appendChild(postponeWrap);
+            card.appendChild(choiceBox);
+            listEl.appendChild(card);
+            return;
+          }
+
+          // Tampilan Normal (Yeni Sayfa) atau Kartu Khusus Haşlama
+          const activeStatus = isControl ? "Izin" : entry.status;
+          const hasSavedLogToday = _logByDateSid.has(`${currentDate}__${sid}`);
+          let nextInfoTag = "";
+          if (hasSavedLogToday) {
+            if (activeStatus === "Setor") {
+              nextInfoTag = entry.juz >= 30 ? " • 🎉 Tur Bitti" : ` • Yarın: Cüz ${entry.juz + 1}`;
+            } else if (activeStatus) {
+              nextInfoTag = ` • Yarın: Cüz ${entry.juz}`;
+            }
+          }
+          const tagExtra = isControl ? " • 3 Aylık Kontrolü (İzin)" : (sched ? ` • ${sched.note || "Tatil"}` : "");
+
+          let choiceModeLabel = "";
+          if (entry.turChoice && entry.turChoice.startsWith("YENI_1")) choiceModeLabel = "1 Yeni Sayfa • ";
+          else if (entry.turChoice && entry.turChoice.startsWith("YENI_2")) choiceModeLabel = "2 Yeni Sayfa • ";
 
           const top = document.createElement("div");
           top.className = "student-top";
-          const tagExtra = isControl ? " • 3 Aylık Kontrolü (İzin)" : (sched ? ` • ${sched.note || "Tatil"}` : "");
-          top.innerHTML = `<span class="student-name">${idx + 1}. ${st.name}</span><span class="juz-tur-pill">Cüz ${entry.juz} • Tur ${entry.tur}${tagExtra}</span>`;
+
+          const leftNameWrap = document.createElement("div");
+          leftNameWrap.style.cssText = "display:flex; align-items:center; gap:8px; flex-wrap:wrap;";
+          leftNameWrap.innerHTML = `<span class="student-name">${idx + 1}. ${st.name}</span>` +
+            (isHaslamaCard ? `<span class="haslama-badge">♨️ HAŞLAMA</span>` : "");
+
+          const rightPillWrap = document.createElement("div");
+          rightPillWrap.style.cssText = "display:flex; align-items:center; gap:6px; flex-wrap:wrap;";
+          const pillClass = "juz-tur-pill" + (isHaslamaCard ? " pill-haslama" : "");
+          rightPillWrap.innerHTML = `<span class="${pillClass}">${choiceModeLabel}Cüz ${entry.juz} • Tur ${entry.tur}${nextInfoTag}${tagExtra}</span>`;
+
+          if (entry.needsTurChoice) {
+            const changeBtn = document.createElement("button");
+            changeBtn.type = "button";
+            changeBtn.className = "tur-change-mini-btn";
+            changeBtn.textContent = "↺ Değiştir";
+            changeBtn.title = "Haşlama / Yeni Sayfa seçimini değiştir";
+            changeBtn.addEventListener("click", () => {
+              entry.turChoice = "";
+              entry.status = "";
+              entry.juz = 30;
+              entry.tur = Math.max(1, Number(entry.baseTur) || Number(st.tur) || 1);
+              entry.showYeniSubmenu = false;
+              renderGunlukDetailPage();
+            });
+            rightPillWrap.appendChild(changeBtn);
+          }
+
+          top.appendChild(leftNameWrap);
+          top.appendChild(rightPillWrap);
 
           const grpRow = document.createElement("div");
           grpRow.className = "status-group";
@@ -1913,8 +2302,7 @@
             btn.textContent = opt.label;
             btn.dataset.statusKey = opt.key;
             btn.addEventListener("click", () => {
-              if (!dailyEntries[sid]) dailyEntries[sid] = { status: "", juz: st.juz || 1, tur: st.tur || 1 };
-              dailyEntries[sid].status = opt.key;
+              entry.status = opt.key;
               if (!isHolidayISO(currentDate)) {
                 btnRefs.forEach((b) => {
                   b.classList.remove("active-setor", "active-vermeyen", "active-izin", "active-hasta");
@@ -1975,16 +2363,31 @@
       const records = [];
       list.forEach((st) => {
         const sid = String(st.id).trim();
-        const entry = dailyEntries[sid] || { status: "", juz: st.juz || 1, tur: st.tur || 1 };
+        const entry = dailyEntries[sid] || {
+          status: "",
+          juz: st.juz || 1,
+          tur: st.tur || 1,
+          dersMode: st.dersMode || "YENI_SAYFA",
+          needsTurChoice: false,
+          baseTur: st.tur || 1,
+          turChoice: ""
+        };
         const sched = getScheduleMatchForStudentOnDate(st, currentDate);
-        const finalStatus = (sched && sched.type === "KONTROL_3AY") ? "Izin" : (entry.status || "");
+        const isControl = sched && sched.type === "KONTROL_3AY";
+        const finalStatus = isControl ? "Izin" : (entry.status || "");
         if (finalStatus) {
+          let turChoiceVal = entry.turChoice || "";
+          if (isControl && entry.needsTurChoice && !turChoiceVal) {
+            turChoiceVal = `POSTPONE:${entry.baseTur || st.tur || 1}`;
+          }
           records.push({
             id: sid,
             name: st.name,
             status: finalStatus,
             juz: Math.min(30, Math.max(1, Number(entry.juz) || 1)),
-            tur: Math.max(1, Number(entry.tur) || 1)
+            tur: Math.max(1, Number(entry.tur) || 1),
+            dersMode: entry.dersMode === "HASLAMA" ? "HASLAMA" : "YENI_SAYFA",
+            turChoice: turChoiceVal
           });
         }
       });
@@ -2012,8 +2415,10 @@
       }
 
       list.forEach((st) => {
+        if (!st.dersMode) st.dersMode = "YENI_SAYFA";
+        const isHaslama = st.dersMode === "HASLAMA";
         const card = document.createElement("div");
-        card.className = "student-card";
+        card.className = "student-card" + (isHaslama ? " card-haslama" : "");
         card.innerHTML = `
           <div class="talebe-edit-row">
             <div>
@@ -2036,11 +2441,37 @@
               <button type="button" class="btn-del" title="Talebe Sil">🗑️</button>
             </div>
           </div>
+          <div class="talebe-mode-row">
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <span class="field-lbl" style="margin:0;">Program Durumu:</span>
+              ${st.awaitingTurChoice ? `<span class="juz-tur-pill" style="background:#dcfce7; border-color:#4ade80; color:#14532d;">🎉 Tur Seçimi Bekliyor</span>` : ""}
+            </div>
+            <div class="talebe-mode-btns">
+              <button type="button" class="mode-toggle-btn btn-mode-yeni ${!isHaslama ? "active-mode-yeni" : ""}">📖 Yeni Sayfa</button>
+              <button type="button" class="mode-toggle-btn btn-mode-haslama ${isHaslama ? "active-mode-haslama" : ""}">♨️ Haşlama</button>
+            </div>
+          </div>
         `;
         card.querySelector(".t-name").addEventListener("input", (e) => { st.name = e.target.value; _statsCache.clear(); });
         card.querySelector(".t-wa").addEventListener("input", (e) => { st.waPhone = e.target.value; });
-        card.querySelector(".t-juz").addEventListener("input", (e) => { st.juz = Math.min(30, Math.max(1, Number(e.target.value) || 1)); });
-        card.querySelector(".t-tur").addEventListener("input", (e) => { st.tur = Math.max(1, Number(e.target.value) || 1); });
+        card.querySelector(".t-juz").addEventListener("input", (e) => {
+          st.juz = Math.min(30, Math.max(1, Number(e.target.value) || 1));
+          st.awaitingTurChoice = false;
+        });
+        card.querySelector(".t-tur").addEventListener("input", (e) => {
+          st.tur = Math.max(1, Number(e.target.value) || 1);
+          st.awaitingTurChoice = false;
+        });
+        card.querySelector(".btn-mode-yeni").addEventListener("click", () => {
+          st.dersMode = "YENI_SAYFA";
+          st.awaitingTurChoice = false;
+          renderTalebeDetailPage();
+        });
+        card.querySelector(".btn-mode-haslama").addEventListener("click", () => {
+          st.dersMode = "HASLAMA";
+          st.awaitingTurChoice = false;
+          renderTalebeDetailPage();
+        });
         card.querySelector(".btn-del").addEventListener("click", () => {
           deletedStudentIds.push(String(st.id));
           students = students.filter(x => String(x.id) !== String(st.id));
@@ -3029,9 +3460,23 @@
             wa_phone: s.waPhone,
             juz: s.juz,
             tur: s.tur,
+            ders_mode: s.dersMode === "HASLAMA" ? "HASLAMA" : "YENI_SAYFA",
+            awaiting_tur_choice: Boolean(s.awaitingTurChoice),
             updated_at: new Date().toISOString()
           })))
-        });
+        }).catch(() => sbFetch("/students?on_conflict=id", {
+          method: "POST",
+          headers: { "Prefer": "resolution=merge-duplicates" },
+          body: JSON.stringify(cleanStudents.map(s => ({
+            id: s.id,
+            name: s.name,
+            group_id: s.group,
+            wa_phone: s.waPhone,
+            juz: s.juz,
+            tur: s.tur,
+            updated_at: new Date().toISOString()
+          })))
+        }));
       }
 
       // 5. Delete removed groups
@@ -3083,7 +3528,9 @@
           group: String(s.group || cleanGroups[0].id).trim(),
           waPhone: String(s.waPhone || "").trim(),
           juz: Math.min(30, Math.max(1, Number(s.juz) || 1)),
-          tur: Math.max(1, Number(s.tur) || 1)
+          tur: Math.max(1, Number(s.tur) || 1),
+          dersMode: s.dersMode === "HASLAMA" ? "HASLAMA" : "YENI_SAYFA",
+          awaitingTurChoice: Boolean(s.awaitingTurChoice)
         }));
 
       const nextHadith = document.getElementById("hadithEditInput")
@@ -3157,8 +3604,26 @@
     document.getElementById("addTalebeBtn").addEventListener("click", () => {
       if (!selectedTalebeGroupId) return;
       const newId = String(Date.now());
-      students.push({ id: newId, name: "", waPhone: "", group: selectedTalebeGroupId, juz: 1, tur: 1 });
-      dailyEntries[newId] = { status: "", juz: 1, tur: 1 };
+      students.push({
+        id: newId,
+        name: "",
+        waPhone: "",
+        group: selectedTalebeGroupId,
+        juz: 1,
+        tur: 1,
+        dersMode: "YENI_SAYFA",
+        awaitingTurChoice: false
+      });
+      dailyEntries[newId] = {
+        status: "",
+        juz: 1,
+        tur: 1,
+        dersMode: "YENI_SAYFA",
+        needsTurChoice: false,
+        baseTur: 1,
+        turChoice: "",
+        showYeniSubmenu: false
+      };
       rebuildIndexes();
       renderTalebeDetailPage();
     });
@@ -3168,6 +3633,7 @@
       btn.disabled = true;
       try {
         await saveAllConfigAndStudents();
+        buildDailyEntriesForDate(currentDate);
         renderTalebeDetailPage();
         playAllahRaziOlsun();
       } catch (err) {
