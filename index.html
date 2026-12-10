@@ -890,7 +890,7 @@
       design: "farukiye_design_v1",
       namaz: "farukiye_namaz_v1",
       sinavNotes: "farukiye_sinav_notes_v1",
-      bootSnapshot: "farukiye_sb_boot_snap_v4"
+      bootSnapshot: "farukiye_sb_boot_snap_v5"
     };
 
     const EMOJI = {
@@ -967,6 +967,7 @@
     let _logByDateSid = new Map();
     let _loggedDatesByStudent = new Map();
     let _maxLogDateByStudent = new Map();
+    let _logsByStudentSorted = new Map();
     let _studentsByGroup = new Map();
     let _groupById = new Map();
     const _statsCache = new Map();
@@ -1331,6 +1332,7 @@
       _logByDateSid = new Map();
       _loggedDatesByStudent = new Map();
       _maxLogDateByStudent = new Map();
+      _logsByStudentSorted = new Map();
       for (let i = 0; i < allLogs.length; i++) {
         const l = allLogs[i];
         const sid = String(l.studentId || "").trim();
@@ -1341,7 +1343,12 @@
         _loggedDatesByStudent.get(sid).add(dt);
         const prevMax = _maxLogDateByStudent.get(sid);
         if (!prevMax || dt > prevMax) _maxLogDateByStudent.set(sid, dt);
+        if (!_logsByStudentSorted.has(sid)) _logsByStudentSorted.set(sid, []);
+        _logsByStudentSorted.get(sid).push(l);
       }
+      _logsByStudentSorted.forEach((arr) => {
+        arr.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+      });
 
       _statsCache.clear();
       _missingCache.clear();
@@ -1685,7 +1692,10 @@
 
       if (Array.isArray(data.holidays)) holidays = data.holidays;
 
-      if (records && records.length && dateStr) {
+      if (Array.isArray(data.monthLogs)) {
+        const ym = data.ym || (dateStr ? dateStr.slice(0, 7) : getTodayISO().slice(0, 7));
+        mergeLogsForMonth(ym, data.monthLogs);
+      } else if (records && records.length && dateStr) {
         const updatedMap = new Map();
         records.forEach(r => {
           const sid = String(r.id).trim();
@@ -1746,6 +1756,25 @@
       };
     }
 
+    function computeBackfillJuzTur(anchor, statusKey) {
+      const aJuz = Math.min(30, Math.max(1, Number(anchor.juz) || 1));
+      const aTur = Math.max(1, Number(anchor.tur) || 1);
+      const aMode = anchor.dersMode === "HASLAMA" ? "HASLAMA" : "YENI_SAYFA";
+      if (statusKey === "Setor") {
+        if (aJuz > 1) {
+          return { juz: aJuz - 1, tur: aTur, dersMode: aMode };
+        }
+        if (aMode === "HASLAMA") {
+          return { juz: 30, tur: aTur, dersMode: aMode };
+        }
+        if (aTur > 1) {
+          return { juz: 30, tur: aTur - 1, dersMode: aMode };
+        }
+        return { juz: 1, tur: 1, dersMode: aMode };
+      }
+      return { juz: aJuz, tur: aTur, dersMode: aMode };
+    }
+
     function buildDailyEntriesForDate(dateStr) {
       const next = {};
       students.forEach((st) => {
@@ -1767,9 +1796,60 @@
             needsTurChoice: hasChoiceOnLog,
             baseTur: parsed.baseTur,
             turChoice: existingLog.turChoiceAction || "",
-            showYeniSubmenu: false
+            showYeniSubmenu: false,
+            backfillAnchor: null
+          };
+          return;
+        }
+
+        // Cari log terdekat sebelum dan sesudah dateStr
+        const stLogs = _logsByStudentSorted.get(sid) || [];
+        let prevLog = null;
+        let nextLog = null;
+        for (let i = 0; i < stLogs.length; i++) {
+          const l = stLogs[i];
+          if (l.date < dateStr) prevLog = l;
+          else if (l.date > dateStr && !nextLog) { nextLog = l; break; }
+        }
+
+        if (!prevLog && nextLog) {
+          // Tanggal lampau sebelum log paling awal (Backfill): patokan mundur dari nextLog agar tidak merusak Cüz hari ini
+          const anchor = {
+            juz: Math.min(30, Math.max(1, Number(nextLog.juz) || stJuz)),
+            tur: Math.max(1, Number(nextLog.tur) || stTur),
+            dersMode: nextLog.dersMode === "HASLAMA" ? "HASLAMA" : stMode
+          };
+          next[sid] = {
+            status: "",
+            juz: anchor.juz,
+            tur: anchor.tur,
+            dersMode: anchor.dersMode,
+            needsTurChoice: false,
+            baseTur: anchor.tur,
+            turChoice: "",
+            showYeniSubmenu: false,
+            backfillAnchor: anchor
+          };
+        } else if (prevLog && nextLog) {
+          // Mengisi tanggal kosong di tengah-tengah dua tanggal yang sudah ada lognya
+          const pJuz = Math.min(30, Math.max(1, Number(prevLog.juz) || 1));
+          const pTur = Math.max(1, Number(prevLog.tur) || 1);
+          const pMode = prevLog.dersMode === "HASLAMA" ? "HASLAMA" : stMode;
+          const promptMidChoice = (prevLog.status === "Setor" && pJuz >= 30) || String(prevLog.turChoiceAction || "").startsWith("POSTPONE");
+          const midJuz = (prevLog.status === "Setor" && pJuz < 30) ? (pJuz + 1) : pJuz;
+          next[sid] = {
+            status: "",
+            juz: promptMidChoice ? 30 : midJuz,
+            tur: pTur,
+            dersMode: pMode,
+            needsTurChoice: promptMidChoice,
+            baseTur: pTur,
+            turChoice: "",
+            showYeniSubmenu: false,
+            backfillAnchor: null
           };
         } else {
+          // Tanggal terbaru / hari ini / masa depan
           const maxLogDt = _maxLogDateByStudent.get(sid) || "";
           const shouldPromptChoice = Boolean(st.awaitingTurChoice) && (!maxLogDt || dateStr > maxLogDt);
           next[sid] = {
@@ -1780,7 +1860,8 @@
             needsTurChoice: shouldPromptChoice,
             baseTur: stTur,
             turChoice: "",
-            showYeniSubmenu: false
+            showYeniSubmenu: false,
+            backfillAnchor: null
           };
         }
       });
@@ -2268,7 +2349,10 @@
           const rightPillWrap = document.createElement("div");
           rightPillWrap.style.cssText = "display:flex; align-items:center; gap:6px; flex-wrap:wrap;";
           const pillClass = "juz-tur-pill" + (isHaslamaCard ? " pill-haslama" : "");
-          rightPillWrap.innerHTML = `<span class="${pillClass}">${choiceModeLabel}Cüz ${entry.juz} • Tur ${entry.tur}${nextInfoTag}${tagExtra}</span>`;
+          const pillSpan = document.createElement("span");
+          pillSpan.className = pillClass;
+          pillSpan.textContent = `${choiceModeLabel}Cüz ${entry.juz} • Tur ${entry.tur}${nextInfoTag}${tagExtra}`;
+          rightPillWrap.appendChild(pillSpan);
 
           if (entry.needsTurChoice) {
             const changeBtn = document.createElement("button");
@@ -2303,6 +2387,13 @@
             btn.dataset.statusKey = opt.key;
             btn.addEventListener("click", () => {
               entry.status = opt.key;
+              if (entry.backfillAnchor) {
+                const bf = computeBackfillJuzTur(entry.backfillAnchor, opt.key);
+                entry.juz = bf.juz;
+                entry.tur = bf.tur;
+                entry.dersMode = bf.dersMode;
+                pillSpan.textContent = `${choiceModeLabel}Cüz ${entry.juz} • Tur ${entry.tur} • Sonraki: Cüz ${entry.backfillAnchor.juz}${tagExtra}`;
+              }
               if (!isHolidayISO(currentDate)) {
                 btnRefs.forEach((b) => {
                   b.classList.remove("active-setor", "active-vermeyen", "active-izin", "active-hasta");
@@ -2414,6 +2505,25 @@
         return;
       }
 
+      const todayStr = getTodayISO();
+      function describeStudentTargetHint(st) {
+        const sid = String(st.id).trim();
+        const tLog = _logByDateSid.get(`${todayStr}__${sid}`);
+        const curJ = Math.min(30, Math.max(1, Number(st.juz) || 1));
+        const curT = Math.max(1, Number(st.tur) || 1);
+        if (st.awaitingTurChoice) {
+          return `🎉 Tur ${curT} (Cüz 30) tamamlandı • Sıradaki derste Haşlama / Yeni Sayfa seçilecek`;
+        }
+        if (tLog) {
+          if (tLog.status === "Setor") {
+            const todayJ = curJ > 1 ? (curJ - 1) : 30;
+            return `✅ Bugün verildi: Cüz ${todayJ} ➔ Yarınki Hedef: Cüz ${curJ} • Tur ${curT}`;
+          }
+          return `📌 Bugün (${tLog.status === "Tidak Setor" ? "Vermedi" : tLog.status}): Cüz ${curJ} ➔ Sıradaki Hedef: Cüz ${curJ} • Tur ${curT}`;
+        }
+        return `📖 Bugün okunacak hedef: Cüz ${curJ} • Tur ${curT}`;
+      }
+
       list.forEach((st) => {
         if (!st.dersMode) st.dersMode = "YENI_SAYFA";
         const isHaslama = st.dersMode === "HASLAMA";
@@ -2430,7 +2540,7 @@
               <input type="tel" class="t-wa" style="width:100%;" value="${st.waPhone || ""}" placeholder="88017..." />
             </div>
             <div>
-              <span class="field-lbl">Cüz</span>
+              <span class="field-lbl">Sıradaki Cüz</span>
               <input type="number" min="1" max="30" class="t-juz" style="width:100%;" value="${st.juz || 1}" />
             </div>
             <div>
@@ -2441,6 +2551,7 @@
               <button type="button" class="btn-del" title="Talebe Sil">🗑️</button>
             </div>
           </div>
+          <div class="t-hint-line" style="font-size:0.76rem; font-weight:700; color:var(--emerald); padding-top:2px;">${describeStudentTargetHint(st)}</div>
           <div class="talebe-mode-row">
             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
               <span class="field-lbl" style="margin:0;">Program Durumu:</span>
@@ -2452,24 +2563,31 @@
             </div>
           </div>
         `;
+        const hintEl = card.querySelector(".t-hint-line");
         card.querySelector(".t-name").addEventListener("input", (e) => { st.name = e.target.value; _statsCache.clear(); });
         card.querySelector(".t-wa").addEventListener("input", (e) => { st.waPhone = e.target.value; });
         card.querySelector(".t-juz").addEventListener("input", (e) => {
           st.juz = Math.min(30, Math.max(1, Number(e.target.value) || 1));
           st.awaitingTurChoice = false;
+          st._realignLogs = true;
+          if (hintEl) hintEl.textContent = describeStudentTargetHint(st);
         });
         card.querySelector(".t-tur").addEventListener("input", (e) => {
           st.tur = Math.max(1, Number(e.target.value) || 1);
           st.awaitingTurChoice = false;
+          st._realignLogs = true;
+          if (hintEl) hintEl.textContent = describeStudentTargetHint(st);
         });
         card.querySelector(".btn-mode-yeni").addEventListener("click", () => {
           st.dersMode = "YENI_SAYFA";
           st.awaitingTurChoice = false;
+          st._realignLogs = true;
           renderTalebeDetailPage();
         });
         card.querySelector(".btn-mode-haslama").addEventListener("click", () => {
           st.dersMode = "HASLAMA";
           st.awaitingTurChoice = false;
+          st._realignLogs = true;
           renderTalebeDetailPage();
         });
         card.querySelector(".btn-del").addEventListener("click", () => {
@@ -3530,7 +3648,8 @@
           juz: Math.min(30, Math.max(1, Number(s.juz) || 1)),
           tur: Math.max(1, Number(s.tur) || 1),
           dersMode: s.dersMode === "HASLAMA" ? "HASLAMA" : "YENI_SAYFA",
-          awaitingTurChoice: Boolean(s.awaitingTurChoice)
+          awaitingTurChoice: Boolean(s.awaitingTurChoice),
+          realignLogs: Boolean(s._realignLogs)
         }));
 
       const nextHadith = document.getElementById("hadithEditInput")
@@ -3577,13 +3696,15 @@
 
       historyLoaded = false;
       applyServerPayload({
+        ym: data.ym || getTodayISO().slice(0, 7),
         groups: data.groups || cleanGroups,
         students: data.students || cleanStudents,
         holidays: data.holidays || holidays,
+        logs: Array.isArray(data.monthLogs) ? data.monthLogs : undefined,
         hadithText: nextHadith,
         appPin: APP_PIN,
         yoneticiPin: YONETICI_PIN
-      }, currentDate, { skipDailyRebuild: true });
+      }, currentDate, { skipDailyRebuild: false });
     }
 
     document.getElementById("saveYoneticiBtn").addEventListener("click", async () => {
@@ -3678,7 +3799,11 @@
         if (!data || !data.ok) throw new Error((data && data.error) || "Kaydedilemedi.");
 
         historyLoaded = false;
-        applySavePayload({ students: data.students || students }, currentDate, records, selectedGunlukGroupId);
+        applySavePayload({
+          ym: data.ym || currentDate.slice(0, 7),
+          students: data.students || students,
+          monthLogs: data.monthLogs
+        }, currentDate, records, selectedGunlukGroupId);
         renderGunlukDetailPage();
         playAllahRaziOlsun();
         if (records.length < totalCount) {
@@ -3707,7 +3832,11 @@
         }).then((data) => {
           if (data && data.ok) {
             historyLoaded = false;
-            applySavePayload({ students: data.students || students }, currentDate, records, selectedGunlukGroupId);
+            applySavePayload({
+          ym: data.ym || currentDate.slice(0, 7),
+          students: data.students || students,
+          monthLogs: data.monthLogs
+        }, currentDate, records, selectedGunlukGroupId);
             if (!pageGunlukDetail.classList.contains("hidden")) renderGunlukDetailPage();
           }
         }).catch(() => {});
