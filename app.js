@@ -545,14 +545,21 @@ function playAllahRaziOlsun() {
   playAllahRaziOlsun._timer = setTimeout(() => blessingOverlay.classList.add("hidden"), 800);
 }
 
+const THEME_BAR_COLORS = {
+  iznik: "#0a2640",
+  suleymaniye: "#042b24",
+  bogaz: "#162436"
+};
+
 function loadLocalPreferences() {
-  let cfg = { corner: "standart", anim: "acik" };
+  let cfg = { theme: "iznik", corner: "standart", anim: "acik" };
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.design);
     if (raw) cfg = { ...cfg, ...JSON.parse(raw) };
   } catch (_) {}
-  $("setCornerSelect").value = cfg.corner;
-  $("setAnimSelect").value = cfg.anim;
+  if ($("setThemeSelect")) $("setThemeSelect").value = cfg.theme || "iznik";
+  $("setCornerSelect").value = cfg.corner || "standart";
+  $("setAnimSelect").value = cfg.anim || "acik";
   applyDesign(cfg);
 
   try {
@@ -567,19 +574,27 @@ function loadLocalPreferences() {
 }
 
 function applyDesign(cfg) {
+  const th = cfg.theme || "iznik";
+  document.body.setAttribute("data-theme", th);
   document.body.setAttribute("data-corner", cfg.corner || "standart");
   document.body.classList.toggle("no-anim", cfg.anim === "kapali");
+  const metaTh = $("metaThemeColor");
+  if (metaTh) metaTh.setAttribute("content", THEME_BAR_COLORS[th] || "#0a2640");
   try { localStorage.setItem(STORAGE_KEYS.design, JSON.stringify(cfg)); } catch (_) {}
 }
 
-$("setCornerSelect").addEventListener("change", () => {
-  applyDesign({ corner: $("setCornerSelect").value, anim: $("setAnimSelect").value });
+function saveCurrentDesignChoice() {
+  applyDesign({
+    theme: $("setThemeSelect") ? $("setThemeSelect").value : "iznik",
+    corner: $("setCornerSelect").value,
+    anim: $("setAnimSelect").value
+  });
   showToast("Ayarlar kaydedildi");
-});
-$("setAnimSelect").addEventListener("change", () => {
-  applyDesign({ corner: $("setCornerSelect").value, anim: $("setAnimSelect").value });
-  showToast("Ayarlar kaydedildi");
-});
+}
+
+if ($("setThemeSelect")) $("setThemeSelect").addEventListener("change", saveCurrentDesignChoice);
+$("setCornerSelect").addEventListener("change", saveCurrentDesignChoice);
+$("setAnimSelect").addEventListener("change", saveCurrentDesignChoice);
 
 function getScheduleMatchForStudentOnDate(student, isoStr) {
   if (parseISO(isoStr).getDay() === 0) return { type: "PAZAR", note: "Pazar" };

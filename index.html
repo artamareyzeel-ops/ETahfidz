@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" id="metaThemeColor" content="#0a2640" />
   <title>Jhenaidah Farukiye</title>
   <link rel="preconnect" href="https://wftfgkahgaxibmyvuvzh.supabase.co" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=ist1">
   <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Hind+Siliguri:wght@400;600&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"
         media="print" onload="this.media='all'">
@@ -15,11 +16,11 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Hind+Siliguri:wght@400;600&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
   </noscript>
 </head>
-<body>
+<body data-theme="iznik">
 
   <div id="blessingOverlay" class="blessing-overlay hidden" aria-hidden="true">
     <div class="blessing-card">
-      <div class="blessing-flowers">🪷 🌹 🌷 🌺</div>
+      <div class="blessing-flowers">🌷 🪷 🌷 🌺</div>
       <div class="blessing-person">🤲🏻</div>
       <div class="blessing-title">Allah razı olsun</div>
       <div class="blessing-sub">Kayıt başarıyla tamamlandı</div>
@@ -32,6 +33,7 @@
         <img src="logo.png" alt="Logo" class="pin-logo" onerror="this.style.display='none'; document.getElementById('pinLogoFallback').style.display='block';" />
         <div id="pinLogoFallback" class="pin-logo-fallback" style="display:none;">☪</div>
       </div>
+      <div class="pin-ornament">🌷 ۞ 🌷</div>
       <h1>Jhenaidah Farukiye</h1>
       <p>Lütfen 4 haneli PIN kodunu girin</p>
       <input type="password" id="pinInput" class="pin-input" maxlength="4" inputmode="numeric" placeholder="••••" autocomplete="off" />
@@ -42,24 +44,37 @@
 
   <div id="appScreen" class="container hidden">
     <header class="istanbul-banner">
+      <div class="banner-kicker">☪ HAFIZLIK &amp; DERS TAKİP</div>
       <div class="brand-title">Jhenaidah Farukiye</div>
       <div id="turkishDateDisplay" class="brand-date">...</div>
-      <svg class="istanbul-silhouette" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
-        <path fill="#fffdf7" d="M0,120 L0,100 L10,100 L12,30 L14,15 L16,30 L18,100 L50,100 Q60,60 80,55 Q100,60 110,100 L150,100 Q170,40 210,40 Q250,40 270,100 L320,100 L322,20 L324,10 L326,20 L328,100 L380,100 Q400,65 425,65 Q450,65 470,100 L520,100 Q550,25 600,25 Q650,25 680,100 L730,100 Q760,50 790,50 Q820,50 850,100 L900,100 L902,25 L904,12 L906,25 L908,100 L960,100 Q980,55 1010,55 Q1040,55 1060,100 L1120,100 L1122,30 L1124,15 L1126,30 L1128,100 L1190,100 L1200,100 L1200,120 Z" />
+      <!-- İstanbul Silüeti: Sultanahmet Camii, Kız Kulesi, Galata Kulesi, Martılar & Boğaz -->
+      <svg class="istanbul-silhouette" viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true">
+        <!-- Hilal ve Martılar -->
+        <path fill="#e5ce9a" opacity="0.5" d="M1075,18 A13,13 0 1,0 1092,35 A10.5,10.5 0 1,1 1075,18 Z" />
+        <g fill="none" stroke="#fffdf7" stroke-width="2" stroke-linecap="round" opacity="0.48">
+          <path d="M565,36 Q572,29 579,36 Q586,29 593,36" />
+          <path d="M625,24 Q630,19 635,24 Q640,19 645,24" />
+          <path d="M748,40 Q754,34 760,40 Q766,34 772,40" />
+        </g>
+        <!-- Sultanahmet, Kız Kulesi & Galata Silüeti -->
+        <path fill="#fffdf7" opacity="0.26" d="M0,130 L0,104 L38,104 Q54,84 70,104 L96,104 L98,34 L101,14 L104,34 L106,104 L132,104 Q152,74 176,74 Q196,42 240,40 L240,26 L243,26 L243,40 Q287,42 307,74 Q331,74 351,104 L374,104 L376,28 L379,10 L382,28 L384,104 L425,104 L427,44 L430,26 L433,44 L435,104 L490,108 L630,108 L638,98 L644,98 L646,74 L651,64 L656,74 L658,98 L666,98 L674,108 L835,106 Q865,86 898,98 L938,98 L938,52 L935,52 L954,22 L973,52 L970,52 L970,98 L1018,98 Q1048,74 1082,98 L1132,98 L1134,38 L1137,20 L1140,38 L1142,98 L1200,102 L1200,130 Z" />
+        <!-- Ön Boğaz Dalgaları -->
+        <path fill="#fffdf7" opacity="0.18" d="M0,114 Q150,102 300,114 T600,114 T900,114 T1200,114 L1200,130 L0,130 Z" />
+        <path fill="#fffdf7" opacity="0.3" d="M0,121 Q120,112 240,121 T480,121 T720,121 T960,121 T1200,121 L1200,130 L0,130 Z" />
       </svg>
     </header>
 
     <!-- ANA SAYFA -->
     <section id="pageHome" aria-label="Ana Sayfa">
       <div class="hadith-box">
-        <div class="hadith-label">✨ Haftalık Hadis-i Şerif ✨</div>
+        <div class="hadith-label">🌷 Haftalık Hadis-i Şerif 🌷</div>
         <div id="hadithDisplay" class="hadith-arabic">خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ</div>
       </div>
 
       <button id="menuGunlukBtn" class="huge-action-btn" type="button">
         <div class="huge-btn-text">
           <span class="huge-btn-title">Günlük Ders</span>
-          <span class="huge-btn-sub">Grup seçin & yoklama girin</span>
+          <span class="huge-btn-sub">Grup seçin &amp; yoklama girin</span>
         </div>
         <div class="huge-btn-icon">📖</div>
       </button>
@@ -67,28 +82,28 @@
       <div class="filter-tabs">
         <button class="filter-tab active" id="filterBtnBugun" data-filter="bugun" type="button">Bugün</button>
         <button class="filter-tab" id="filterBtnBuHafta" data-filter="buhafta" type="button">Bu Hafta</button>
-        <button class="filter-tab" id="syncHomeBtn" type="button" style="flex:0 0 auto; padding:10px 14px;" title="Sunucudan son verileri çek">🔄 Yenile</button>
+        <button class="filter-tab" id="syncHomeBtn" type="button" style="flex:0 0 auto; padding:8px 13px;" title="Sunucudan son verileri çek">🔄 Yenile</button>
       </div>
 
       <div id="missingStudentsBox"></div>
 
-      <button id="menuNamazBtn" class="huge-action-btn" type="button" style="background: linear-gradient(135deg, var(--emerald-light), var(--emerald)); padding: 18px 20px;">
+      <button id="menuNamazBtn" class="huge-action-btn btn-namaz-variant" type="button">
         <div class="huge-btn-text">
           <span class="huge-btn-title" style="font-size: 1.4rem;">Namaz Yoklama</span>
           <span class="huge-btn-sub">5 vakit namaz takibi (Bulut kayıtlı)</span>
         </div>
-        <div class="huge-btn-icon" style="font-size: 2rem;">🤲🏻</div>
+        <div class="huge-btn-icon" style="font-size: 1.8rem;">🕌</div>
       </button>
 
       <details class="hafizlik-accordion">
         <summary>
           <span>📚 Hafızlık İşlemleri</span>
-          <span style="font-size: 1rem; color: var(--muted);">▼</span>
+          <span style="font-size: 0.95rem; color: var(--muted);">▼</span>
         </summary>
         <div class="accordion-content">
           <button id="menuTalebeBtn" class="acc-btn" type="button"><span>👥</span> Talebe Verileri</button>
           <button id="menuRaporBtn" class="acc-btn" type="button"><span>📊</span> Aylık Rapor</button>
-          <button id="menuDashboardBtn" class="acc-btn" type="button"><span>🏆</span> Grafik & Sıralama</button>
+          <button id="menuDashboardBtn" class="acc-btn" type="button"><span>🏆</span> Grafik &amp; Sıralama</button>
         </div>
       </details>
 
@@ -135,7 +150,7 @@
         </div>
         <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
           <div id="gunlukHocaBadge" class="juz-tur-pill">Hoca: -</div>
-          <button id="deleteGunlukDateBtn" class="btn-del hidden" type="button" style="padding:5px 9px; font-size:0.74rem;" title="Seçili tarihin yoklama kaydını sil">🗑️ Günü Sil</button>
+          <button id="deleteGunlukDateBtn" class="btn-del hidden" type="button" style="min-height:32px; padding:4px 9px; font-size:0.74rem;" title="Seçili tarihin yoklama kaydını sil">🗑️ Günü Sil</button>
         </div>
       </div>
       <details class="subtle-slip">
@@ -234,7 +249,7 @@
     <!-- GRAFİK & SIRALAMA -->
     <section id="pageDashboard" class="subpage-shell card hidden">
       <div class="subpage-head">
-        <span class="subpage-title">🏆 Grup Grafik & Sıralama</span>
+        <span class="subpage-title">🏆 Grup Grafik &amp; Sıralama</span>
         <button id="backFromDashboardBtn" class="back-btn" type="button">← Ana Sayfa</button>
       </div>
       <div class="controls-bar">
@@ -261,11 +276,11 @@
         </div>
       </div>
       <div class="chart-card">
-        <div class="chart-title">📈 Grup Gelişim Grafiği (Verdi Oranı & Geçmiş Aylar)</div>
+        <div class="chart-title">📈 Grup Gelişim Grafiği (Verdi Oranı &amp; Geçmiş Aylar)</div>
         <div id="groupChartBars"></div>
       </div>
       <div class="chart-card" style="margin-bottom:0;">
-        <div class="chart-title">🥇 En İstiqomah & Full Talebe Sıralaması</div>
+        <div class="chart-title">🥇 En İstiqomah &amp; Full Talebe Sıralaması</div>
         <div id="rankListBox"></div>
       </div>
     </section>
@@ -327,7 +342,7 @@
     <!-- NAMAZ YOKLAMASI -->
     <section id="pageNamaz" class="subpage-shell card hidden">
       <div class="subpage-head">
-        <span class="subpage-title">🕰️ 5 Vakit Namaz Yoklaması</span>
+        <span class="subpage-title">🕌 5 Vakit Namaz Yoklaması</span>
         <button id="backFromNamazBtn" class="back-btn" type="button">← Ana Sayfa</button>
       </div>
       <div class="controls-bar">
@@ -380,7 +395,7 @@
       </div>
       <div class="student-card" style="margin-bottom:10px;">
         <span class="field-lbl">✨ Haftalık Hadis-i Şerif (Arapça)</span>
-        <textarea id="hadithEditInput" rows="2" placeholder="Hadis metnini Arapça olarak yazın..." style="font-family: var(--font-ar); font-size: 1.5rem; text-align: right; direction: rtl;"></textarea>
+        <textarea id="hadithEditInput" rows="2" placeholder="Hadis metnini Arapça olarak yazın..." style="font-family: var(--font-ar); font-size: 1.5rem; text-align: right; direction: rtl; width: 100%;"></textarea>
       </div>
       <div class="student-card" style="margin-bottom:10px;">
         <span class="field-lbl">➕ Yeni Grup Ekle</span>
@@ -396,8 +411,8 @@
           <div>
             <span class="field-lbl">Çiçek</span>
             <select id="newGroupFlowerSelect" style="width:100%;">
+              <option value="🌷">🌷</option><option value="🪷">🪷</option><option value="🌹">🌹</option><option value="🌺">🌺</option>
               <option value="🌸">🌸</option><option value="🌼">🌼</option><option value="🌻">🌻</option><option value="💐">💐</option>
-              <option value="🪷">🪷</option><option value="🌹">🌹</option><option value="🌷">🌷</option><option value="🌺">🌺</option>
             </select>
           </div>
         </div>
@@ -405,7 +420,7 @@
         <div id="yoneticiGroupsListBox" style="margin-top:10px;"></div>
       </div>
       <div class="student-card" style="margin-bottom:10px;">
-        <span class="field-lbl">🏖️ Tatil Planı & 3 Aylık Kontrolü (3 Aylık Kontrolü = İzin)</span>
+        <span class="field-lbl">🏖️ Tatil Planı &amp; 3 Aylık Kontrolü (3 Aylık Kontrolü = İzin)</span>
         <div class="special-sched-row">
           <div>
             <span class="field-lbl">Grup</span>
@@ -446,6 +461,14 @@
         <button id="backFromSettingsBtn" class="back-btn" type="button">← Ana Sayfa</button>
       </div>
       <div class="setting-row">
+        <span>🕌 İstanbul Teması</span>
+        <select id="setThemeSelect">
+          <option value="iznik">İznik Çini • Sultanahmet (Varsayılan)</option>
+          <option value="suleymaniye">Süleymaniye Klasik (Osmanlı Yeşili)</option>
+          <option value="bogaz">Boğaz Günbatımı (Galata Akşamı)</option>
+        </select>
+      </div>
+      <div class="setting-row">
         <span>Kart Köşe Stili</span>
         <select id="setCornerSelect">
           <option value="standart">Standart</option>
@@ -465,6 +488,6 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="app.js" defer></script>
+  <script src="app.js?v=ist1" defer></script>
 </body>
 </html>
