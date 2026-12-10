@@ -529,7 +529,10 @@
           <label for="datePicker">📅 Tarih:</label>
           <input type="date" id="datePicker" />
         </div>
-        <div id="gunlukHocaBadge" class="juz-tur-pill">Hoca: -</div>
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <div id="gunlukHocaBadge" class="juz-tur-pill">Hoca: -</div>
+          <button id="deleteGunlukDateBtn" class="btn-del hidden" type="button" style="padding:5px 9px; font-size:0.74rem;" title="Seçili tarihin yoklama kaydını sil">🗑️ Günü Sil</button>
+        </div>
       </div>
       <details class="subtle-slip">
         <summary>
@@ -890,7 +893,7 @@
       design: "farukiye_design_v1",
       namaz: "farukiye_namaz_v1",
       sinavNotes: "farukiye_sinav_notes_v1",
-      bootSnapshot: "farukiye_sb_boot_snap_v5"
+      bootSnapshot: "farukiye_sb_boot_snap_v7"
     };
 
     const EMOJI = {
@@ -2102,8 +2105,14 @@
         gBtn.innerHTML = baseInner + statusBadge;
         gBtn.addEventListener("click", async () => {
           selectedGunlukGroupId = grp.id;
-          await ensureMonthLogsLoaded(currentDate.slice(0, 7), true).catch(() => {});
-          buildDailyEntriesForDate(currentDate);
+          try {
+            const fresh = await fetchSupabaseLoginData(currentDate);
+            hasFetchedInitialData = true;
+            applyServerPayload(fresh, currentDate);
+          } catch (_) {
+            await ensureMonthLogsLoaded(currentDate.slice(0, 7), true).catch(() => {});
+            buildDailyEntriesForDate(currentDate);
+          }
           renderGunlukDetailPage();
           navigateTo(pageGunlukDetail);
         });
@@ -2113,8 +2122,13 @@
         tBtn.type = "button";
         tBtn.className = "group-pick-btn";
         tBtn.innerHTML = baseInner;
-        tBtn.addEventListener("click", () => {
+        tBtn.addEventListener("click", async () => {
           selectedTalebeGroupId = grp.id;
+          try {
+            const fresh = await fetchSupabaseLoginData(getTodayISO());
+            hasFetchedInitialData = true;
+            applyServerPayload(fresh, currentDate);
+          } catch (_) {}
           renderTalebeDetailPage();
           navigateTo(pageTalebeDetail);
         });
@@ -2143,6 +2157,12 @@
       document.getElementById("gunlukDetailTitle").textContent = `📖 ${flower} ${grp.title}`;
       document.getElementById("gunlukHocaBadge").textContent = `${EMOJI.teacher} Hoca: ${grp.leader || "-"}`;
       document.getElementById("waPreviewTitle").textContent = `📜 ${flower} ${grp.title} WhatsApp Önizlemesi`;
+
+      const delDateBtn = document.getElementById("deleteGunlukDateBtn");
+      if (delDateBtn) {
+        const hasAnySavedOnDate = list.some(st => _logByDateSid.has(`${currentDate}__${String(st.id).trim()}`));
+        delDateBtn.classList.toggle("hidden", !hasAnySavedOnDate);
+      }
 
       const noteKey = `${selectedGunlukGroupId}__${currentDate}`;
       document.getElementById("sinavNoteInput").value = sinavNotes[noteKey] || "";
@@ -2511,15 +2531,25 @@
         const tLog = _logByDateSid.get(`${todayStr}__${sid}`);
         const curJ = Math.min(30, Math.max(1, Number(st.juz) || 1));
         const curT = Math.max(1, Number(st.tur) || 1);
+
         if (st.awaitingTurChoice) {
           return `🎉 Tur ${curT} (Cüz 30) tamamlandı • Sıradaki derste Haşlama / Yeni Sayfa seçilecek`;
         }
         if (tLog) {
-          if (tLog.status === "Setor") {
-            const todayJ = curJ > 1 ? (curJ - 1) : 30;
-            return `✅ Bugün verildi: Cüz ${todayJ} ➔ Yarınki Hedef: Cüz ${curJ} • Tur ${curT}`;
+          if (st._realignLogs) {
+            if (tLog.status === "Setor") {
+              const nextTodayJ = curJ > 1 ? (curJ - 1) : 30;
+              return `🔄 Kaydedince ➔ Bugün (Verdi): Cüz ${nextTodayJ} • Yarın: Cüz ${curJ} • Tur ${curT}`;
+            }
+            const stLbl = tLog.status === "Tidak Setor" ? "Vermedi" : (tLog.status === "Izin" ? "İzinli" : "Hasta");
+            return `🔄 Kaydedince ➔ Bugün (${stLbl}): Cüz ${curJ} • Yarın: Cüz ${curJ} • Tur ${curT}`;
           }
-          return `📌 Bugün (${tLog.status === "Tidak Setor" ? "Vermedi" : tLog.status}): Cüz ${curJ} ➔ Sıradaki Hedef: Cüz ${curJ} • Tur ${curT}`;
+          const actualTodayJuz = Math.min(30, Math.max(1, Number(tLog.juz) || curJ));
+          if (tLog.status === "Setor") {
+            return `✅ Bugün verildi: Cüz ${actualTodayJuz} ➔ Yarınki Hedef: Cüz ${curJ} • Tur ${curT}`;
+          }
+          const stLbl = tLog.status === "Tidak Setor" ? "Vermedi" : (tLog.status === "Izin" ? "İzinli" : "Hasta");
+          return `📌 Bugün (${stLbl}): Cüz ${actualTodayJuz} ➔ Sıradaki Hedef: Cüz ${curJ} • Tur ${curT}`;
         }
         return `📖 Bugün okunacak hedef: Cüz ${curJ} • Tur ${curT}`;
       }
@@ -3291,9 +3321,15 @@
       await ensureMonthLogsLoaded(getTodayISO().slice(0, 7), true).catch(() => {});
       if (!pageGunlukGroups.classList.contains("hidden")) renderGroupSelectionPages();
     });
-    document.getElementById("menuTalebeBtn").addEventListener("click", () => {
+    document.getElementById("menuTalebeBtn").addEventListener("click", async () => {
       renderGroupSelectionPages();
       navigateTo(pageTalebeGroups);
+      try {
+        const fresh = await fetchSupabaseLoginData(getTodayISO());
+        hasFetchedInitialData = true;
+        applyServerPayload(fresh, currentDate);
+        if (!pageTalebeGroups.classList.contains("hidden")) renderGroupSelectionPages();
+      } catch (_) {}
     });
     document.getElementById("menuRaporBtn").addEventListener("click", async () => {
       await loadHistoryIfNeeded();
@@ -3595,6 +3631,35 @@
             updated_at: new Date().toISOString()
           })))
         }));
+
+        // Sinkronkan juga attendance_logs bulan berjalan secara mundur jika ada perubahan dari Talebe Verileri
+        const ymCur = getTodayISO().slice(0, 7);
+        for (const s of cleanStudents) {
+          if (!s.realignLogs) continue;
+          const stLogs = (_logsByStudentSorted.get(String(s.id)) || [])
+            .filter(l => String(l.date).slice(0, 7) === ymCur)
+            .slice()
+            .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+          let afterJ = s.juz;
+          let afterT = s.tur;
+          const modeVal = s.dersMode === "HASLAMA" ? "HASLAMA" : "YENI_SAYFA";
+          for (const lg of stLogs) {
+            let logJ = afterJ;
+            let logT = afterT;
+            if (lg.status === "Setor") {
+              if (afterJ > 1) { logJ = afterJ - 1; }
+              else if (modeVal === "HASLAMA") { logJ = 30; }
+              else if (afterT > 1) { logJ = 30; logT = afterT - 1; }
+              else { logJ = 1; logT = 1; }
+            }
+            await sbFetch(`/attendance_logs?log_date=eq.${encodeURIComponent(lg.date)}&student_id=eq.${encodeURIComponent(s.id)}`, {
+              method: "PATCH",
+              body: JSON.stringify({ juz: logJ, tur: logT, ders_mode: modeVal })
+            }).catch(() => {});
+            afterJ = logJ;
+            afterT = logT;
+          }
+        }
       }
 
       // 5. Delete removed groups
@@ -3670,7 +3735,9 @@
         throw new Error("Yönetici PIN kodu en az 4 haneli olmalıdır!");
       }
 
+      const refTodayISO = getTodayISO();
       let data = null;
+      let usedFallback = false;
       try {
         data = await sbRpc("save_config_and_students", {
           p_groups: cleanGroups,
@@ -3680,10 +3747,13 @@
           p_app_pin: nextAppPin,
           p_yonetici_pin: nextYoneticiPin,
           p_deleted_student_ids: deletedStudentIds,
-          p_deleted_group_ids: deletedGroupIds
+          p_deleted_group_ids: deletedGroupIds,
+          p_today: refTodayISO
         });
         if (!data || !data.ok) throw new Error((data && data.error) || "RPC hatası");
-      } catch (_) {
+      } catch (rpcErr) {
+        usedFallback = true;
+        console.warn("save_config_and_students RPC fallback:", rpcErr);
         data = await saveConfigDirectRestFallback(cleanGroups, cleanStudents, nextHadith, nextAppPin, nextYoneticiPin);
       }
 
@@ -3695,8 +3765,9 @@
       if (hadithDisp) hadithDisp.textContent = nextHadith;
 
       historyLoaded = false;
+      students.forEach(s => { delete s._realignLogs; });
       applyServerPayload({
-        ym: data.ym || getTodayISO().slice(0, 7),
+        ym: data.ym || refTodayISO.slice(0, 7),
         groups: data.groups || cleanGroups,
         students: data.students || cleanStudents,
         holidays: data.holidays || holidays,
@@ -3705,6 +3776,11 @@
         appPin: APP_PIN,
         yoneticiPin: YONETICI_PIN
       }, currentDate, { skipDailyRebuild: false });
+
+      if (usedFallback || !Array.isArray(data.monthLogs)) {
+        await ensureMonthLogsLoaded(refTodayISO.slice(0, 7), true).catch(() => {});
+        buildDailyEntriesForDate(currentDate);
+      }
     }
 
     document.getElementById("saveYoneticiBtn").addEventListener("click", async () => {
@@ -3757,6 +3833,34 @@
         buildDailyEntriesForDate(currentDate);
         renderTalebeDetailPage();
         playAllahRaziOlsun();
+      } catch (err) {
+        showToast("Hata: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("deleteGunlukDateBtn").addEventListener("click", async () => {
+      if (!selectedGunlukGroupId || !currentDate) return;
+      if (!confirm(`${formatTurkishDate(currentDate)} tarihindeki ${selectedGunlukGroupId} yoklama kaydı silinsin mi?`)) return;
+
+      const btn = document.getElementById("deleteGunlukDateBtn");
+      btn.disabled = true;
+      try {
+        const data = await sbRpc("delete_attendance_for_date", {
+          p_date: currentDate,
+          p_group_id: selectedGunlukGroupId
+        });
+        if (!data || !data.ok) throw new Error((data && data.error) || "Kayıt silinemedi.");
+
+        historyLoaded = false;
+        applySavePayload({
+          ym: data.ym || currentDate.slice(0, 7),
+          students: data.students || students,
+          monthLogs: data.monthLogs
+        }, currentDate, [], selectedGunlukGroupId);
+        renderGunlukDetailPage();
+        showToast("🗑️ Seçili günün kaydı silindi ve cüzler güncellendi");
       } catch (err) {
         showToast("Hata: " + err.message);
       } finally {
