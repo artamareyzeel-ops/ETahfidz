@@ -1,6 +1,4 @@
-import subprocess, re
-
-html_content = r'''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
@@ -3411,31 +3409,3 @@ html_content = r'''<!DOCTYPE html>
   </script>
 </body>
 </html>
-'''
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(html_content)
-
-# Extract JS and verify syntax with node if available
-m = re.search(r"<script>(.*)</script>", html_content, re.S)
-assert m, "No script block found"
-js_code = m.group(1)
-with open("/tmp/test_check.js", "w", encoding="utf-8") as jf:
-    jf.write(js_code)
-
-try:
-    res = subprocess.run(["node", "--check", "/tmp/test_check.js"], capture_output=True, text=True)
-    print("Node syntax check returncode:", res.returncode)
-    if res.stderr:
-        print("STDERR:", res.stderr)
-except FileNotFoundError:
-    print("Node not installed; checking HTML IDs instead.")
-
-# Verify all getElementById targets exist in HTML
-ids_in_html = set(re.findall(r'id="([^"]+)"', html_content))
-ids_in_js = set(re.findall(r'getElementById\("([^"]+)"\)', js_code))
-# Exclude dynamically created overlay IDs
-dynamic_ids = {"globalLoadingOverlay", "loadingOverlayMsg", "loadingOverlaySub", "homeMissingChipsContainer", "pinLogoFallback"}
-missing_ids = (ids_in_js - ids_in_html) - dynamic_ids
-print("Missing IDs:", missing_ids)
-print("Total size bytes:", len(html_content.encode("utf-8")))
