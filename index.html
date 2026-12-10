@@ -168,11 +168,12 @@
     .group-pick-hoca { font-size: 0.78rem; opacity: 0.88; font-weight: 600; margin-top: 3px; }
 
     .controls-bar { background: var(--gold-soft); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
-    .date-box { display: flex; align-items: center; gap: 6px; font-size: 0.84rem; font-weight: 700; color: var(--emerald-deep); }
+    .date-box { display: flex; align-items: center; gap: 6px; font-size: 0.84rem; font-weight: 700; color: var(--emerald-deep); flex-wrap: wrap; }
 
     .field-lbl { display: block; font-size: 0.76rem; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
     .special-sched-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .talebe-edit-row { display: grid; grid-template-columns: 1.4fr 1.2fr 0.6fr 0.6fr; gap: 8px; align-items: end; }
+    .talebe-edit-row { display: grid; grid-template-columns: 1.3fr 1.1fr 0.55fr 0.55fr auto; gap: 8px; align-items: end; }
+    .hazirlik-edit-row { display: grid; grid-template-columns: 1.3fr 1fr 0.9fr 1fr auto; gap: 8px; align-items: end; }
     .rapor-student-card { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--emerald); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
     .rapor-stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .rapor-stat-chip { background: var(--gold-soft); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; font-size: 0.78rem; font-weight: 700; text-align: center; color: var(--emerald-deep); }
@@ -192,7 +193,7 @@
     .juz-tur-pill { font-size: 0.72rem; font-weight: 700; background: var(--gold-soft); border: 1px solid var(--gold-light); color: var(--emerald-deep); padding: 3px 9px; border-radius: 4px; }
 
     .status-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .prayer-group { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .prayer-group { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
 
     .st-btn { padding: 8px 6px; border-radius: 6px; border: 1px solid var(--border); background: var(--gold-soft); color: var(--text); font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.1s; }
     .st-btn:hover { border-color: var(--gold); }
@@ -200,6 +201,8 @@
     .st-btn.active-vermeyen { background: var(--danger-bg); color: var(--danger-tx); border-color: #f87171; }
     .st-btn.active-izin { background: var(--warn-bg); color: var(--warn-tx); border-color: #fbbf24; }
     .st-btn.active-hasta { background: var(--info-bg); color: var(--info-tx); border-color: #38bdf8; }
+    .btn-del { background: var(--danger-bg); color: var(--danger-tx); border: 1px solid #fca5a5; padding: 8px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer; }
+    .btn-del:hover { background: #fecaca; }
 
     .action-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .btn { border: none; border-radius: 8px; padding: 12px 16px; font-weight: 700; font-size: 0.9rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.1s ease; }
@@ -234,12 +237,13 @@
     .missing-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .missing-date-btn { background: var(--card); color: var(--warn-tx); border: 1px solid #d97706; border-radius: 6px; padding: 5px 9px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .group-pick-grid, .action-bar, .kpi-grid, .special-sched-row, .rapor-stats-row { grid-template-columns: 1fr; }
       .status-group { grid-template-columns: repeat(2, 1fr); }
       .prayer-group { grid-template-columns: repeat(3, 1fr); }
-      .talebe-edit-row { grid-template-columns: 1fr 1fr; }
-      .talebe-edit-row > div:first-child, .talebe-edit-row > div:nth-child(2) { grid-column: 1 / -1; }
+      .talebe-edit-row, .hazirlik-edit-row { grid-template-columns: 1fr 1fr; }
+      .talebe-edit-row > div:first-child, .talebe-edit-row > div:nth-child(2),
+      .hazirlik-edit-row > div:first-child, .hazirlik-edit-row > div:nth-child(2) { grid-column: 1 / -1; }
       .rapor-actions-row { grid-template-columns: 1fr; }
       .accordion-content { grid-template-columns: 1fr; }
     }
@@ -279,6 +283,7 @@
       </svg>
     </header>
 
+    <!-- ANA SAYFA -->
     <section id="pageHome" class="page-transition" aria-label="Ana Sayfa">
       <div class="hadith-box">
         <div class="hadith-label">✨ Haftalık Hadis-i Şerif ✨</div>
@@ -303,6 +308,7 @@
       <button id="menuNamazBtn" class="huge-action-btn" type="button" style="background: linear-gradient(135deg, var(--emerald-light), var(--emerald)); padding: 18px 20px;">
         <div class="huge-btn-text">
           <span class="huge-btn-title" style="font-size: 1.4rem;">Namaz Yoklama</span>
+          <span class="huge-btn-sub">5 vakit namaz takibi (Bulut kayıtlı)</span>
         </div>
         <div class="huge-btn-icon" style="font-size: 2rem;">🤲🏻</div>
       </button>
@@ -321,7 +327,7 @@
 
       <div class="section-box">
         <button id="menuHazirlikBtn" class="section-btn" type="button">
-          <span><span class="section-icon">🌱</span> Hazırlık</span>
+          <span><span class="section-icon">🌱</span> Hazırlık (Pra-Tahfidz)</span>
           <span style="font-size:1rem; color:var(--muted);">➔</span>
         </button>
       </div>
@@ -339,6 +345,7 @@
       </div>
     </section>
 
+    <!-- GÜNLÜK DERS GRUP SEÇİMİ -->
     <section id="pageGunlukGroups" class="subpage-shell card hidden">
       <div class="subpage-head">
         <span class="subpage-title">📖 Günlük Ders • Grup Seçin</span>
@@ -347,6 +354,7 @@
       <div id="gunlukGroupsGrid" class="group-pick-grid"></div>
     </section>
 
+    <!-- GÜNLÜK DERS DETAY -->
     <section id="pageGunlukDetail" class="subpage-shell card hidden">
       <div class="subpage-head">
         <span id="gunlukDetailTitle" class="subpage-title">📖 Grup Ders Girişi</span>
@@ -381,6 +389,7 @@
       </div>
     </section>
 
+    <!-- TALEBE VERİLERİ GRUP SEÇİMİ -->
     <section id="pageTalebeGroups" class="subpage-shell card hidden">
       <div class="subpage-head">
         <span class="subpage-title">👥 Talebe Verileri • Grup Seçin</span>
@@ -389,6 +398,7 @@
       <div id="talebeGroupsGrid" class="group-pick-grid"></div>
     </section>
 
+    <!-- TALEBE VERİLERİ DETAY -->
     <section id="pageTalebeDetail" class="subpage-shell card hidden">
       <div class="subpage-head">
         <span id="talebeDetailTitle" class="subpage-title">👥 Grup Talebeleri</span>
@@ -408,6 +418,7 @@
       </div>
     </section>
 
+    <!-- AYLIK RAPOR GRUP SEÇİMİ -->
     <section id="pageRaporGroups" class="subpage-shell card hidden">
       <div class="subpage-head">
         <span class="subpage-title">📊 Aylık Veli Raporu • Ay ve Grup</span>
@@ -423,6 +434,7 @@
       <div id="raporGroupsGrid" class="group-pick-grid"></div>
     </section>
 
+    <!-- AYLIK RAPOR TALEBE LİSTESİ -->
     <section id="pageRaporStudents" class="subpage-shell card hidden">
       <div class="subpage-head">
         <span id="raporStudentsTitle" class="subpage-title">📊 Talebe Seçin</span>
@@ -431,9 +443,10 @@
       <div id="raporStudentList" class="student-list"></div>
     </section>
 
+    <!-- AYLIK RAPOR DETAY (BENGALİ) -->
     <section id="pageRaporDetail" class="subpage-shell card hidden">
       <div class="subpage-head">
-        <span id="raporDetailTitle" class="subpage-title">📊 Veli Raporu</span>
+        <span class="subpage-title" id="raporDetailTitle">📊 Veli Raporu</span>
         <button id="backFromRaporDetailBtn" class="back-btn" type="button">← Talebeler</button>
       </div>
       <div class="controls-bar">
@@ -448,6 +461,7 @@
       </div>
     </section>
 
+    <!-- GRAFİK & SIRALAMA -->
     <section id="pageDashboard" class="subpage-shell card hidden">
       <div class="subpage-head">
         <span class="subpage-title">🏆 Grup Grafik & Sıralama</span>
@@ -486,19 +500,48 @@
       </div>
     </section>
 
+    <!-- HAZIRLIK (PRA-TAHFIDZ) MODÜLÜ -->
     <section id="pageHazirlik" class="subpage-shell card hidden">
       <div class="subpage-head">
         <span class="subpage-title">🌱 Hazırlık (Pra-Tahfidz)</span>
         <button id="backFromHazirlikBtn" class="back-btn" type="button">← Ana Sayfa</button>
       </div>
-      <div class="student-card">
-        <div class="student-name">Pra-Tahfidz Modülü</div>
-        <p style="font-size:0.84rem; color:var(--muted);">
-          Hazırlık bölümü sayfası hazır. İhtiyacınıza göre grup ve ders takibi buraya eklenebilir.
-        </p>
+
+      <div class="filter-tabs">
+        <button class="filter-tab active" id="hazirlikTabYoklama" type="button">📖 Günlük Yoklama</button>
+        <button class="filter-tab" id="hazirlikTabTalebeler" type="button">👥 Hazırlık Talebeleri</button>
+      </div>
+
+      <!-- TAB 1: HAZIRLIK GÜNLÜK YOKLAMA -->
+      <div id="hazirlikYoklamaView">
+        <div class="controls-bar">
+          <div class="date-box">
+            <label for="hazirlikDateInput">📅 Tarih:</label>
+            <input type="date" id="hazirlikDateInput" />
+          </div>
+          <span class="juz-tur-pill">Elif-Ba • Yüzüne • Kısa Sureler</span>
+        </div>
+        <div id="hazirlikYoklamaList" class="student-list"></div>
+        <div class="action-bar">
+          <button id="saveHazirlikYoklamaBtn" class="btn btn-primary" type="button">💾 Kaydet</button>
+          <button id="waHazirlikBtn" class="btn btn-wa" type="button">📲 WhatsApp'a Gönder</button>
+        </div>
+      </div>
+
+      <!-- TAB 2: HAZIRLIK TALEBE YÖNETİMİ -->
+      <div id="hazirlikTalebelerView" class="hidden">
+        <div class="controls-bar">
+          <span class="date-box">🌱 Hazırlık Talebe Listesi</span>
+          <button id="addHazirlikStudentBtn" class="st-btn" type="button">+ Talebe Ekle</button>
+        </div>
+        <div id="hazirlikStudentsManageList" class="student-list"></div>
+        <div class="action-bar" style="grid-template-columns:1fr; margin-bottom:0;">
+          <button id="saveHazirlikStudentsBtn" class="btn btn-primary" type="button">💾 Talebeleri Kaydet</button>
+        </div>
       </div>
     </section>
 
+    <!-- DAİMİ (HADİS TAKİBİ) -->
     <section id="pageHadis" class="subpage-shell card hidden">
       <div class="subpage-head">
         <span class="subpage-title">📜 Daimi • Haftalık Hadis Ezber Takibi</span>
@@ -522,6 +565,7 @@
       </div>
     </section>
 
+    <!-- NAMAZ YOKLAMASI -->
     <section id="pageNamaz" class="subpage-shell card hidden">
       <div class="subpage-head">
         <span class="subpage-title">🕰️ 5 Vakit Namaz Yoklaması</span>
@@ -532,14 +576,18 @@
           <label for="namazDateInput">📅 Tarih:</label>
           <input type="date" id="namazDateInput" />
         </div>
-        <span class="juz-tur-pill">Sabah • Öğle • İkindi • Akşam • Yatsı</span>
+        <select id="namazGroupFilter">
+          <option value="ALL">Tüm Gruplar</option>
+        </select>
       </div>
       <div id="namazStudentList" class="student-list"></div>
-      <div class="action-bar" style="grid-template-columns:1fr; margin-bottom:0;">
+      <div class="action-bar" style="margin-bottom:0;">
         <button id="saveNamazBtn" class="btn btn-primary" type="button">💾 Namaz Yoklamasını Kaydet</button>
+        <button id="waNamazBtn" class="btn btn-wa" type="button">📲 WhatsApp Özeti Gönder</button>
       </div>
     </section>
 
+    <!-- YÖNETİCİ GİRİŞİ -->
     <section id="pageYoneticiAuth" class="subpage-shell card hidden">
       <div class="subpage-head">
         <span class="subpage-title">🛡️ Yönetici Girişi</span>
@@ -552,15 +600,32 @@
       </div>
     </section>
 
+    <!-- YÖNETİCİ PANELİ -->
     <section id="pageYoneticiPanel" class="subpage-shell card hidden">
       <div class="subpage-head">
         <span class="subpage-title">🛡️ Yönetici Paneli</span>
         <button id="backFromYoneticiPanelBtn" class="back-btn" type="button">← Ana Sayfa</button>
       </div>
+
+      <div class="student-card" style="margin-bottom:10px;">
+        <span class="field-lbl">🔐 PIN Kodları Yönetimi</span>
+        <div class="special-sched-row">
+          <div>
+            <span class="field-lbl">Giriş PIN Kodu (4 Hane)</span>
+            <input type="text" id="editAppPinInput" maxlength="4" inputmode="numeric" placeholder="1234" style="width:100%;" />
+          </div>
+          <div>
+            <span class="field-lbl">Yönetici PIN Kodu (4-6 Hane)</span>
+            <input type="text" id="editYoneticiPinInput" maxlength="6" inputmode="numeric" placeholder="9999" style="width:100%;" />
+          </div>
+        </div>
+      </div>
+
       <div class="student-card" style="margin-bottom:10px;">
         <span class="field-lbl">✨ Haftalık Hadis-i Şerif (Arapça)</span>
         <textarea id="hadithEditInput" rows="2" placeholder="Hadis metnini Arapça olarak yazın..." style="font-family: var(--font-ar); font-size: 1.5rem; text-align: right; direction: rtl;"></textarea>
       </div>
+
       <div class="student-card" style="margin-bottom:10px;">
         <span class="field-lbl">➕ Yeni Grup Ekle</span>
         <div class="talebe-edit-row" style="grid-template-columns: 1fr 1fr 78px;">
@@ -581,7 +646,9 @@
           </div>
         </div>
         <button id="addGroupActionBtn" class="st-btn" style="margin-top:6px;" type="button">+ Grubu Listeye Ekle</button>
+        <div id="yoneticiGroupsListBox" style="margin-top:10px;"></div>
       </div>
+
       <div class="student-card" style="margin-bottom:10px;">
         <span class="field-lbl">🏖️ Tatil Planı & 3 Aylık Kontrolü (3 Aylık Kontrolü = İzin)</span>
         <div class="special-sched-row">
@@ -612,11 +679,13 @@
         <button id="addHolidayBtn" class="st-btn" style="margin-top:6px;" type="button">+ Plana Ekle</button>
         <div id="holidayListBox" style="margin-top:8px;"></div>
       </div>
+
       <div class="action-bar" style="grid-template-columns:1fr; margin-bottom:0;">
-        <button id="saveYoneticiBtn" class="btn btn-primary" type="button">💾 Kaydet</button>
+        <button id="saveYoneticiBtn" class="btn btn-primary" type="button">💾 Tüm Ayarları Kaydet</button>
       </div>
     </section>
 
+    <!-- AYARLAR -->
     <section id="pageSettings" class="subpage-shell card hidden">
       <div class="subpage-head">
         <span class="subpage-title">⚙️ Ayarlar</span>
@@ -643,22 +712,22 @@
   <div id="toast" class="toast hidden"></div>
 
   <script>
-    // ⚠️ GANTI DENGAN PROJECT URL & ANON KEY SUPABASE ANDA
-    const SUPABASE_URL = "https://wftfgkahgaxibmyvuvzh.supabase.co/rest/v1/";
+    // KONFIGURASI SUPABASE (URL sudah diperbaiki tanpa akhiran ganda /rest/v1/)
+    const SUPABASE_URL = "https://wftfgkahgaxibmyvuvzh.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_epj2sDjnQDoM2dntVEd68Q_srcNLtSN";
 
-    // Opsional jika masih ingin membuka iframe hadis eksternal
+    // URL Google Apps Script untuk modul Daimi (Hadis)
     const HADIS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzpkA4-ttXX_oVacZzaTNewWuYdjFpcV0IlZnDrjT1C2T_wJawKdOwWzMTEPO4dsBG_/exec?kurs=Jhenaidah%20Farukiye";
 
-    // PIN aplikasi (bisa disesuaikan)
-    const APP_PIN = "1234";
-    const YONETICI_PIN = "9999";
+    // PIN default (akan otomatis diperbarui dari tabel app_settings Supabase)
+    let APP_PIN = "1234";
+    let YONETICI_PIN = "9999";
 
     const STORAGE_KEYS = {
       design: "farukiye_design_v1",
       namaz: "farukiye_namaz_v1",
       sinavNotes: "farukiye_sinav_notes_v1",
-      bootSnapshot: "farukiye_sb_boot_snap_v1"
+      bootSnapshot: "farukiye_sb_boot_snap_v2"
     };
 
     const EMOJI = {
@@ -694,6 +763,7 @@
     ];
 
     const VAKIT_LIST = ["Sabah", "Öğle", "İkindi", "Akşam", "Yatsı"];
+    const VAKIT_KEYS = { "Sabah": "sabah", "Öğle": "ogle", "İkindi": "ikindi", "Akşam": "aksam", "Yatsı": "yatsi" };
 
     let currentPin = "";
     let currentDate = getTodayISO();
@@ -707,6 +777,19 @@
     let dailyEntries = {};
     let namazEntries = {};
     let sinavNotes = {};
+
+    // Hazırlık state
+    let hazirlikStudents = [];
+    let hazirlikEntries = {};
+    let deletedHazirlikStudentIds = [];
+
+    // Deleted tracking for Tahfidz
+    let deletedStudentIds = [];
+    let deletedGroupIds = [];
+
+    // Multi-month cache tracker
+    const loadedMonthsSet = new Set();
+
     let selectedGunlukGroupId = "";
     let selectedTalebeGroupId = "";
     let selectedRaporMonth = getTodayISO().slice(0, 7);
@@ -762,11 +845,14 @@
     const dashMonthInput = document.getElementById("dashMonthInput");
     const dashGroupFilter = document.getElementById("dashGroupFilter");
     const namazDateInput = document.getElementById("namazDateInput");
+    const namazGroupFilter = document.getElementById("namazGroupFilter");
     const holidayGroupSelect = document.getElementById("holidayGroupSelect");
+    const hazirlikDateInput = document.getElementById("hazirlikDateInput");
 
     raporMonthInput.value = selectedRaporMonth;
     dashMonthInput.value = getTodayISO().slice(0, 7);
     namazDateInput.value = getTodayISO();
+    hazirlikDateInput.value = getTodayISO();
 
     function getTodayISO() {
       const now = new Date();
@@ -811,7 +897,7 @@
 
     function transliterateLatinToBengali(input) {
       if (!input || typeof input !== "string") return "";
-      if (/[\u0980-\u9FF]/.test(input)) return input;
+      if (/[\u0980-\u09FF]/.test(input)) return input;
       const digitMap = { '0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯' };
       const C = { 'kh':'খ','gh':'ঘ','chh':'ছ','ch':'চ','jh':'ঝ','th':'থ','dh':'ধ','ph':'ফ','bh':'ভ','sh':'শ','ss':'ষ','ng':'ঙ','ny':'ঞ','k':'ক','g':'গ','j':'জ','z':'জ','t':'ত','d':'দ','n':'ন','p':'প','f':'ফ','b':'ব','v':'ভ','m':'ম','y':'য','r':'র','l':'ল','s':'স','h':'হ','q':'ক','x':'ক্স','w':'ও' };
       const VI = { 'aa':'আ','a':'আ','ee':'ঈ','ii':'ঈ','i':'ই','oo':'ঊ','uu':'ঊ','u':'উ','ai':'ঐ','e':'এ','au':'ঔ','ou':'ঔ','o':'ও' };
@@ -861,7 +947,8 @@
     }
 
     function getBaseRestUrl() {
-      return `${String(SUPABASE_URL).trim().replace(/\/+$/, "")}/rest/v1`;
+      const clean = String(SUPABASE_URL).trim().replace(/\/+$/, "");
+      return clean.endsWith("/rest/v1") ? clean : `${clean}/rest/v1`;
     }
 
     function getSupabaseHeaders(extra = {}) {
@@ -905,21 +992,66 @@
       }, timeoutMs);
     }
 
+    function getMonthRange(ym) {
+      const [y, m] = ym.split("-").map(Number);
+      const lastDay = new Date(y, m, 0).getDate();
+      return {
+        start: `${ym}-01`,
+        end: `${ym}-${String(lastDay).padStart(2, "0")}`
+      };
+    }
+
+    function mergeLogsForMonth(ym, newMonthLogs) {
+      const filtered = allLogs.filter(l => l.date.slice(0, 7) !== ym);
+      allLogs = filtered.concat(newMonthLogs);
+      loadedMonthsSet.add(ym);
+      rebuildIndexes();
+    }
+
+    async function ensureMonthLogsLoaded(ym) {
+      if (loadedMonthsSet.has(ym) || !isSupabaseConfigured()) return;
+      const range = getMonthRange(ym);
+      const logRows = await sbFetch(`/attendance_logs?log_date=gte.${range.start}&log_date=lte.${range.end}&select=log_date,group_id,student_id,student_name,status,juz,tur&order=id.asc`);
+      const mappedLogs = (logRows || []).map((l) => ({
+        date: String(l.log_date || "").slice(0, 10),
+        group: String(l.group_id || "").trim(),
+        studentId: String(l.student_id || "").trim(),
+        studentName: String(l.student_name || "").trim(),
+        status: String(l.status || "").trim(),
+        juz: Math.max(1, Number(l.juz) || 1),
+        tur: Math.max(1, Number(l.tur) || 1)
+      }));
+      mergeLogsForMonth(ym, mappedLogs);
+    }
+
+    async function fetchSupabaseSettings() {
+      const rows = await sbFetch("/app_settings?id=eq.main&select=hadith_text,app_pin,yonetici_pin");
+      if (rows && rows[0]) {
+        if (rows[0].app_pin) APP_PIN = String(rows[0].app_pin).trim();
+        if (rows[0].yonetici_pin) YONETICI_PIN = String(rows[0].yonetici_pin).trim();
+        if (rows[0].hadith_text) currentHadithText = String(rows[0].hadith_text).trim();
+      }
+      return rows && rows[0];
+    }
+
     async function fetchSupabaseLoginData(dateStr) {
       if (!isSupabaseConfigured()) throw new Error("Supabase URL veya Anon Key ayarlanmamış.");
       const ym = dateStr.slice(0, 7);
-      const monthStart = `${ym}-01`;
-      const [y, m] = ym.split("-").map(Number);
-      const lastDay = new Date(y, m, 0).getDate();
-      const monthEnd = `${ym}-${String(lastDay).padStart(2, "0")}`;
+      const range = getMonthRange(ym);
 
-      const [settingsRows, groupRows, studentRows, holidayRows, logRows] = await Promise.all([
-        sbFetch("/app_settings?id=eq.main&select=hadith_text"),
+      const [settingsRows, groupRows, studentRows, holidayRows, logRows, hazirlikRows] = await Promise.all([
+        sbFetch("/app_settings?id=eq.main&select=hadith_text,app_pin,yonetici_pin"),
         sbFetch("/groups?select=id,title,leader,flower&order=sort_order.asc,id.asc"),
         sbFetch("/students?select=id,name,group_id,wa_phone,juz,tur&order=id.asc"),
         sbFetch("/holidays?select=id,group_id,type,start_date,end_date,note&order=start_date.asc"),
-        sbFetch(`/attendance_logs?log_date=gte.${monthStart}&log_date=lte.${monthEnd}&select=log_date,group_id,student_id,student_name,status,juz,tur&order=id.asc`)
+        sbFetch(`/attendance_logs?log_date=gte.${range.start}&log_date=lte.${range.end}&select=log_date,group_id,student_id,student_name,status,juz,tur&order=id.asc`),
+        sbFetch("/hazirlik_students?select=id,name,wa_phone,level,page_note&order=id.asc").catch(() => [])
       ]);
+
+      if (settingsRows && settingsRows[0]) {
+        if (settingsRows[0].app_pin) APP_PIN = String(settingsRows[0].app_pin).trim();
+        if (settingsRows[0].yonetici_pin) YONETICI_PIN = String(settingsRows[0].yonetici_pin).trim();
+      }
 
       const hadithText = (settingsRows && settingsRows[0] && settingsRows[0].hadith_text)
         || "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ";
@@ -959,13 +1091,23 @@
         tur: Math.max(1, Number(l.tur) || 1)
       }));
 
+      const mappedHazirlik = (hazirlikRows || []).map((hs) => ({
+        id: String(hs.id).trim(),
+        name: String(hs.name || "").trim(),
+        waPhone: String(hs.wa_phone || "").trim(),
+        level: String(hs.level || "Elif-Ba").trim(),
+        pageNote: String(hs.page_note || "Ders 1").trim()
+      }));
+
       return {
         ok: true,
         date: dateStr,
+        ym,
         groups: mappedGroups,
         students: mappedStudents,
         holidays: mappedHolidays,
         logs: mappedLogs,
+        hazirlikStudents: mappedHazirlik,
         hadithText
       };
     }
@@ -1002,11 +1144,15 @@
         const snap = {
           pin: String(pin || ""),
           savedAt: Date.now(),
+          ym: getTodayISO().slice(0, 7),
           groups: data.groups || groups,
           students: data.students || students,
           holidays: data.holidays || holidays,
-          logs: (data.logs || allLogs).slice(-800),
-          hadithText: data.hadithText || currentHadithText
+          logs: (data.logs || allLogs).slice(-1000),
+          hazirlikStudents: data.hazirlikStudents || hazirlikStudents,
+          hadithText: data.hadithText || currentHadithText,
+          appPin: APP_PIN,
+          yoneticiPin: YONETICI_PIN
         };
         localStorage.setItem(STORAGE_KEYS.bootSnapshot, JSON.stringify(snap));
       } catch (_) {}
@@ -1042,7 +1188,7 @@
       t.textContent = msg;
       t.classList.remove("hidden");
       clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => t.classList.add("hidden"), 2000);
+      showToast._timer = setTimeout(() => t.classList.add("hidden"), 2200);
     }
 
     function playAllahRaziOlsun() {
@@ -1072,7 +1218,6 @@
     }
 
     function hideLoadingOverlay() {
-      clearInterval(showLoadingOverlay._timer);
       const overlay = document.getElementById("globalLoadingOverlay");
       if (overlay) overlay.remove();
     }
@@ -1162,8 +1307,11 @@
         }
       });
 
-      const prevFilter = dashGroupFilter.value;
+      const prevDashFilter = dashGroupFilter.value;
+      const prevNamazFilter = namazGroupFilter.value;
+
       dashGroupFilter.innerHTML = `<option value="ALL">Tüm Gruplar</option>`;
+      namazGroupFilter.innerHTML = `<option value="ALL">Tüm Gruplar</option>`;
       holidayGroupSelect.innerHTML = `<option value="ALL">Tüm Gruplar</option>`;
 
       groups.forEach((g) => {
@@ -1172,13 +1320,19 @@
         opt1.textContent = `${g.flower || "🌸"} ${g.title} (${g.leader || "-"})`;
         dashGroupFilter.appendChild(opt1);
 
+        const optN = document.createElement("option");
+        optN.value = g.id;
+        optN.textContent = `${g.flower || "🌸"} ${g.title}`;
+        namazGroupFilter.appendChild(optN);
+
         const opt2 = document.createElement("option");
         opt2.value = g.id;
         opt2.textContent = `${g.title} • ${g.leader || "-"}`;
         holidayGroupSelect.appendChild(opt2);
       });
 
-      if ([...dashGroupFilter.options].some((o) => o.value === prevFilter)) dashGroupFilter.value = prevFilter;
+      if ([...dashGroupFilter.options].some((o) => o.value === prevDashFilter)) dashGroupFilter.value = prevDashFilter;
+      if ([...namazGroupFilter.options].some((o) => o.value === prevNamazFilter)) namazGroupFilter.value = prevNamazFilter;
       rebuildIndexes();
     }
 
@@ -1194,6 +1348,9 @@
     }
 
     function applyServerPayload(data, targetDate, opts = {}) {
+      if (data.appPin) APP_PIN = String(data.appPin);
+      if (data.yoneticiPin) YONETICI_PIN = String(data.yoneticiPin);
+
       if (Array.isArray(data.groups) && data.groups.length) {
         groups = data.groups.map((g, idx) => ({
           id: String(g.id || `Grup ${idx + 1}`).trim(),
@@ -1210,8 +1367,22 @@
         juz: Math.max(1, Number(st.juz) || 1),
         tur: Math.max(1, Number(st.tur) || 1)
       }));
+
+      if (Array.isArray(data.hazirlikStudents)) {
+        hazirlikStudents = data.hazirlikStudents.map((hs) => ({
+          id: String(hs.id),
+          name: String(hs.name || "").trim(),
+          waPhone: String(hs.waPhone || "").trim(),
+          level: String(hs.level || "Elif-Ba").trim(),
+          pageNote: String(hs.pageNote || "Ders 1").trim()
+        }));
+      }
+
       if (Array.isArray(data.holidays)) holidays = data.holidays;
-      if (Array.isArray(data.logs)) allLogs = data.logs;
+      if (Array.isArray(data.logs)) {
+        const ym = data.ym || targetDate.slice(0, 7);
+        mergeLogsForMonth(ym, data.logs);
+      }
       if (Array.isArray(data.monthlyHistory)) monthlyHistory = data.monthlyHistory;
       if (Array.isArray(data.manualMonthlyStats)) manualMonthlyStats = data.manualMonthlyStats;
 
@@ -1221,10 +1392,17 @@
         if (disp) disp.textContent = currentHadithText;
       }
 
+      deletedStudentIds = [];
+      deletedGroupIds = [];
+      deletedHazirlikStudentIds = [];
+
       syncGroups();
       if (!opts.skipDailyRebuild) buildDailyEntriesForDate(targetDate);
       if (!opts.skipSnapshot && currentPin) {
-        saveBootSnapshot(currentPin, { groups, students, holidays, logs: allLogs, hadithText: currentHadithText });
+        saveBootSnapshot(currentPin, {
+          groups, students, holidays, logs: allLogs,
+          hazirlikStudents, hadithText: currentHadithText
+        });
       }
     }
 
@@ -1293,7 +1471,10 @@
       syncGroups();
       buildDailyEntriesForDate(dateStr);
       if (currentPin) {
-        saveBootSnapshot(currentPin, { groups, students, holidays, logs: allLogs, hadithText: currentHadithText });
+        saveBootSnapshot(currentPin, {
+          groups, students, holidays, logs: allLogs,
+          hazirlikStudents, hadithText: currentHadithText
+        });
       }
     }
 
@@ -1315,8 +1496,14 @@
       datePicker.value = currentDate;
       turkishDateDisplay.textContent = formatTurkishDate(currentDate);
 
-      const todayMonth = getTodayISO().slice(0, 7);
-      if (!forceServer && hasFetchedInitialData && currentDate.slice(0, 7) === todayMonth) {
+      const targetMonth = currentDate.slice(0, 7);
+      if (!forceServer && hasFetchedInitialData && loadedMonthsSet.has(targetMonth)) {
+        buildDailyEntriesForDate(currentDate);
+        return;
+      }
+
+      if (hasFetchedInitialData && !forceServer) {
+        await ensureMonthLogsLoaded(targetMonth);
         buildDailyEntriesForDate(currentDate);
         return;
       }
@@ -1514,8 +1701,9 @@
         rBtn.type = "button";
         rBtn.className = "group-pick-btn";
         rBtn.innerHTML = inner;
-        rBtn.addEventListener("click", () => {
+        rBtn.addEventListener("click", async () => {
           selectedRaporGroupId = grp.id;
+          await ensureMonthLogsLoaded(selectedRaporMonth);
           renderRaporStudentsPage();
           navigateTo(pageRaporStudents);
         });
@@ -1549,7 +1737,7 @@
           btn.textContent = `📅 ${formatTurkishDate(mISO)} Doldur`;
           btn.addEventListener("click", async () => {
             try {
-              await loadData(mISO, true);
+              await loadData(mISO, false);
               renderGunlukDetailPage();
             } catch (err) { showToast(err.message); }
           });
@@ -1620,6 +1808,9 @@
       const grp = getGroupObj(selectedGunlukGroupId);
       const flower = getGroupFlower(selectedGunlukGroupId);
       const list = getStudentsByGroup(selectedGunlukGroupId);
+      const noteKey = `${selectedGunlukGroupId}__${currentDate}`;
+      const noteVal = (sinavNotes[noteKey] || "").trim();
+
       const lines = [
         `${flower}${formatTurkishDate(currentDate)}${flower}`,
         `${EMOJI.teacher}: ${grp.leader || "Hoca"}`,
@@ -1638,6 +1829,11 @@
 
         lines.push(`${idx + 1}. ${st.name}${statusStr}`);
       });
+
+      if (noteVal) {
+        lines.push(``);
+        lines.push(`📝 Not: ${noteVal}`);
+      }
       return lines.join("\n");
     }
 
@@ -1682,12 +1878,22 @@
               <span class="field-lbl">Tur</span>
               <input type="number" min="1" max="99" class="t-tur" style="width:100%;" value="${st.tur || 1}" />
             </div>
+            <div>
+              <button type="button" class="btn-del" title="Talebe Sil">🗑️</button>
+            </div>
           </div>
         `;
         card.querySelector(".t-name").addEventListener("input", (e) => { st.name = e.target.value; _statsCache.clear(); });
         card.querySelector(".t-wa").addEventListener("input", (e) => { st.waPhone = e.target.value; });
         card.querySelector(".t-juz").addEventListener("input", (e) => { st.juz = Math.min(30, Math.max(1, Number(e.target.value) || 1)); });
         card.querySelector(".t-tur").addEventListener("input", (e) => { st.tur = Math.max(1, Number(e.target.value) || 1); });
+        card.querySelector(".btn-del").addEventListener("click", () => {
+          deletedStudentIds.push(String(st.id));
+          students = students.filter(x => String(x.id) !== String(st.id));
+          rebuildIndexes();
+          renderTalebeDetailPage();
+          showToast("Talebe listeden çıkarıldı (Kaydet'e basın)");
+        });
         tList.appendChild(card);
       });
     }
@@ -1852,8 +2058,10 @@
       document.getElementById("bengaliReportPreview").textContent = buildBengaliParentReport(st, selectedRaporMonth);
     }
 
-    function renderDashboardPage() {
+    async function renderDashboardPage() {
       const ym = dashMonthInput.value || getTodayISO().slice(0, 7);
+      await ensureMonthLogsLoaded(ym);
+
       const filterG = dashGroupFilter.value || "ALL";
       const targetGroups = filterG === "ALL" ? groups : groups.filter((g) => g.id === filterG);
 
@@ -1892,7 +2100,7 @@
         row.className = "bar-row";
         row.innerHTML = `
           <div class="bar-meta">
-            <span>${getGroupFlower(grp.id)} ${grp.title} (${pct}% • Verdi ${gVerdi} / Vermedi ${gVermedi})</span>
+            <span>${getGroupFlower(grp.id)} ${grp.title} (%${pct} • Verdi ${gVerdi} / Vermedi ${gVermedi})</span>
             <span>${prevMonths.length ? prevMonths.join(" • ") : ym}</span>
           </div>
           <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
@@ -1932,6 +2140,250 @@
       }
     }
 
+    // --- HAZIRLIK (PRA-TAHFIDZ) FUNCTIONS ---
+    async function loadHazirlikForDate(hDate) {
+      if (!isSupabaseConfigured()) return;
+      try {
+        const [stRows, logRows] = await Promise.all([
+          sbFetch("/hazirlik_students?select=id,name,wa_phone,level,page_note&order=id.asc"),
+          sbFetch(`/hazirlik_logs?log_date=eq.${hDate}&select=student_id,status,lesson_note`)
+        ]);
+        hazirlikStudents = (stRows || []).map(hs => ({
+          id: String(hs.id),
+          name: String(hs.name || "").trim(),
+          waPhone: String(hs.wa_phone || "").trim(),
+          level: String(hs.level || "Elif-Ba").trim(),
+          pageNote: String(hs.page_note || "Ders 1").trim()
+        }));
+        const logMap = new Map();
+        (logRows || []).forEach(l => logMap.set(String(l.student_id), l));
+        hazirlikEntries = {};
+        hazirlikStudents.forEach(hs => {
+          const ex = logMap.get(hs.id);
+          hazirlikEntries[hs.id] = {
+            status: ex ? ex.status : "",
+            lessonNote: ex && ex.lesson_note ? ex.lesson_note : hs.pageNote
+          };
+        });
+      } catch (_) {}
+    }
+
+    function renderHazirlikPage() {
+      const yList = document.getElementById("hazirlikYoklamaList");
+      yList.innerHTML = "";
+
+      if (!hazirlikStudents.length) {
+        yList.innerHTML = `<div class="student-card">Henüz hazırlık talebesi eklenmemiş. 'Hazırlık Talebeleri' sekmesinden talebe ekleyin.</div>`;
+      } else {
+        hazirlikStudents.forEach((hs, idx) => {
+          if (!hazirlikEntries[hs.id]) {
+            hazirlikEntries[hs.id] = { status: "", lessonNote: hs.pageNote || "Ders 1" };
+          }
+          const entry = hazirlikEntries[hs.id];
+          const card = document.createElement("div");
+          card.className = "student-card";
+
+          const top = document.createElement("div");
+          top.className = "student-top";
+          top.innerHTML = `<span class="student-name">${idx + 1}. ${hs.name}</span><span class="juz-tur-pill">${hs.level}</span>`;
+
+          const noteRow = document.createElement("div");
+          noteRow.innerHTML = `<input type="text" class="hz-lesson-inp" style="width:100%;" value="${entry.lessonNote || ""}" placeholder="Ders / Sayfa (Örn: Elif-Ba Sayfa 12)" />`;
+          noteRow.querySelector("input").addEventListener("input", (e) => {
+            entry.lessonNote = e.target.value;
+          });
+
+          const grpRow = document.createElement("div");
+          grpRow.className = "status-group";
+          const btnRefs = [];
+
+          STATUS_OPTIONS.forEach((opt) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "st-btn" + (entry.status === opt.key ? ` ${opt.cls}` : "");
+            btn.textContent = opt.label;
+            btn.dataset.statusKey = opt.key;
+            btn.addEventListener("click", () => {
+              entry.status = opt.key;
+              btnRefs.forEach((b) => {
+                b.classList.remove("active-setor", "active-vermeyen", "active-izin", "active-hasta");
+                if (b.dataset.statusKey === opt.key) b.classList.add(opt.cls);
+              });
+            });
+            btnRefs.push(btn);
+            grpRow.appendChild(btn);
+          });
+
+          card.appendChild(top);
+          card.appendChild(noteRow);
+          card.appendChild(grpRow);
+          yList.appendChild(card);
+        });
+      }
+
+      // Render Manage Tab
+      const mList = document.getElementById("hazirlikStudentsManageList");
+      mList.innerHTML = "";
+      if (!hazirlikStudents.length) {
+        mList.innerHTML = `<div class="student-card">Liste boş. '+ Talebe Ekle' butonuna basın.</div>`;
+        return;
+      }
+
+      hazirlikStudents.forEach((hs) => {
+        const card = document.createElement("div");
+        card.className = "student-card";
+        card.innerHTML = `
+          <div class="hazirlik-edit-row">
+            <div>
+              <span class="field-lbl">Ad Soyad</span>
+              <input type="text" class="hz-name" style="width:100%;" value="${hs.name}" placeholder="Ad Soyad" />
+            </div>
+            <div>
+              <span class="field-lbl">Veli WA No</span>
+              <input type="tel" class="hz-wa" style="width:100%;" value="${hs.waPhone || ""}" placeholder="88017..." />
+            </div>
+            <div>
+              <span class="field-lbl">Seviye</span>
+              <select class="hz-level" style="width:100%;">
+                <option value="Elif-Ba" ${hs.level === "Elif-Ba" ? "selected" : ""}>Elif-Ba</option>
+                <option value="Yüzüne" ${hs.level === "Yüzüne" ? "selected" : ""}>Yüzüne</option>
+                <option value="Kısa Sureler" ${hs.level === "Kısa Sureler" ? "selected" : ""}>Kısa Sureler</option>
+              </select>
+            </div>
+            <div>
+              <span class="field-lbl">Mevcut Ders</span>
+              <input type="text" class="hz-page" style="width:100%;" value="${hs.pageNote || ""}" placeholder="Ders 1" />
+            </div>
+            <div>
+              <button type="button" class="btn-del" title="Sil">🗑️</button>
+            </div>
+          </div>
+        `;
+        card.querySelector(".hz-name").addEventListener("input", (e) => { hs.name = e.target.value; });
+        card.querySelector(".hz-wa").addEventListener("input", (e) => { hs.waPhone = e.target.value; });
+        card.querySelector(".hz-level").addEventListener("change", (e) => { hs.level = e.target.value; });
+        card.querySelector(".hz-page").addEventListener("input", (e) => { hs.pageNote = e.target.value; });
+        card.querySelector(".btn-del").addEventListener("click", () => {
+          deletedHazirlikStudentIds.push(String(hs.id));
+          hazirlikStudents = hazirlikStudents.filter(x => String(x.id) !== String(hs.id));
+          renderHazirlikPage();
+          showToast("Talebe listeden çıkarıldı (Kaydet'e basın)");
+        });
+        mList.appendChild(card);
+      });
+    }
+
+    function buildHazirlikWhatsAppMessage() {
+      const hDate = hazirlikDateInput.value || getTodayISO();
+      const lines = [
+        `🌱 *Hazırlık (Pra-Tahfidz) Yoklaması*`,
+        `📅 ${formatTurkishDate(hDate)}`,
+        ``
+      ];
+      hazirlikStudents.forEach((hs, idx) => {
+        const entry = hazirlikEntries[hs.id] || { status: "", lessonNote: hs.pageNote };
+        let stEmoji = "⏳";
+        if (entry.status === "Setor") stEmoji = EMOJI.setor;
+        else if (entry.status === "Tidak Setor") stEmoji = EMOJI.vermeyen;
+        else if (entry.status === "Izin") stEmoji = EMOJI.izin;
+        else if (entry.status === "Sakit") stEmoji = EMOJI.hasta;
+        lines.push(`${idx + 1}. ${hs.name} (${hs.level} - ${entry.lessonNote || hs.pageNote}) ${stEmoji}`);
+      });
+      return lines.join("\n");
+    }
+
+    document.getElementById("hazirlikTabYoklama").addEventListener("click", () => {
+      document.getElementById("hazirlikTabYoklama").classList.add("active");
+      document.getElementById("hazirlikTabTalebeler").classList.remove("active");
+      document.getElementById("hazirlikYoklamaView").classList.remove("hidden");
+      document.getElementById("hazirlikTalebelerView").classList.add("hidden");
+      renderHazirlikPage();
+    });
+
+    document.getElementById("hazirlikTabTalebeler").addEventListener("click", () => {
+      document.getElementById("hazirlikTabTalebeler").classList.add("active");
+      document.getElementById("hazirlikTabYoklama").classList.remove("active");
+      document.getElementById("hazirlikTalebelerView").classList.remove("hidden");
+      document.getElementById("hazirlikYoklamaView").classList.add("hidden");
+      renderHazirlikPage();
+    });
+
+    hazirlikDateInput.addEventListener("change", async () => {
+      await loadHazirlikForDate(hazirlikDateInput.value || getTodayISO());
+      renderHazirlikPage();
+    });
+
+    document.getElementById("addHazirlikStudentBtn").addEventListener("click", () => {
+      const newId = "HZ_" + Date.now();
+      hazirlikStudents.push({ id: newId, name: "", waPhone: "", level: "Elif-Ba", pageNote: "Ders 1" });
+      renderHazirlikPage();
+    });
+
+    document.getElementById("saveHazirlikStudentsBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("saveHazirlikStudentsBtn");
+      btn.disabled = true;
+      try {
+        const clean = hazirlikStudents
+          .filter(s => s.name.trim() !== "")
+          .map(s => ({
+            id: s.id,
+            name: s.name.trim(),
+            waPhone: (s.waPhone || "").trim(),
+            level: s.level || "Elif-Ba",
+            pageNote: (s.pageNote || "Ders 1").trim()
+          }));
+        const res = await sbRpc("save_hazirlik_students", {
+          p_students: clean,
+          p_deleted_ids: deletedHazirlikStudentIds
+        });
+        if (!res || !res.ok) throw new Error((res && res.error) || "Kaydedilemedi.");
+        hazirlikStudents = res.students || clean;
+        deletedHazirlikStudentIds = [];
+        renderHazirlikPage();
+        playAllahRaziOlsun();
+      } catch (err) {
+        showToast("Hata: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("saveHazirlikYoklamaBtn").addEventListener("click", async () => {
+      if (!hazirlikStudents.length) return;
+      const missing = hazirlikStudents.some(hs => !hazirlikEntries[hs.id] || !hazirlikEntries[hs.id].status);
+      if (missing) {
+        showToast("⚠️ Lütfen tüm hazırlık talebeleri için durum seçin!");
+        return;
+      }
+      const btn = document.getElementById("saveHazirlikYoklamaBtn");
+      btn.disabled = true;
+      try {
+        const hDate = hazirlikDateInput.value || getTodayISO();
+        const records = hazirlikStudents.map(hs => ({
+          id: hs.id,
+          name: hs.name,
+          status: hazirlikEntries[hs.id].status,
+          lessonNote: (hazirlikEntries[hs.id].lessonNote || hs.pageNote || "").trim()
+        }));
+        const res = await sbRpc("save_hazirlik_attendance", {
+          p_date: hDate,
+          p_records: records
+        });
+        if (!res || !res.ok) throw new Error((res && res.error) || "Kaydedilemedi.");
+        if (res.students) hazirlikStudents = res.students;
+        playAllahRaziOlsun();
+      } catch (err) {
+        showToast("Hata: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("waHazirlikBtn").addEventListener("click", () => {
+      openWhatsAppWithMessage(buildHazirlikWhatsAppMessage(), "");
+    });
+
+    // --- HADİS IFRAME ---
     function renderHadisPage() {
       const iframe = document.getElementById("hadisIframe");
       const warn = document.getElementById("hadisUrlWarning");
@@ -1949,18 +2401,40 @@
       if (iframe.getAttribute("src") !== cleanHadis) iframe.src = cleanHadis;
     }
 
+    // --- NAMAZ YOKLAMASI (CLOUD SYNCED) ---
+    async function loadNamazFromServer(nDate) {
+      if (!isSupabaseConfigured()) return;
+      try {
+        const rows = await sbFetch(`/prayer_logs?log_date=eq.${nDate}&select=student_id,sabah,ogle,ikindi,aksam,yatsi`);
+        if (!namazEntries[nDate]) namazEntries[nDate] = {};
+        (rows || []).forEach(r => {
+          namazEntries[nDate][String(r.student_id)] = {
+            "Sabah": !!r.sabah,
+            "Öğle": !!r.ogle,
+            "İkindi": !!r.ikindi,
+            "Akşam": !!r.aksam,
+            "Yatsı": !!r.yatsi
+          };
+        });
+        try { localStorage.setItem(STORAGE_KEYS.namaz, JSON.stringify(namazEntries)); } catch (_) {}
+      } catch (_) {}
+    }
+
     function renderNamazPage() {
       const nDate = namazDateInput.value || getTodayISO();
+      const filterG = namazGroupFilter.value || "ALL";
       if (!namazEntries[nDate]) namazEntries[nDate] = {};
       const box = document.getElementById("namazStudentList");
       box.innerHTML = "";
 
-      if (!students.length) {
+      const list = filterG === "ALL" ? students : getStudentsByGroup(filterG);
+
+      if (!list.length) {
         box.innerHTML = `<div class="student-card">Talebe listesi boş.</div>`;
         return;
       }
 
-      students.forEach((st, idx) => {
+      list.forEach((st, idx) => {
         if (!namazEntries[nDate][st.id]) namazEntries[nDate][st.id] = {};
         const stPray = namazEntries[nDate][st.id];
         const card = document.createElement("div");
@@ -1972,6 +2446,8 @@
 
         const row = document.createElement("div");
         row.className = "prayer-group";
+        const vakitBtns = [];
+
         VAKIT_LIST.forEach((vakit) => {
           const active = !!stPray[vakit];
           const btn = document.createElement("button");
@@ -1984,12 +2460,79 @@
             btn.classList.toggle("active-pray", nextState);
             btn.textContent = `${nextState ? "✅" : "○"} ${vakit}`;
           });
+          vakitBtns.push({ vakit, btn });
           row.appendChild(btn);
         });
+
+        // Tombol cepat "Tümü" (Semua 5 waktu)
+        const allBtn = document.createElement("button");
+        allBtn.type = "button";
+        allBtn.className = "st-btn";
+        allBtn.style.background = "var(--card)";
+        allBtn.textContent = "⚡ Tümü";
+        allBtn.addEventListener("click", () => {
+          const allChecked = VAKIT_LIST.every(v => !!stPray[v]);
+          const targetVal = !allChecked;
+          VAKIT_LIST.forEach(v => { stPray[v] = targetVal; });
+          vakitBtns.forEach(({ vakit, btn }) => {
+            btn.classList.toggle("active-pray", targetVal);
+            btn.textContent = `${targetVal ? "✅" : "○"} ${vakit}`;
+          });
+        });
+        row.appendChild(allBtn);
 
         card.appendChild(top);
         card.appendChild(row);
         box.appendChild(card);
+      });
+    }
+
+    function buildNamazWhatsAppMessage() {
+      const nDate = namazDateInput.value || getTodayISO();
+      const filterG = namazGroupFilter.value || "ALL";
+      const list = filterG === "ALL" ? students : getStudentsByGroup(filterG);
+      const dayData = namazEntries[nDate] || {};
+
+      const lines = [
+        `🕌 *5 Vakit Namaz Yoklaması*`,
+        `📅 ${formatTurkishDate(nDate)} (${filterG === "ALL" ? "Tüm Gruplar" : filterG})`,
+        ``
+      ];
+      list.forEach((st, idx) => {
+        const p = dayData[st.id] || {};
+        const count = VAKIT_LIST.filter(v => !!p[v]).length;
+        const missingVakit = VAKIT_LIST.filter(v => !p[v]);
+        const detail = count === 5 ? "✅ Tam (5/5)" : `⚠️ ${count}/5 (Eksik: ${missingVakit.join(", ")})`;
+        lines.push(`${idx + 1}. ${st.name}: ${detail}`);
+      });
+      return lines.join("\n");
+    }
+
+    // --- YÖNETİCİ PANELİ RENDER ---
+    function renderYoneticiGroupsList() {
+      const box = document.getElementById("yoneticiGroupsListBox");
+      if (!box) return;
+      box.innerHTML = "";
+      groups.forEach((g, idx) => {
+        const count = getStudentsByGroup(g.id).length;
+        const div = document.createElement("div");
+        div.className = "rank-item";
+        div.innerHTML = `
+          <span>${g.flower || "🌸"} <strong>${g.title}</strong> • Hoca: ${g.leader || "-"} <small>(${count} Talebe)</small></span>
+          <button type="button" class="btn-del" ${groups.length <= 1 ? "disabled" : ""}>Sil</button>
+        `;
+        div.querySelector("button").addEventListener("click", () => {
+          if (count > 0) {
+            showToast("⚠️ Önce bu gruptaki talebeleri silin veya taşıyın!");
+            return;
+          }
+          deletedGroupIds.push(g.id);
+          groups.splice(idx, 1);
+          syncGroups();
+          renderYoneticiGroupsList();
+          showToast("Grup silindi (Kaydet'e basın)");
+        });
+        box.appendChild(div);
       });
     }
 
@@ -2018,6 +2561,7 @@
       });
     }
 
+    // --- NAVIGATION & EVENT BINDINGS ---
     document.getElementById("menuGunlukBtn").addEventListener("click", () => {
       renderGroupSelectionPages();
       navigateTo(pageGunlukGroups);
@@ -2028,23 +2572,33 @@
     });
     document.getElementById("menuRaporBtn").addEventListener("click", async () => {
       await loadHistoryIfNeeded();
+      await ensureMonthLogsLoaded(selectedRaporMonth);
       renderGroupSelectionPages();
       navigateTo(pageRaporGroups);
     });
     document.getElementById("menuDashboardBtn").addEventListener("click", async () => {
       await loadHistoryIfNeeded();
-      renderDashboardPage();
+      await renderDashboardPage();
       navigateTo(pageDashboard);
     });
-    document.getElementById("menuHazirlikBtn").addEventListener("click", () => navigateTo(pageHazirlik));
+    document.getElementById("menuHazirlikBtn").addEventListener("click", async () => {
+      await loadHazirlikForDate(hazirlikDateInput.value || getTodayISO());
+      renderHazirlikPage();
+      navigateTo(pageHazirlik);
+    });
     document.getElementById("menuHadisBtn").addEventListener("click", () => { renderHadisPage(); navigateTo(pageHadis); });
-    document.getElementById("menuNamazBtn").addEventListener("click", () => { renderNamazPage(); navigateTo(pageNamaz); });
+    document.getElementById("menuNamazBtn").addEventListener("click", async () => {
+      await loadNamazFromServer(namazDateInput.value || getTodayISO());
+      renderNamazPage();
+      navigateTo(pageNamaz);
+    });
 
     document.getElementById("applySinavNoteBtn").addEventListener("click", () => {
       if (!selectedGunlukGroupId) return;
       const key = `${selectedGunlukGroupId}__${currentDate}`;
       sinavNotes[key] = document.getElementById("sinavNoteInput").value.trim();
       try { localStorage.setItem(STORAGE_KEYS.sinavNotes, JSON.stringify(sinavNotes)); } catch (_) {}
+      document.getElementById("waPreview").textContent = buildWhatsAppMessage();
       showToast("Sınav notu kaydedildi");
     });
 
@@ -2060,9 +2614,12 @@
 
     document.getElementById("openYoneticiBtn").addEventListener("click", () => {
       syncGroups();
+      renderYoneticiGroupsList();
       renderHolidayList();
       const hadithEdit = document.getElementById("hadithEditInput");
       if (hadithEdit) hadithEdit.value = currentHadithText;
+      document.getElementById("editAppPinInput").value = APP_PIN;
+      document.getElementById("editYoneticiPinInput").value = YONETICI_PIN;
       navigateTo(yoneticiUnlocked ? pageYoneticiPanel : pageYoneticiAuth);
     });
     document.getElementById("openSettingsBtn").addEventListener("click", () => navigateTo(pageSettings));
@@ -2082,8 +2639,9 @@
     document.getElementById("backFromYoneticiPanelBtn").addEventListener("click", () => navigateTo(pageHome));
     document.getElementById("backFromSettingsBtn").addEventListener("click", () => navigateTo(pageHome));
 
-    raporMonthInput.addEventListener("change", () => {
+    raporMonthInput.addEventListener("change", async () => {
       selectedRaporMonth = raporMonthInput.value || getTodayISO().slice(0, 7);
+      await ensureMonthLogsLoaded(selectedRaporMonth);
       if (selectedRaporGroupId && !pageRaporStudents.classList.contains("hidden")) renderRaporStudentsPage();
     });
 
@@ -2094,15 +2652,46 @@
 
     dashMonthInput.addEventListener("change", renderDashboardPage);
     dashGroupFilter.addEventListener("change", renderDashboardPage);
-    namazDateInput.addEventListener("change", renderNamazPage);
 
-    document.getElementById("saveNamazBtn").addEventListener("click", () => {
+    namazDateInput.addEventListener("change", async () => {
+      await loadNamazFromServer(namazDateInput.value || getTodayISO());
+      renderNamazPage();
+    });
+    namazGroupFilter.addEventListener("change", renderNamazPage);
+
+    document.getElementById("saveNamazBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("saveNamazBtn");
+      btn.disabled = true;
       try {
+        const nDate = namazDateInput.value || getTodayISO();
         localStorage.setItem(STORAGE_KEYS.namaz, JSON.stringify(namazEntries));
+
+        if (isSupabaseConfigured()) {
+          const dayData = namazEntries[nDate] || {};
+          const records = students.map(st => {
+            const p = dayData[st.id] || {};
+            return {
+              studentId: st.id,
+              sabah: !!p["Sabah"],
+              ogle: !!p["Öğle"],
+              ikindi: !!p["İkindi"],
+              aksam: !!p["Akşam"],
+              yatsi: !!p["Yatsı"]
+            };
+          });
+          const res = await sbRpc("save_prayer_batch", { p_date: nDate, p_records: records });
+          if (!res || !res.ok) throw new Error((res && res.error) || "Namaz kaydı sunucuya yazılamadı.");
+        }
         playAllahRaziOlsun();
       } catch (err) {
-        showToast("Hata: Namaz kaydı yapılamadı.");
+        showToast("Hata: " + err.message);
+      } finally {
+        btn.disabled = false;
       }
+    });
+
+    document.getElementById("waNamazBtn").addEventListener("click", () => {
+      openWhatsAppWithMessage(buildNamazWhatsAppMessage(), "");
     });
 
     document.getElementById("waBengaliBtn").addEventListener("click", () => {
@@ -2117,9 +2706,12 @@
         yoneticiUnlocked = true;
         yPin.value = "";
         syncGroups();
+        renderYoneticiGroupsList();
         renderHolidayList();
         const hadithEdit = document.getElementById("hadithEditInput");
         if (hadithEdit) hadithEdit.value = currentHadithText;
+        document.getElementById("editAppPinInput").value = APP_PIN;
+        document.getElementById("editYoneticiPinInput").value = YONETICI_PIN;
         navigateTo(pageYoneticiPanel);
         showToast("Yönetici paneli açıldı");
       } else {
@@ -2143,6 +2735,7 @@
       tInp.value = "";
       lInp.value = "";
       syncGroups();
+      renderYoneticiGroupsList();
       showToast(`${flower} ${title} eklendi`);
     });
 
@@ -2194,16 +2787,37 @@
         ? (document.getElementById("hadithEditInput").value.trim() || "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ")
         : currentHadithText;
 
+      const nextAppPin = document.getElementById("editAppPinInput")
+        ? document.getElementById("editAppPinInput").value.trim()
+        : APP_PIN;
+      const nextYoneticiPin = document.getElementById("editYoneticiPinInput")
+        ? document.getElementById("editYoneticiPinInput").value.trim()
+        : YONETICI_PIN;
+
+      if (nextAppPin && nextAppPin.length !== 4) {
+        throw new Error("Giriş PIN kodu 4 haneli olmalıdır!");
+      }
+      if (nextYoneticiPin && nextYoneticiPin.length < 4) {
+        throw new Error("Yönetici PIN kodu en az 4 haneli olmalıdır!");
+      }
+
       const data = await sbRpc("save_config_and_students", {
         p_groups: cleanGroups,
         p_students: cleanStudents,
         p_holidays: holidays,
-        p_hadith_text: nextHadith
+        p_hadith_text: nextHadith,
+        p_app_pin: nextAppPin || APP_PIN,
+        p_yonetici_pin: nextYoneticiPin || YONETICI_PIN,
+        p_deleted_student_ids: deletedStudentIds,
+        p_deleted_group_ids: deletedGroupIds
       });
 
       if (!data || !data.ok) throw new Error((data && data.error) || "Kaydedilemedi.");
 
+      if (nextAppPin) APP_PIN = nextAppPin;
+      if (nextYoneticiPin) YONETICI_PIN = nextYoneticiPin;
       currentHadithText = nextHadith;
+
       const hadithDisp = document.getElementById("hadithDisplay");
       if (hadithDisp) hadithDisp.textContent = nextHadith;
 
@@ -2212,8 +2826,9 @@
         groups: data.groups || cleanGroups,
         students: data.students || cleanStudents,
         holidays: data.holidays || holidays,
-        logs: allLogs,
-        hadithText: nextHadith
+        hadithText: nextHadith,
+        appPin: APP_PIN,
+        yoneticiPin: YONETICI_PIN
       }, currentDate, { skipDailyRebuild: true });
     }
 
@@ -2222,6 +2837,7 @@
       btn.disabled = true;
       try {
         await saveAllConfigAndStudents();
+        renderYoneticiGroupsList();
         playAllahRaziOlsun();
       } catch (err) {
         showToast("Hata: " + err.message);
@@ -2244,6 +2860,7 @@
       btn.disabled = true;
       try {
         await saveAllConfigAndStudents();
+        renderTalebeDetailPage();
         playAllahRaziOlsun();
       } catch (err) {
         showToast("Hata: " + err.message);
@@ -2341,15 +2958,6 @@
         return;
       }
 
-      if (entered !== APP_PIN && entered !== YONETICI_PIN) {
-        pinError.textContent = "Hatalı PIN kodu!";
-        pinError.classList.remove("hidden");
-        pinCard.classList.remove("anim-shake");
-        void pinCard.offsetWidth;
-        pinCard.classList.add("anim-shake");
-        return;
-      }
-
       if (!isSupabaseConfigured()) {
         pinError.textContent = "Lütfen SUPABASE_URL ve SUPABASE_ANON_KEY değerlerini girin.";
         pinError.classList.remove("hidden");
@@ -2360,6 +2968,20 @@
       pinSubmitBtn.innerHTML = `<span class="spinner"></span> Giriş...`;
 
       try {
+        // Cek PIN dari server terlebih dahulu jika berbeda dari default
+        if (entered !== APP_PIN && entered !== YONETICI_PIN) {
+          await fetchSupabaseSettings().catch(() => {});
+        }
+
+        if (entered !== APP_PIN && entered !== YONETICI_PIN) {
+          pinError.textContent = "Hatalı PIN kodu!";
+          pinError.classList.remove("hidden");
+          pinCard.classList.remove("anim-shake");
+          void pinCard.offsetWidth;
+          pinCard.classList.add("anim-shake");
+          return;
+        }
+
         currentPin = entered;
         hasFetchedInitialData = false;
         historyLoaded = false;
@@ -2415,6 +3037,7 @@
       yoneticiUnlocked = false;
       hasFetchedInitialData = false;
       historyLoaded = false;
+      loadedMonthsSet.clear();
       _statsCache.clear();
       _missingCache.clear();
       try {
