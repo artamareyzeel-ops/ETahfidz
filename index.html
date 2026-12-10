@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jhenaidah Farukiye</title>
+  <link rel="preconnect" href="https://wftfgkahgaxibmyvuvzh.supabase.co" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Hind+Siliguri:wght@400;600&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"
+        media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Hind+Siliguri:wght@400;600&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
+  </noscript>
+</head>
+<body>
+
+  <div id="blessingOverlay" class="blessing-overlay hidden" aria-hidden="true">
+    <div class="blessing-card">
+      <div class="blessing-flowers">🪷 🌹 🌷 🌺</div>
+      <div class="blessing-person">🤲🏻</div>
+      <div class="blessing-title">Allah razı olsun</div>
+      <div class="blessing-sub">Kayıt başarıyla tamamlandı</div>
+    </div>
+  </div>
+
+  <div id="pinScreen" class="pin-screen">
+    <div id="pinCard" class="pin-card">
+      <div class="pin-logo-wrap">
+        <img src="logo.png" alt="Logo" class="pin-logo" onerror="this.style.display='none'; document.getElementById('pinLogoFallback').style.display='block';" />
+        <div id="pinLogoFallback" class="pin-logo-fallback" style="display:none;">☪</div>
+      </div>
+      <h1>Jhenaidah Farukiye</h1>
+      <p>Lütfen 4 haneli PIN kodunu girin</p>
+      <input type="password" id="pinInput" class="pin-input" maxlength="4" inputmode="numeric" placeholder="••••" autocomplete="off" />
+      <button id="pinSubmitBtn" class="btn btn-primary" style="width:100%;" type="button">Giriş Yap</button>
+      <div id="pinError" class="error-msg hidden"></div>
+    </div>
+  </div>
+
+  <div id="appScreen" class="container hidden">
+    <header class="istanbul-banner">
+      <div class="brand-title">Jhenaidah Farukiye</div>
+      <div id="turkishDateDisplay" class="brand-date">...</div>
+      <svg class="istanbul-silhouette" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#fffdf7" d="M0,120 L0,100 L10,100 L12,30 L14,15 L16,30 L18,100 L50,100 Q60,60 80,55 Q100,60 110,100 L150,100 Q170,40 210,40 Q250,40 270,100 L320,100 L322,20 L324,10 L326,20 L328,100 L380,100 Q400,65 425,65 Q450,65 470,100 L520,100 Q550,25 600,25 Q650,25 680,100 L730,100 Q760,50 790,50 Q820,50 850,100 L900,100 L902,25 L904,12 L906,25 L908,100 L960,100 Q980,55 1010,55 Q1040,55 1060,100 L1120,100 L1122,30 L1124,15 L1126,30 L1128,100 L1190,100 L1200,100 L1200,120 Z" />
+      </svg>
+    </header>
+
+    <!-- ANA SAYFA -->
+    <section id="pageHome" aria-label="Ana Sayfa">
+      <div class="hadith-box">
+        <div class="hadith-label">✨ Haftalık Hadis-i Şerif ✨</div>
+        <div id="hadithDisplay" class="hadith-arabic">خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ</div>
+      </div>
+
+      <button id="menuGunlukBtn" class="huge-action-btn" type="button">
+        <div class="huge-btn-text">
+          <span class="huge-btn-title">Günlük Ders</span>
+          <span class="huge-btn-sub">Grup seçin & yoklama girin</span>
+        </div>
+        <div class="huge-btn-icon">📖</div>
+      </button>
+
+      <div class="filter-tabs">
+        <button class="filter-tab active" id="filterBtnBugun" data-filter="bugun" type="button">Bugün</button>
+        <button class="filter-tab" id="filterBtnBuHafta" data-filter="buhafta" type="button">Bu Hafta</button>
+        <button class="filter-tab" id="syncHomeBtn" type="button" style="flex:0 0 auto; padding:10px 14px;" title="Sunucudan son verileri çek">🔄 Yenile</button>
+      </div>
+
+      <div id="missingStudentsBox"></div>
+
+      <button id="menuNamazBtn" class="huge-action-btn" type="button" style="background: linear-gradient(135deg, var(--emerald-light), var(--emerald)); padding: 18px 20px;">
+        <div class="huge-btn-text">
+          <span class="huge-btn-title" style="font-size: 1.4rem;">Namaz Yoklama</span>
+          <span class="huge-btn-sub">5 vakit namaz takibi (Bulut kayıtlı)</span>
+        </div>
+        <div class="huge-btn-icon" style="font-size: 2rem;">🤲🏻</div>
+      </button>
+
+      <details class="hafizlik-accordion">
+        <summary>
+          <span>📚 Hafızlık İşlemleri</span>
+          <span style="font-size: 1rem; color: var(--muted);">▼</span>
+        </summary>
+        <div class="accordion-content">
+          <button id="menuTalebeBtn" class="acc-btn" type="button"><span>👥</span> Talebe Verileri</button>
+          <button id="menuRaporBtn" class="acc-btn" type="button"><span>📊</span> Aylık Rapor</button>
+          <button id="menuDashboardBtn" class="acc-btn" type="button"><span>🏆</span> Grafik & Sıralama</button>
+        </div>
+      </details>
+
+      <div class="section-box">
+        <button id="menuHazirlikBtn" class="section-btn" type="button">
+          <span><span class="section-icon">🌱</span> Hazırlık (Pra-Tahfidz)</span>
+          <span style="font-size:1rem; color:var(--muted);">➔</span>
+        </button>
+      </div>
+      <div class="section-box">
+        <button id="menuHadisBtn" class="section-btn" type="button">
+          <span><span class="section-icon">📜</span> Daimi (Hadis Takibi)</span>
+          <span style="font-size:1rem; color:var(--muted);">➔</span>
+        </button>
+      </div>
+
+      <div class="footer-actions">
+        <button id="openSettingsBtn" class="footer-btn" type="button">⚙️ Ayarlar</button>
+        <button id="openYoneticiBtn" class="footer-btn" type="button">🛡️ Yönetici</button>
+        <button id="logoutBtn" class="footer-btn" type="button">🚪 Çıkış</button>
+      </div>
+    </section>
+
+    <!-- GÜNLÜK DERS GRUP SEÇİMİ -->
+    <section id="pageGunlukGroups" class="subpage-shell card hidden">
+      <div class="subpage-head">
+        <span class="subpage-title">📖 Günlük Ders • Grup Seçin</span>
+        <button id="backFromGunlukGroupsBtn" class="back-btn" type="button">← Ana Sayfa</button>
+      </div>
+      <div id="gunlukGroupsGrid" class="group-pick-grid"></div>
+    </section>
+
+    <!-- GÜNLÜK DERS DETAY -->
+    <section id="pageGunlukDetail" class="subpage-shell card hidden">
+      <div class="subpage-head">
+        <span id="gunlukDetailTitle" class="subpage-title">📖 Grup Ders Girişi</span>
+        <button id="backFromGunlukDetailBtn" class="back-btn" type="button">← Gruplar</button>
+      </div>
+      <div id="missingDatesBox" class="missing-banner hidden"></div>
+      <div class="controls-bar">
+        <div class="date-box">
+          <label for="datePicker">📅 Tarih:</label>
+          <input type="date" id="datePicker" />
+        </div>
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <div id="gunlukHocaBadge" class="juz-tur-pill">Hoca: -</div>
+          <button id="deleteGunlukDateBtn" class="btn-del hidden" type="button" style="padding:5px 9px; font-size:0.74rem;" title="Seçili tarihin yoklama kaydını sil">🗑️ Günü Sil</button>
+        </div>
+      </div>
+      <details class="subtle-slip">
+        <summary>
+          <span>📝 Sınav Notu / Muafiyet (İsteğe Bağlı)</span>
+          <span style="font-size:0.7rem; opacity:0.8;">Aç / Kapat</span>
+        </summary>
+        <div style="margin-top:8px; display:grid; grid-template-columns:1fr auto; gap:7px; align-items:center;">
+          <input type="text" id="sinavNoteInput" placeholder="Örn: Cüz sınavı / 1-3 gün muafiyet notu..." />
+          <button id="applySinavNoteBtn" class="st-btn" type="button">Kaydet</button>
+        </div>
+      </details>
+      <div id="gunlukStudentList" class="student-list"></div>
+      <div class="action-bar">
+        <button id="saveGunlukBtn" class="btn btn-primary" type="button">💾 Kaydet</button>
+        <button id="waGunlukBtn" class="btn btn-wa" type="button">📲 WhatsApp'a Gönder</button>
+      </div>
+      <div class="student-card">
+        <div id="waPreviewTitle" class="chart-title" style="margin-bottom:4px;">📜 WhatsApp Mesaj Önizlemesi</div>
+        <pre id="waPreview" style="white-space:pre-wrap; font-size:0.84rem; line-height:1.5;"></pre>
+      </div>
+    </section>
+
+    <!-- TALEBE VERİLERİ GRUP SEÇİMİ -->
+    <section id="pageTalebeGroups" class="subpage-shell card hidden">
+      <div class="subpage-head">
+        <span class="subpage-title">👥 Talebe Verileri • Grup Seçin</span>
+        <button id="backFromTalebeGroupsBtn" class="back-btn" type="button">← Ana Sayfa</button>
+      </div>
+      <div id="talebeGroupsGrid" class="group-pick-grid"></div>
+    </section>
+
+    <!-- TALEBE VERİLERİ DETAY -->
+    <section id="pageTalebeDetail" class="subpage-shell card hidden">
+      <div class="subpage-head">
+        <span id="talebeDetailTitle" class="subpage-title">👥 Grup Talebeleri</span>
+        <button id="backFromTalebeDetailBtn" class="back-btn" type="button">← Gruplar</button>
+      </div>
+      <div class="student-card" style="margin-bottom:10px;">
+        <span class="field-lbl">Grup Hocası</span>
+        <input type="text" id="talebeHocaInput" placeholder="Hoca adı" />
+      </div>
+      <div class="controls-bar">
+        <span id="talebeGroupLabel" class="date-box">Talebe Listesi</span>
+        <button id="addTalebeBtn" class="st-btn" type="button">+ Talebe Ekle</button>
+      </div>
+      <div id="talebeList" class="student-list"></div>
+      <div class="action-bar" style="grid-template-columns:1fr; margin-bottom:0;">
+        <button id="saveTalebeBtn" class="btn btn-primary" type="button">💾 Kaydet</button>
+      </div>
+    </section>
+
+    <!-- AYLIK RAPOR GRUP SEÇİMİ -->
+    <section id="pageRaporGroups" class="subpage-shell card hidden">
+      <div class="subpage-head">
+        <span class="subpage-title">📊 Aylık Veli Raporu • Ay ve Grup</span>
+        <button id="backFromRaporGroupsBtn" class="back-btn" type="button">← Ana Sayfa</button>
+      </div>
+      <div class="controls-bar">
+        <div class="date-box">
+          <label for="raporMonthInput">🗓️ Ay:</label>
+          <input type="month" id="raporMonthInput" />
+        </div>
+        <span class="juz-tur-pill">Pazar Günleri Boş</span>
+      </div>
+      <div id="raporGroupsGrid" class="group-pick-grid"></div>
+    </section>
+
+    <!-- AYLIK RAPOR TALEBE LİSTESİ -->
+    <section id="pageRaporStudents" class="subpage-shell card hidden">
+      <div class="subpage-head">
+        <span id="raporStudentsTitle" class="subpage-title">📊 Talebe Seçin</span>
+        <button id="backFromRaporStudentsBtn" class="back-btn" type="button">← Gruplar</button>
+      </div>
+      <div id="raporStudentList" class="student-list"></div>
+    </section>
+
+    <!-- AYLIK RAPOR DETAY (BENGALİ) -->
+    <section id="pageRaporDetail" class="subpage-shell card hidden">
+      <div class="subpage-head">
+        <span class="subpage-title" id="raporDetailTitle">📊 Veli Raporu</span>
+        <button id="backFromRaporDetailBtn" class="back-btn" type="button">← Talebeler</button>
+      </div>
+      <div class="controls-bar">
+        <div class="date-box" style="flex:1;">
+          <label for="raporWaPhoneInput">📱 Veli WA No:</label>
+          <input type="tel" id="raporWaPhoneInput" placeholder="Örn: 88017xxxxxxxx" style="flex:1; min-width:140px;" />
+        </div>
+      </div>
+      <div id="bengaliReportPreview" class="bengali-box" style="margin-bottom:12px;"></div>
+      <div class="action-bar" style="grid-template-columns:1fr; margin-bottom:0;">
+        <button id="waBengaliBtn" class="btn btn-wa" type="button">📲 WhatsApp'a Gönder</button>
+      </div>
+    </section>
+
+    <!-- GRAFİK & SIRALAMA -->
+    <section id="pageDashboard" class="subpage-shell card hidden">
+      <div class="subpage-head">
+        <span class="subpage-title">🏆 Grup Grafik & Sıralama</span>
+        <button id="backFromDashboardBtn" class="back-btn" type="button">← Ana Sayfa</button>
+      </div>
+      <div class="controls-bar">
+        <div class="date-box">
+          <label for="dashMonthInput">🗓️ Ay:</label>
+          <input type="month" id="dashMonthInput" />
+        </div>
+        <select id="dashGroupFilter">
+          <option value="ALL">Tüm Gruplar</option>
+        </select>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div id="kpiSetorVal" class="kpi-val">0</div>
+          <div class="kpi-lbl">Toplam Verdi</div>
+        </div>
+        <div class="kpi-box">
+          <div id="kpiVermeyenVal" class="kpi-val">0</div>
+          <div class="kpi-lbl">Toplam Vermedi</div>
+        </div>
+        <div class="kpi-box">
+          <div id="kpiRateVal" class="kpi-val">0%</div>
+          <div class="kpi-lbl">Verdi Oranı</div>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">📈 Grup Gelişim Grafiği (Verdi Oranı & Geçmiş Aylar)</div>
+        <div id="groupChartBars"></div>
+      </div>
+      <div class="chart-card" style="margin-bottom:0;">
+        <div class="chart-title">🥇 En İstiqomah & Full Talebe Sıralaması</div>
+        <div id="rankListBox"></div>
+      </div>
+    </section>
+
+    <!-- HAZIRLIK (PRA-TAHFIDZ) -->
+    <section id="pageHazirlik" class="subpage-shell card hidden">
+      <div class="subpage-head">
+        <span class="subpage-title">🌱 Hazırlık (Pra-Tahfidz)</span>
+        <button id="backFromHazirlikBtn" class="back-btn" type="button">← Ana Sayfa</button>
+      </div>
+      <div class="filter-tabs">
+        <button class="filter-tab active" id="hazirlikTabYoklama" type="button">📖 Günlük Yoklama</button>
+        <button class="filter-tab" id="hazirlikTabTalebeler" type="button">👥 Hazırlık Talebeleri</button>
+      </div>
+      <div id="hazirlikYoklamaView">
+        <div class="controls-bar">
+          <div class="date-box">
+            <label for="hazirlikDateInput">📅 Tarih:</label>
+            <input type="date" id="hazirlikDateInput" />
+          </div>
+          <span class="juz-tur-pill">Elif-Ba • Yüzüne • Kısa Sureler</span>
+        </div>
+        <div id="hazirlikYoklamaList" class="student-list"></div>
+        <div class="action-bar">
+          <button id="saveHazirlikYoklamaBtn" class="btn btn-primary" type="button">💾 Kaydet</button>
+          <button id="waHazirlikBtn" class="btn btn-wa" type="button">📲 WhatsApp'a Gönder</button>
+        </div>
+      </div>
+      <div id="hazirlikTalebelerView" class="hidden">
+        <div class="controls-bar">
+          <span class="date-box">🌱 Hazırlık Talebe Listesi</span>
+          <button id="addHazirlikStudentBtn" class="st-btn" type="button">+ Talebe Ekle</button>
+        </div>
+        <div id="hazirlikStudentsManageList" class="student-list"></div>
+        <div class="action-bar" style="grid-template-columns:1fr; margin-bottom:0;">
+          <button id="saveHazirlikStudentsBtn" class="btn btn-primary" type="button">💾 Talebeleri Kaydet</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAİMİ (HADİS TAKİBİ) -->
+    <section id="pageHadis" class="subpage-shell card hidden">
+      <div class="subpage-head">
+        <span class="subpage-title">📜 Daimi • Haftalık Hadis Ezber Takibi</span>
+        <div style="display:flex; gap:5px; flex-wrap:wrap;">
+          <button id="reloadHadisFrameBtn" class="back-btn" type="button">🔄 Yenile</button>
+          <a id="openHadisTabLink" href="#" target="_blank" rel="noopener noreferrer" class="back-btn" style="text-decoration:none; display:inline-flex; align-items:center;">↗ Yeni Sekme</a>
+          <button id="backFromHadisBtn" class="back-btn" type="button">← Ana Sayfa</button>
+        </div>
+      </div>
+      <div id="hadisUrlWarning" class="missing-banner hidden">
+        ⚠️ <code>HADIS_SCRIPT_URL</code> henüz ayarlanmadı.
+      </div>
+      <div style="border:1.5px solid var(--gold); border-radius:14px; overflow:hidden; background:#fff;">
+        <iframe id="hadisIframe" title="Haftalık Hadis Ezber Takibi" src="about:blank" loading="lazy" style="width:100%; height:760px; border:0; display:block;"></iframe>
+      </div>
+    </section>
+
+    <!-- NAMAZ YOKLAMASI -->
+    <section id="pageNamaz" class="subpage-shell card hidden">
+      <div class="subpage-head">
+        <span class="subpage-title">🕰️ 5 Vakit Namaz Yoklaması</span>
+        <button id="backFromNamazBtn" class="back-btn" type="button">← Ana Sayfa</button>
+      </div>
+      <div class="controls-bar">
+        <div class="date-box">
+          <label for="namazDateInput">📅 Tarih:</label>
+          <input type="date" id="namazDateInput" />
+        </div>
+        <select id="namazGroupFilter">
+          <option value="ALL">Tüm Gruplar</option>
+        </select>
+      </div>
+      <div id="namazStudentList" class="student-list"></div>
+      <div class="action-bar" style="margin-bottom:0;">
+        <button id="saveNamazBtn" class="btn btn-primary" type="button">💾 Namaz Yoklamasını Kaydet</button>
+        <button id="waNamazBtn" class="btn btn-wa" type="button">📲 WhatsApp Özeti Gönder</button>
+      </div>
+    </section>
+
+    <!-- YÖNETİCİ GİRİŞİ -->
+    <section id="pageYoneticiAuth" class="subpage-shell card hidden">
+      <div class="subpage-head">
+        <span class="subpage-title">🛡️ Yönetici Girişi</span>
+        <button id="backFromYoneticiAuthBtn" class="back-btn" type="button">← Ana Sayfa</button>
+      </div>
+      <span class="field-lbl">Yönetici PIN Kodu</span>
+      <div style="display:flex; gap:8px;">
+        <input type="password" id="yoneticiPinInput" maxlength="6" inputmode="numeric" placeholder="••••" style="flex:1; text-align:center; letter-spacing:6px;" />
+        <button id="yoneticiUnlockBtn" class="btn btn-primary" type="button">Giriş</button>
+      </div>
+    </section>
+
+    <!-- YÖNETİCİ PANELİ -->
+    <section id="pageYoneticiPanel" class="subpage-shell card hidden">
+      <div class="subpage-head">
+        <span class="subpage-title">🛡️ Yönetici Paneli</span>
+        <button id="backFromYoneticiPanelBtn" class="back-btn" type="button">← Ana Sayfa</button>
+      </div>
+      <div class="student-card" style="margin-bottom:10px;">
+        <span class="field-lbl">🔐 PIN Kodları Yönetimi</span>
+        <div class="special-sched-row">
+          <div>
+            <span class="field-lbl">Giriş PIN Kodu (4 Hane)</span>
+            <input type="text" id="editAppPinInput" maxlength="4" inputmode="numeric" placeholder="1234" style="width:100%;" />
+          </div>
+          <div>
+            <span class="field-lbl">Yönetici PIN Kodu (4-6 Hane)</span>
+            <input type="text" id="editYoneticiPinInput" maxlength="6" inputmode="numeric" placeholder="9999" style="width:100%;" />
+          </div>
+        </div>
+      </div>
+      <div class="student-card" style="margin-bottom:10px;">
+        <span class="field-lbl">✨ Haftalık Hadis-i Şerif (Arapça)</span>
+        <textarea id="hadithEditInput" rows="2" placeholder="Hadis metnini Arapça olarak yazın..." style="font-family: var(--font-ar); font-size: 1.5rem; text-align: right; direction: rtl;"></textarea>
+      </div>
+      <div class="student-card" style="margin-bottom:10px;">
+        <span class="field-lbl">➕ Yeni Grup Ekle</span>
+        <div class="talebe-edit-row" style="grid-template-columns: 1fr 1fr 78px;">
+          <div>
+            <span class="field-lbl">Grup Adı</span>
+            <input type="text" id="newGroupTitleInput" style="width:100%;" placeholder="Örn: Grup 5" />
+          </div>
+          <div>
+            <span class="field-lbl">Hoca Adı</span>
+            <input type="text" id="newGroupLeaderInput" style="width:100%;" placeholder="Hoca adı" />
+          </div>
+          <div>
+            <span class="field-lbl">Çiçek</span>
+            <select id="newGroupFlowerSelect" style="width:100%;">
+              <option value="🌸">🌸</option><option value="🌼">🌼</option><option value="🌻">🌻</option><option value="💐">💐</option>
+              <option value="🪷">🪷</option><option value="🌹">🌹</option><option value="🌷">🌷</option><option value="🌺">🌺</option>
+            </select>
+          </div>
+        </div>
+        <button id="addGroupActionBtn" class="st-btn" style="margin-top:6px;" type="button">+ Grubu Listeye Ekle</button>
+        <div id="yoneticiGroupsListBox" style="margin-top:10px;"></div>
+      </div>
+      <div class="student-card" style="margin-bottom:10px;">
+        <span class="field-lbl">🏖️ Tatil Planı & 3 Aylık Kontrolü (3 Aylık Kontrolü = İzin)</span>
+        <div class="special-sched-row">
+          <div>
+            <span class="field-lbl">Grup</span>
+            <select id="holidayGroupSelect" style="width:100%;"></select>
+          </div>
+          <div>
+            <span class="field-lbl">Tür</span>
+            <select id="holidayTypeSelect" style="width:100%;">
+              <option value="TATIL">Tatil</option>
+              <option value="KONTROL_3AY">3 Aylık Kontrolü</option>
+            </select>
+          </div>
+          <div>
+            <span class="field-lbl">Başlangıç</span>
+            <input type="date" id="holidayStartInput" style="width:100%;" />
+          </div>
+          <div>
+            <span class="field-lbl">Bitiş</span>
+            <input type="date" id="holidayEndInput" style="width:100%;" />
+          </div>
+        </div>
+        <div style="margin-top:6px;">
+          <span class="field-lbl">Not</span>
+          <input type="text" id="holidayNoteInput" style="width:100%;" placeholder="Tatil / 3 Aylık Kontrolü notu" />
+        </div>
+        <button id="addHolidayBtn" class="st-btn" style="margin-top:6px;" type="button">+ Plana Ekle</button>
+        <div id="holidayListBox" style="margin-top:8px;"></div>
+      </div>
+      <div class="action-bar" style="grid-template-columns:1fr; margin-bottom:0;">
+        <button id="saveYoneticiBtn" class="btn btn-primary" type="button">💾 Tüm Ayarları Kaydet</button>
+      </div>
+    </section>
+
+    <!-- AYARLAR -->
+    <section id="pageSettings" class="subpage-shell card hidden">
+      <div class="subpage-head">
+        <span class="subpage-title">⚙️ Ayarlar</span>
+        <button id="backFromSettingsBtn" class="back-btn" type="button">← Ana Sayfa</button>
+      </div>
+      <div class="setting-row">
+        <span>Kart Köşe Stili</span>
+        <select id="setCornerSelect">
+          <option value="standart">Standart</option>
+          <option value="yumusak">Yumuşak</option>
+          <option value="keskin">Keskin (Osmanlı)</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <span>Mobil Animasyon</span>
+        <select id="setAnimSelect">
+          <option value="acik">Açık</option>
+          <option value="kapali">Kapalı (Hızlı)</option>
+        </select>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
