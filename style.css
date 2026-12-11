@@ -27,8 +27,8 @@ body[data-theme="iznik"] {
   --wa: #15803d;
   --wa-dark: #166534;
   --theme-bar: #0a2640;
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-bn: "Hind Siliguri", sans-serif;
   --font-ar: "Amiri", serif;
 }
@@ -76,6 +76,12 @@ body[data-corner="keskin"] { --radius-card: 5px; }
   padding: 0;
   font-family: var(--font-body);
   -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 button, input, select, summary {
@@ -140,54 +146,223 @@ body.no-anim *, body.no-anim *::before, body.no-anim *::after {
 .blessing-title { font-family: var(--font-display); font-size: 1.95rem; font-weight: 700; color: var(--emerald-deep); line-height: 1.1; }
 .blessing-sub { font-size: 0.84rem; color: var(--muted); font-weight: 600; margin-top: 6px; }
 
-/* Osmanlı Mihrap Kemerli PIN Giriş Ekranı */
-.pin-screen { min-height: 88vh; display: flex; align-items: center; justify-content: center; padding: 12px; }
-.pin-card {
-  background: var(--card);
-  border: 1.5px solid var(--gold);
-  border-radius: 90px 90px var(--radius-card) var(--radius-card);
-  padding: 34px 24px 30px;
-  width: 100%; max-width: 376px;
-  text-align: center;
-  box-shadow: 0 14px 36px rgba(10, 38, 64, 0.14), inset 0 0 0 4px var(--gold-soft);
-  position: relative;
-  overflow: hidden;
+/* ==========================================================================
+   Yeni İstanbul Gece Kilit Ekranı (Full-Viewport + Dahili Tuş Takımı)
+   ========================================================================== */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
-.pin-card::before {
+
+.pin-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px 28px;
+  overflow-y: auto;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(22, 114, 132, 0.42) 0%, transparent 56%),
+    radial-gradient(circle at 50% 92%, rgba(199, 153, 59, 0.16) 0%, transparent 52%),
+    linear-gradient(168deg, var(--emerald-deep) 0%, var(--emerald) 58%, #071b2e 100%);
+}
+
+.pin-screen::before {
   content: "";
-  position: absolute; top: 0; left: 0; right: 0; height: 6px;
-  background: linear-gradient(90deg, var(--emerald), var(--emerald-light), var(--gold), var(--tulip-red), var(--gold), var(--emerald-light), var(--emerald));
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23e5ce9a' stroke-opacity='0.06' stroke-width='1'%3E%3Cpolygon points='36,6 45,27 66,36 45,45 36,66 27,45 6,36 27,27'/%3E%3Ccircle cx='36' cy='36' r='6'/%3E%3C/g%3E%3C/svg%3E");
 }
+
+.pin-skyline {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  width: 100%; height: 78px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pin-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 348px;
+  text-align: center;
+  padding: 12px 10px 8px;
+  color: #fffdf7;
+}
+
 .pin-logo-wrap {
-  width: 88px; height: 88px;
-  margin: 4px auto 12px;
+  width: 78px; height: 78px;
+  margin: 0 auto 14px;
   display: flex; align-items: center; justify-content: center;
   border-radius: 50%;
-  background: var(--gold-soft);
+  background: rgba(255, 253, 247, 0.96);
   border: 2px solid var(--gold);
-  box-shadow: 0 0 0 4px var(--card), 0 0 0 5.5px var(--emerald-light);
+  box-shadow: 0 0 0 6px rgba(199, 153, 59, 0.16), 0 10px 26px rgba(0, 0, 0, 0.34);
   overflow: hidden;
 }
-.pin-logo { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
-.pin-logo-fallback { font-family: var(--font-display); font-size: 2.4rem; font-weight: 700; color: var(--gold); }
-.pin-ornament { font-size: 0.78rem; color: var(--emerald-light); letter-spacing: 4px; font-weight: 700; margin-bottom: 4px; }
-.pin-card h1 { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; color: var(--emerald-deep); margin-bottom: 4px; }
-.pin-card p { font-size: 0.84rem; color: var(--muted); margin-bottom: 20px; font-weight: 600; }
-.pin-input {
-  width: 100%; text-align: center;
-  font-size: 1.95rem;
-  letter-spacing: 18px;
-  padding: 12px 0 12px 18px;
-  border: 1.5px solid var(--gold);
-  background: var(--gold-soft);
+.pin-logo { width: 100%; height: 100%; object-fit: contain; padding: 7px; }
+.pin-logo-fallback {
+  font-family: var(--font-display);
+  font-size: 2.1rem; font-weight: 700;
   color: var(--emerald-deep);
-  border-radius: 10px;
-  margin-bottom: 20px;
-  outline: none;
-  font-family: monospace; font-weight: 700;
 }
-.pin-input::placeholder { color: #cbbd9d; letter-spacing: 18px; }
-.pin-input:focus { border-color: var(--emerald-light); background: #fff; }
+
+.pin-kicker {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 6px;
+  opacity: 0.92;
+}
+
+.pin-card h1 {
+  font-family: var(--font-display);
+  font-feature-settings: "lnum" 1;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+  line-height: 1.12;
+  margin-bottom: 6px;
+}
+
+.pin-card p {
+  font-size: 0.84rem;
+  color: rgba(229, 206, 154, 0.85);
+  margin-bottom: 22px;
+  font-weight: 500;
+}
+
+/* 4-Slot PIN Göstergesi */
+.pin-dots {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.pin-dot {
+  width: 48px;
+  height: 54px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(229, 206, 154, 0.32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.14s, background 0.14s, transform 0.14s;
+}
+
+.pin-dot::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: transparent;
+  transform: scale(0.4);
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.pin-dot.active {
+  border-color: var(--gold);
+  background: rgba(199, 153, 59, 0.14);
+}
+
+.pin-dot.filled {
+  border-color: var(--gold);
+  background: rgba(199, 153, 59, 0.22);
+  transform: translateY(-1px);
+}
+
+.pin-dot.filled::after {
+  background: var(--gold-light);
+  transform: scale(1);
+  box-shadow: 0 0 10px rgba(229, 206, 154, 0.7);
+}
+
+.pin-dots.is-loading .pin-dot.filled::after {
+  background: #ffffff;
+}
+
+/* Dahili Dokunmatik Tuş Takımı (3x4) */
+.pin-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px 16px;
+  max-width: 268px;
+  margin: 0 auto 14px;
+}
+
+.pin-key {
+  height: 60px;
+  border-radius: 50px;
+  border: 1px solid rgba(229, 206, 154, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 1.48rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  transition: background 0.1s, transform 0.08s, border-color 0.1s;
+}
+
+.pin-key:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(229, 206, 154, 0.45);
+}
+
+.pin-key:active {
+  background: rgba(199, 153, 59, 0.34);
+  border-color: var(--gold);
+  transform: scale(0.94);
+}
+
+.pin-key.pin-key-util {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(229, 206, 154, 0.14);
+}
+
+.pin-key.pin-key-util:active {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.pin-status-line {
+  min-height: 22px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.pin-screen .error-msg {
+  background: rgba(184, 59, 43, 0.26);
+  border: 1px solid rgba(252, 165, 165, 0.55);
+  color: #ffe4e6;
+  border-radius: 10px;
+  margin-top: 8px;
+}
 
 /* İstanbul Sultanahmet, Galata & Boğaz Banner */
 .istanbul-banner {
@@ -218,9 +393,10 @@ body.no-anim *, body.no-anim *::before, body.no-anim *::after {
 }
 .brand-title {
   font-family: var(--font-display);
-  font-size: clamp(1.95rem, 6vw, 2.45rem);
-  font-weight: 700; line-height: 1.08;
-  letter-spacing: 0.3px;
+  font-feature-settings: "lnum" 1;
+  font-size: clamp(1.85rem, 5.8vw, 2.35rem);
+  font-weight: 700; line-height: 1.12;
+  letter-spacing: 0.2px;
 }
 .brand-date {
   font-size: 0.86rem;
@@ -258,9 +434,10 @@ body.no-anim *, body.no-anim *::before, body.no-anim *::after {
 }
 .hadith-label {
   display: inline-block;
-  font-family: var(--font-display);
-  font-size: 0.98rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
   font-weight: 700;
+  text-transform: uppercase;
   color: var(--emerald);
   background: var(--gold-soft);
   border: 1px solid var(--gold-light);
@@ -301,7 +478,7 @@ body.no-anim *, body.no-anim *::before, body.no-anim *::after {
 }
 .huge-action-btn:active { transform: scale(0.99); }
 .huge-btn-text { display: flex; flex-direction: column; gap: 3px; padding-left: 4px; }
-.huge-btn-title { font-family: var(--font-display); font-size: 1.68rem; font-weight: 700; line-height: 1.1; }
+.huge-btn-title { font-family: var(--font-display); font-size: 1.52rem; font-weight: 700; line-height: 1.14; letter-spacing: 0.1px; }
 .huge-btn-sub { font-size: 0.82rem; color: var(--gold-light); font-weight: 600; }
 .huge-btn-icon {
   font-size: 2.05rem;
@@ -380,69 +557,206 @@ body.no-anim *, body.no-anim *::before, body.no-anim *::after {
   font-weight: 700; font-size: 0.92rem;
 }
 
-/* Alt Menü Kartları & Hafızlık Akordeonu */
-.section-box {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--emerald-light);
-  border-radius: var(--radius-card);
-  margin-bottom: 12px;
-  overflow: hidden;
+/* Alt Menü Kartları & Hafızlık İşlemleri Banner'ı */
+.menu-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
 }
-.section-btn {
-  background: none; border: none;
-  padding: 15px 16px; width: 100%;
-  text-align: left;
-  display: flex; align-items: center; justify-content: space-between;
-  font-size: 1.24rem; font-weight: 700;
-  color: var(--emerald-deep);
-  cursor: pointer;
+
+.menu-banner-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.38rem;
+  flex-shrink: 0;
+}
+
+.menu-banner-icon.icon-gold {
+  background: linear-gradient(145deg, #fffdf8 0%, var(--gold-soft) 100%);
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 2px 8px rgba(199, 153, 59, 0.16);
+}
+
+.menu-banner-icon.icon-teal {
+  background: linear-gradient(145deg, #f0f9fb 0%, #e1f2f6 100%);
+  border: 1px solid rgba(22, 114, 132, 0.35);
+}
+
+.menu-banner-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.menu-banner-title {
   font-family: var(--font-display);
+  font-feature-settings: "lnum" 1;
+  font-size: 1.34rem;
+  font-weight: 700;
+  color: var(--emerald-deep);
+  line-height: 1.15;
+  letter-spacing: 0.15px;
 }
-.section-icon { font-size: 1.35rem; margin-right: 6px; }
+
+.menu-banner-sub {
+  font-family: var(--font-body);
+  font-size: 0.77rem;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.25;
+}
+
+.menu-banner-arrow {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-light);
+  color: var(--emerald);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: transform 0.16s ease, background 0.14s ease, color 0.14s ease;
+}
 
 details.hafizlik-accordion {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--gold);
+  background: linear-gradient(155deg, var(--card) 0%, var(--gold-soft) 100%);
+  border: 1.5px solid var(--gold-light);
+  border-left: 5px solid var(--gold);
   border-radius: var(--radius-card);
   margin-bottom: 12px;
+  box-shadow: 0 4px 14px rgba(10, 38, 64, 0.06);
+  overflow: hidden;
 }
-details.hafizlik-accordion > summary {
-  padding: 15px 16px;
-  font-family: var(--font-display);
-  font-size: 1.26rem; font-weight: 700;
-  color: var(--emerald-deep);
-  cursor: pointer; list-style: none;
-  display: flex; justify-content: space-between; align-items: center;
+
+details.hafizlik-accordion > summary.hafizlik-summary {
+  padding: 14px 15px;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
 }
-details.hafizlik-accordion > summary::-webkit-details-marker { display: none; }
-details.hafizlik-accordion[open] > summary {
-  border-bottom: 1px dashed var(--border);
-  background: var(--gold-soft);
-  border-radius: calc(var(--radius-card) - 2px) calc(var(--radius-card) - 2px) 0 0;
+
+details.hafizlik-accordion > summary.hafizlik-summary::-webkit-details-marker {
+  display: none;
 }
+
+details.hafizlik-accordion[open] > summary.hafizlik-summary {
+  border-bottom: 1px dashed var(--gold-light);
+  background: linear-gradient(135deg, var(--emerald-deep) 0%, var(--emerald) 100%);
+}
+
+details.hafizlik-accordion[open] .menu-banner-title {
+  color: #ffffff;
+}
+
+details.hafizlik-accordion[open] .menu-banner-sub {
+  color: var(--gold-light);
+}
+
+details.hafizlik-accordion[open] .menu-banner-icon.icon-gold {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(229, 206, 154, 0.55);
+}
+
+details.hafizlik-accordion[open] .acc-chevron {
+  transform: rotate(180deg);
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(229, 206, 154, 0.45);
+  color: var(--gold-light);
+}
+
 .accordion-content {
   padding: 12px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
+  background: var(--card);
 }
+
 .acc-btn {
-  background: var(--gold-soft);
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  background: linear-gradient(180deg, var(--card) 0%, var(--gold-soft) 100%);
+  border: 1px solid var(--gold-light);
+  border-radius: 11px;
   padding: 12px 6px;
   text-align: center;
   cursor: pointer;
-  font-weight: 700;
   color: var(--emerald-deep);
-  font-size: 0.8rem;
-  line-height: 1.25;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.1s ease, background 0.12s ease, border-color 0.12s ease;
 }
-.acc-btn:active, .acc-btn:hover { background: var(--emerald); color: #fffdf7; border-color: var(--emerald); }
-.acc-btn span { font-size: 1.4rem; }
+
+.acc-btn:active, .acc-btn:hover {
+  background: var(--emerald);
+  color: #fffdf7;
+  border-color: var(--emerald);
+  transform: translateY(-1px);
+}
+
+.acc-btn-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: rgba(18, 67, 107, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.acc-btn:hover .acc-btn-icon, .acc-btn:active .acc-btn-icon {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.acc-btn-lbl {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.1px;
+}
+
+.section-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--emerald-light);
+  border-radius: var(--radius-card);
+  margin-bottom: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(10, 38, 64, 0.04);
+}
+
+.section-btn {
+  background: none;
+  border: none;
+  padding: 13px 15px;
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.section-btn:active {
+  background: var(--gold-soft);
+}
 
 /* Alt Çubuk (Ayarlar / Yönetici / Çıkış) */
 .footer-actions { display: flex; justify-content: center; gap: 8px; margin-top: 24px; margin-bottom: 18px; flex-wrap: wrap; }
@@ -452,10 +766,10 @@ details.hafizlik-accordion[open] > summary {
   color: var(--emerald-deep);
   border-radius: 99px;
   padding: 8px 15px;
-  font-size: 0.88rem; font-weight: 700;
+  font-size: 0.84rem; font-weight: 600;
   cursor: pointer;
   display: flex; align-items: center; gap: 6px;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   box-shadow: 0 2px 6px rgba(10, 38, 64, 0.04);
 }
 .footer-btn:active { background: var(--emerald); color: #fffdf7; }
@@ -468,7 +782,7 @@ details.hafizlik-accordion[open] > summary {
   margin-bottom: 13px; padding-bottom: 10px;
   border-bottom: 1px dashed var(--border);
 }
-.subpage-title { font-family: var(--font-display); font-size: 1.42rem; font-weight: 700; color: var(--emerald-deep); }
+.subpage-title { font-family: var(--font-display); font-feature-settings: "lnum" 1; font-size: 1.32rem; font-weight: 700; color: var(--emerald-deep); }
 .back-btn {
   background: var(--gold-soft);
   border: 1px solid var(--gold);
@@ -499,7 +813,7 @@ details.hafizlik-accordion[open] > summary {
 .group-pick-status { font-size: 0.7rem; font-weight: 800; margin-top: 7px; display: inline-block; padding: 3px 7px; border-radius: 5px; text-align: center; }
 .group-pick-status.st-done { background: var(--success-bg); color: var(--success-tx); }
 .group-pick-status.st-wait { background: var(--warn-bg); color: var(--warn-tx); }
-.group-pick-title { font-family: var(--font-display); font-size: 1.18rem; font-weight: 700; line-height: 1.15; }
+.group-pick-title { font-family: var(--font-body); font-size: 1.06rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.15px; }
 .group-pick-hoca { font-size: 0.75rem; color: var(--muted); font-weight: 600; margin-top: 3px; word-break: break-word; }
 
 /* Kontrol Çubukları & Form Elemanları */
@@ -551,7 +865,7 @@ details.subtle-slip > summary { cursor: pointer; font-weight: 800; color: var(--
   display: flex; flex-direction: column; gap: 9px;
 }
 .student-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
-.student-name { font-family: var(--font-display); font-weight: 700; font-size: 1.24rem; color: var(--emerald-deep); line-height: 1.2; }
+.student-name { font-family: var(--font-body); font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.02rem; color: var(--emerald-deep); line-height: 1.28; letter-spacing: -0.1px; }
 .juz-tur-pill {
   font-size: 0.72rem; font-weight: 800;
   background: var(--gold-soft);
@@ -599,11 +913,11 @@ details.subtle-slip > summary { cursor: pointer; font-weight: 800; color: var(--
 /* KPI & Grafik Kartları */
 .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
 .kpi-box { background: var(--gold-soft); border: 1px solid var(--gold-light); border-top: 3px solid var(--emerald); border-radius: 9px; padding: 10px 6px; text-align: center; }
-.kpi-val { font-family: var(--font-display); font-size: 1.48rem; font-weight: 700; color: var(--emerald-deep); line-height: 1.1; }
+.kpi-val { font-family: var(--font-body); font-variant-numeric: tabular-nums; font-size: 1.42rem; font-weight: 700; color: var(--emerald-deep); line-height: 1.1; }
 .kpi-lbl { font-size: 0.7rem; font-weight: 700; color: var(--muted); margin-top: 3px; }
 
 .chart-card { padding: 14px; margin-bottom: 14px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); }
-.chart-title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--emerald-deep); margin-bottom: 10px; }
+.chart-title { font-family: var(--font-body); font-size: 1.02rem; font-weight: 700; color: var(--emerald-deep); margin-bottom: 10px; }
 .bar-row { margin-bottom: 10px; }
 .bar-meta { display: flex; justify-content: space-between; font-size: 0.77rem; font-weight: 700; margin-bottom: 4px; gap: 6px; flex-wrap: wrap; }
 .bar-track { width: 100%; height: 13px; background: #e6e2d6; border-radius: 999px; overflow: hidden; }
@@ -665,6 +979,69 @@ details.subtle-slip > summary { cursor: pointer; font-weight: 800; color: var(--
 .mode-toggle-btn { min-height: 36px; padding: 6px 12px; border-radius: 7px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-size: 0.78rem; font-weight: 800; cursor: pointer; }
 .mode-toggle-btn.active-mode-yeni { background: #e0f2fe; color: var(--emerald-deep); border-color: var(--emerald-light); }
 .mode-toggle-btn.active-mode-haslama { background: linear-gradient(135deg, var(--tulip-red), #7c2d12); color: #fff7ed; border-color: #7c2d12; }
+.mode-toggle-btn.active-mode-hafiz { background: linear-gradient(135deg, #d4a024, #92600a); color: #fffdf5; border-color: #92600a; box-shadow: 0 2px 6px rgba(146, 96, 10, 0.25); }
+
+/* Özel Altın "Hafız" Kart Stilleri */
+.student-card.card-hafiz {
+  background: linear-gradient(145deg, #fffdf7 0%, #fef3c7 100%);
+  border: 1.5px solid var(--gold);
+  border-left: 6px solid #b47b16;
+  box-shadow: 0 4px 14px rgba(180, 123, 22, 0.14);
+}
+.hafiz-badge {
+  background: linear-gradient(135deg, #d4a024, #8c5a08);
+  color: #fffdf5;
+  font-size: 0.7rem; font-weight: 800;
+  padding: 3px 9px; border-radius: 99px;
+  display: inline-flex; align-items: center; gap: 4px;
+  letter-spacing: 0.35px;
+  box-shadow: 0 2px 5px rgba(140, 90, 8, 0.22);
+}
+.juz-tur-pill.pill-hafiz {
+  background: #fef3c7;
+  border-color: #d4a024;
+  color: #784805;
+}
+.talebe-edit-row.talebe-edit-row-hafiz {
+  grid-template-columns: 1.4fr 1.1fr 0.75fr auto;
+}
+.hafiz-config-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px dashed #d4a024;
+  border-radius: 9px;
+  padding: 9px 11px;
+}
+.hafiz-config-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.hafiz-chip-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.hafiz-chip-btn {
+  min-height: 32px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid #d7c38a;
+  background: var(--card);
+  color: #6b4e16;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.hafiz-chip-btn.active {
+  background: linear-gradient(135deg, #d4a024, #92600a);
+  color: #fffdf5;
+  border-color: #92600a;
+}
 
 /* ==========================================================================
    Mobil (HP) Özel Düzenlemeleri — Tek Elle Rahat Kullanım
@@ -677,12 +1054,15 @@ details.subtle-slip > summary { cursor: pointer; font-weight: 800; color: var(--
   .huge-action-btn { padding: 16px 15px; margin-bottom: 10px; }
   .huge-btn-title { font-size: 1.52rem; }
   .huge-btn-icon { width: 44px; height: 44px; font-size: 1.85rem; }
+  .menu-banner-title { font-size: 1.24rem; }
+  .menu-banner-icon { width: 40px; height: 40px; font-size: 1.26rem; }
   .subpage-shell { padding: 13px 11px; }
   .action-bar, .special-sched-row { grid-template-columns: 1fr; gap: 8px; }
   .status-group { grid-template-columns: repeat(2, 1fr); gap: 7px; }
   .st-btn { min-height: 43px; font-size: 0.81rem; }
   .prayer-group { grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .talebe-edit-row, .hazirlik-edit-row { grid-template-columns: 1fr 1fr; gap: 7px; }
+  .talebe-edit-row.talebe-edit-row-hafiz { grid-template-columns: 1fr auto; gap: 7px; }
   .talebe-edit-row > div:first-child, .talebe-edit-row > div:nth-child(2),
   .hazirlik-edit-row > div:first-child, .hazirlik-edit-row > div:nth-child(2) { grid-column: 1 / -1; }
   .tur-postpone-grid { grid-template-columns: 1fr; }
@@ -692,5 +1072,6 @@ details.subtle-slip > summary { cursor: pointer; font-weight: 800; color: var(--
   .group-pick-grid, .accordion-content, .kpi-grid, .rapor-stats-row, .rapor-actions-row {
     grid-template-columns: 1fr;
   }
-  .pin-input { letter-spacing: 12px; padding-left: 12px; }
+  .pin-key { height: 54px; font-size: 1.35rem; }
+  .pin-dot { width: 42px; height: 48px; }
 }
